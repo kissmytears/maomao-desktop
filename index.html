@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Whatever 桌面打样</title>
+    <style>
+      * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+      :root {
+        /* 猫猫那套：蕾丝白 + 透明白玻璃 + 柔粉（色值照猫猫桌面原码） */
+        --ink: #5b4a52;
+        --ink-soft: #8a737d;
+        --pink: #e8a7b8;
+        --pink-deep: #cf8299;
+        --rose2: #f4cbd6;
+        --lace: #fdf7f8;
+        --tile: rgba(255, 255, 255, 0.48);
+        --glass: rgba(255, 255, 255, 0.50);
+        --glass-line: rgba(255, 255, 255, 0.85);
+        --shadow: 0 8px 18px rgba(196, 145, 160, 0.26), inset 0 2px 10px rgba(255,255,255,.9);
+        --shadow-soft: 0 14px 34px rgba(196, 145, 160, 0.20), 0 3px 10px rgba(196, 145, 160, 0.12), inset 0 2px 14px rgba(255,255,255,.85);
+        --sans: "PingFang TC", "PingFang SC", -apple-system, "Microsoft YaHei", sans-serif;
+        --wallpaper-image: none;
+      }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        font-family: var(--sans);
+        color: var(--ink);
+        background: var(--lace);
+        overflow: hidden;
+      }
+      /* 猫猫的底：蕾丝白上两团柔粉光晕，宽屏也铺同一套 */
+      .backdrop {
+        position: fixed; inset: 0;
+        background:
+          radial-gradient(circle at 18% 12%, rgba(232,167,184,.22), transparent 34%),
+          radial-gradient(circle at 86% 78%, rgba(232,167,184,.18), transparent 36%),
+          var(--lace);
+      }
+      .stage {
+        position: relative;
+        width: min(100%, 480px);
+        height: 100dvh;
+        margin: 0 auto;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 18% 12%, rgba(232,167,184,.22), transparent 34%),
+          radial-gradient(circle at 86% 78%, rgba(232,167,184,.18), transparent 36%),
+          var(--lace);
+        box-shadow: 0 0 70px rgba(196, 145, 160, 0.22);
+        user-select: none;
+        -webkit-user-select: none;
+      }
+
+      /* 猫猫桌面的壁纸原样：粉雾底上小圆点 + 小爱心散布；壁纸地址由脚本按图标同一种引用喂进来，单文件导出才认得 */
+      .backdrop::before, .stage::before {
+        content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+        background-image:
+          radial-gradient(circle, rgba(232,167,184,.22) 1.2px, transparent 1.7px),
+          var(--wallpaper-image);
+        background-size: 26px 26px, 72px 72px;
+      }
+
+      /* ---------- 翻页 ---------- */
+      .viewport {
+        position: absolute; inset: 0;
+        overflow: hidden;
+        touch-action: pan-y;
+        cursor: grab;
+      }
+      .viewport.dragging { cursor: grabbing; }
+      .track {
+        display: flex;
+        height: 100%;
+        will-change: transform;
+      }
+      .track.settling { transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1); }
+      .page {
+        flex: 0 0 100%;
+        height: 100%;
+        padding: calc(env(safe-area-inset-top, 0px) + 36px) 22px calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 160px);
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* ---------- 图标网格：四列，散着排 ---------- */
+      .grid {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(5, 1fr);
+        column-gap: 6px;
+        align-items: center;
+      }
+      .app {
+        border: 0; background: none; padding: 0;
+        display: flex; flex-direction: column; align-items: center; gap: 7px;
+        font-family: var(--sans);
+        cursor: pointer;
+        min-height: 44px;
+      }
+      /* 猫猫的贴纸图标：白底圆点小图，微微歪着散排（照猫猫 .sb-ic 原码） */
+      .app .tile {
+        position: relative; overflow: hidden;
+        width: 57px; height: 57px;
+        border-radius: 18px;
+        background-color: rgba(255,255,255,.92);
+        background-image: radial-gradient(circle, rgba(232,167,184,.35) 1.1px, transparent 1.6px);
+        background-size: 11px 11px;
+        border: 1px solid rgba(255,255,255,.95);
+        box-shadow: 0 7px 16px rgba(196,145,160,.24), inset 0 2px 8px rgba(255,255,255,.9);
+        backdrop-filter: blur(18px) saturate(1.5);
+        -webkit-backdrop-filter: blur(18px) saturate(1.5);
+        display: flex; align-items: center; justify-content: center;
+        color: #c98a9c;
+        transition: transform 0.16s ease;
+      }
+      .tile img.art { width: 112%; height: 112%; flex: none; pointer-events: none; display: block; }
+      .app.tilt-a .tile { transform: rotate(-2deg); }
+      .app.tilt-b .tile { transform: rotate(1.6deg); }
+      .app.tilt-c .tile { transform: rotate(-.8deg) translateY(1px); }
+      .app:active .tile { transform: scale(0.9) rotate(0); }
+      .app .label {
+        font-size: 11.5px;
+        letter-spacing: 0.02em;
+        color: var(--ink-soft);
+        font-weight: 500;
+        white-space: nowrap;
+        text-shadow: 0 1px 0 rgba(255,255,255,.7);
+      }
+      /* ---------- 页点 + Dock ---------- */
+      .dots {
+        position: absolute;
+        left: 0; right: 0;
+        bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 102px);
+        display: flex; justify-content: center; gap: 4px;
+        z-index: 5;
+      }
+      .dots button {
+        border: 0; background: none; cursor: pointer;
+        width: 36px; height: 36px; padding: 0;
+        display: grid; place-items: center;
+      }
+      .dots i {
+        width: 7px; height: 7px; border-radius: 99px;
+        background: rgba(201, 138, 156, 0.35);
+        transition: width .3s ease, background .3s ease;
+        display: block;
+      }
+      .dots button.on i { width: 18px; background: var(--pink-deep); }
+      /* Mio 弯弯机那种 Dock：一条宽白圆角条贴近底部，四格均分，小图小字 */
+      .dock {
+        position: absolute;
+        left: 14px;
+        right: 14px;
+        bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 12px);
+        z-index: 5;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        align-items: center;
+        height: 84px;
+        padding: 6px 10px 5px;
+        border-radius: 27px;
+        background: rgba(255, 255, 255, 0.82);
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(24px) saturate(1.3);
+        -webkit-backdrop-filter: blur(24px) saturate(1.3);
+        box-shadow: 0 10px 28px rgba(196, 145, 160, 0.18), inset 0 1px 8px rgba(255,255,255,.9);
+      }
+      .dock .app { gap: 3px; justify-self: center; width: 100%; }
+      /* Dock 还是 Mio 那条的大小，格里换猫猫贴纸图，摆正不歪 */
+      .dock .app .tile {
+        width: 48px; height: 48px; border-radius: 15px;
+        transform: none;
+        box-shadow: 0 4px 10px rgba(196, 145, 160, 0.16), inset 0 2px 8px rgba(255,255,255,.9);
+      }
+      .dock .app:active .tile { transform: scale(0.9); }
+      .dock .app .label { font-size: 10.5px; line-height: 1.2; letter-spacing: 0.12em; }
+      @media (max-width: 340px) {
+        .dock { left: 10px; right: 10px; padding: 6px 6px 5px; }
+        .dock .app .tile { width: 46px; height: 46px; border-radius: 14px; }
+      }
+
+      /* ---------- 点开的小房间 ---------- */
+      .scrim {
+        position: absolute; inset: 0; z-index: 10;
+        background: rgba(196, 145, 160, 0.22);
+        backdrop-filter: blur(3px);
+        -webkit-backdrop-filter: blur(3px);
+        opacity: 0; pointer-events: none;
+        transition: opacity .28s ease;
+      }
+      .scrim.open { opacity: 1; pointer-events: auto; }
+      .sheet {
+        position: absolute; left: 18px; right: 18px; z-index: 11;
+        bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 18px);
+        background: rgba(255,255,255,.9);
+        backdrop-filter: blur(20px) saturate(1.2);
+        -webkit-backdrop-filter: blur(20px) saturate(1.2);
+        border-radius: 32px;
+        box-shadow: 0 24px 60px rgba(196,145,160,.35), inset 0 2px 15px rgba(255,255,255,.9);
+        padding: 26px 24px 22px;
+        text-align: center;
+        transform: translateY(24px) scale(.97);
+        opacity: 0; pointer-events: none;
+        transition: transform .34s cubic-bezier(.22,1,.36,1), opacity .26s ease;
+      }
+      .sheet.open { transform: none; opacity: 1; pointer-events: auto; }
+      .sheet .tile {
+        width: 66px; height: 66px; margin: 0 auto; overflow: hidden;
+        border-radius: 20px;
+        background-color: rgba(255,255,255,.92);
+        background-image: radial-gradient(circle, rgba(232,167,184,.35) 1.1px, transparent 1.6px);
+        background-size: 11px 11px;
+        border: 1px solid rgba(255,255,255,.95);
+        box-shadow: 0 7px 16px rgba(196,145,160,.24), inset 0 2px 8px rgba(255,255,255,.9);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .sheet h2 { margin: 14px 0 4px; font-size: 19px; font-weight: 600; letter-spacing: .12em; color: #5b4a52; }
+      .sheet p { margin: 0; font-size: 13px; color: var(--ink-soft); letter-spacing: .06em; }
+      .sheet .row { display: flex; gap: 10px; margin-top: 18px; }
+      .sheet .btn {
+        flex: 1; min-height: 48px;
+        border: 0; border-radius: 99px; cursor: pointer;
+        font-family: var(--sans); font-size: 14px; letter-spacing: .14em;
+        background: #f9e8ec; color: var(--ink);
+      }
+      .sheet .btn.main { background: var(--pink-deep); color: #fff; box-shadow: 0 10px 22px rgba(207,130,153,.4); }
+      .sheet .btn:active { transform: scale(.97); }
+
+      @media (max-height: 700px) {
+        .page { padding-top: calc(env(safe-area-inset-top, 0px) + 18px); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .track.settling, .sheet, .scrim, .dots i, .app .tile { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+    <main class="stage" id="stage">
+      <div class="viewport" id="viewport">
+        <div class="track" id="track"></div>
+      </div>
+      <nav class="dots" id="dots" aria-label="桌面分页"></nav>
+      <div class="dock" id="dock"></div>
+      <div class="scrim" id="scrim"></div>
+      <section class="sheet" id="sheet" aria-live="polite"></section>
+    </main>
+
+    <script>
+      /* 猫猫桌面的壁纸与贴纸小图原文件，URL 引用，不另画 */
+      var WALLPAPER = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MiIgaGVpZ2h0PSI3MiIgdmlld0JveD0iMCAwIDcyIDcyIj48cGF0aCBkPSJNMzYgNDRzLTctNC42LTctOS40YzAtMi42IDEuOS00LjYgNC4yLTQuNiAxLjIgMCAyLjIuNiAyLjggMS41LjYtLjkgMS42LTEuNSAyLjgtMS41IDIuMyAwIDQuMiAyIDQuMiA0LjZDNDMgMzkuNCAzNiA0NCAzNiA0NHoiIGZpbGw9IiNlOGE3YjgiIGZpbGwtb3BhY2l0eT0iLjE2Ii8+PGNpcmNsZSBjeD0iMTIiIGN5PSIxNCIgcj0iMS40IiBmaWxsPSIjY2Y4Mjk5IiBmaWxsLW9wYWNpdHk9Ii4yMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNTgiIHI9IjEuNCIgZmlsbD0iI2NmODI5OSIgZmlsbC1vcGFjaXR5PSIuMTgiLz48L3N2Zz4K';
+      document.documentElement.style.setProperty('--wallpaper-image', 'url("' + WALLPAPER + '")');
+      var ART = {
+        chat: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZD0iTTEwIDhsLTIuNS01TDE1IDZNMzggOGwyLjUtNUwzMyA2IiBmaWxsPSIjZjRjYmQ2IiBzdHJva2U9IiNhOTdjOGMiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI0IDdjOS40IDAgMTcgNi41IDE3IDE0LjZTMzMuNCAzNi4yIDI0IDM2LjJjLTEuOSAwLTMuNy0uMy01LjQtLjhMMTEgNDBsMS42LTYuMkM5LjMgMzEgNyAyNi41IDcgMjEuNiA3IDEzLjUgMTQuNiA3IDI0IDd6IiBmaWxsPSIjZmJlN2VlIiBzdHJva2U9IiNhOTdjOGMiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMTciIGN5PSIyMS42IiByPSIyLjIiIGZpbGw9IiNjZjgyOTkiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjIxLjYiIHI9IjIuMiIgZmlsbD0iI2NmODI5OSIvPjxjaXJjbGUgY3g9IjMxIiBjeT0iMjEuNiIgcj0iMi4yIiBmaWxsPSIjY2Y4Mjk5Ii8+PC9zdmc+Cg==',
+        moon: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3QgeD0iMTYiIHk9IjUiIHdpZHRoPSIxNiIgaGVpZ2h0PSI1IiByeD0iMi40IiBmaWxsPSIjZThhN2I4IiBzdHJva2U9IiNhOTdjOGMiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHBhdGggZD0iTTE1IDEyaDE4bDIuNiA1LjJjLjUgMSAuOCAyLjEuOCAzLjNWMzZhNiA2IDAgMCAxLTYgNkgxNy42YTYgNiAwIDAgMS02LTZWMjAuNWMwLTEuMi4zLTIuMy44LTMuM3oiIGZpbGw9IiNmZmY1ZjgiIGZpbGwtb3BhY2l0eT0iLjg1IiBzdHJva2U9IiNhOTdjOGMiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI0IDIwbDIgNC4zIDQuNy41LTMuNSAzLjIgMSA0LjYtNC4yLTIuNC00LjIgMi40IDEtNC42LTMuNS0zLjIgNC43LS41eiIgZmlsbD0iI2U4YTdiOCIgc3Ryb2tlPSIjY2Y4Mjk5IiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjE3IiBjeT0iMzYiIHI9IjEuNiIgZmlsbD0iI2Y0Y2JkNiIvPjxjaXJjbGUgY3g9IjMxLjUiIGN5PSIzNy41IiByPSIxLjMiIGZpbGw9IiNmNGNiZDYiLz48L3N2Zz4K',
+        diary: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3QgeD0iMTEiIHk9IjYiIHdpZHRoPSIyNyIgaGVpZ2h0PSIzNiIgcng9IjQiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2E5N2M4YyIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48cGF0aCBkPSJNMTEgMTJoMjciIHN0cm9rZT0iI2Y0Y2JkNiIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHBhdGggZD0iTTE2IDIwaDE3TTE2IDI2aDE3TTE2IDMyaDExIiBzdHJva2U9IiNjZjgyOTkiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIxMSIgY3k9IjE1IiByPSIyIiBmaWxsPSIjZThhN2I4Ii8+PGNpcmNsZSBjeD0iMTEiIGN5PSIyNCIgcj0iMiIgZmlsbD0iI2U4YTdiOCIvPjxjaXJjbGUgY3g9IjExIiBjeT0iMzMiIHI9IjIiIGZpbGw9IiNlOGE3YjgiLz48L3N2Zz4K',
+        letter: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3QgeD0iNiIgeT0iMTMiIHdpZHRoPSIzNiIgaGVpZ2h0PSIyNCIgcng9IjQiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2E5N2M4YyIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48cGF0aCBkPSJNNyAxNS41IDI0IDI4IDQxIDE1LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E5N2M4YyIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yNCAzNi41cy00LjYtMy00LjYtNi4xYzAtMS43IDEuMi0zIDIuNy0zIC44IDAgMS41LjQgMS45IDEgLjQtLjYgMS4xLTEgMS45LTEgMS41IDAgMi43IDEuMyAyLjcgMyAwIDMuMS00LjYgNi4xLTQuNiA2LjF6IiBmaWxsPSIjZThhN2I4Ii8+PC9zdmc+Cg==',
+        moments: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZD0iTTEzIDZoMjRhMyAzIDAgMCAxIDMgM3YzMGEzIDMgMCAwIDEtMyAzSDEzeiIgZmlsbD0iI2Y0Y2JkNiIgc3Ryb2tlPSIjYTk3YzhjIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMyA2djM2IiBzdHJva2U9IiNhOTdjOGMiIHN0cm9rZS13aWR0aD0iMS44Ii8+PGNpcmNsZSBjeD0iMjciIGN5PSIxOSIgcj0iNi40IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNjZjgyOTkiIHN0cm9rZS13aWR0aD0iMS42Ii8+PGNpcmNsZSBjeD0iMjQuOCIgY3k9IjE4LjQiIHI9IjEuMSIgZmlsbD0iIzViNGE1MiIvPjxjaXJjbGUgY3g9IjI5LjIiIGN5PSIxOC40IiByPSIxLjEiIGZpbGw9IiM1YjRhNTIiLz48cGF0aCBkPSJNMjUuNCAyMS40YzEgLjggMi4yLjggMy4yIDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2NmODI5OSIgc3Ryb2tlLXdpZHRoPSIxLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMCAzMWgxNE0yMCAzNmg5IiBzdHJva2U9IiNjZjgyOTkiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNDAgMTRoNHY3aC00ek00MCAyN2g0djdoLTR6IiBmaWxsPSIjZThhN2I4IiBzdHJva2U9IiNhOTdjOGMiIHN0cm9rZS13aWR0aD0iMS4zIi8+PC9zdmc+Cg==',
+        calendar: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3QgeD0iNyIgeT0iMTAiIHdpZHRoPSIzNCIgaGVpZ2h0PSIzMSIgcng9IjUiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2E5N2M4YyIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48cGF0aCBkPSJNNyAxNWE1IDUgMCAwIDEgNS01aDI0YTUgNSAwIDAgMSA1IDV2NEg3eiIgZmlsbD0iI2U4YTdiOCIvPjxwYXRoIGQ9Ik0xNSA2djdNMzMgNnY3IiBzdHJva2U9IiNhOTdjOGMiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48ZyBmaWxsPSIjY2Y4Mjk5Ij48Y2lyY2xlIGN4PSIxNSIgY3k9IjI2IiByPSIxLjkiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjI2IiByPSIxLjkiLz48Y2lyY2xlIGN4PSIzMyIgY3k9IjI2IiByPSIxLjkiLz48Y2lyY2xlIGN4PSIxNSIgY3k9IjM0IiByPSIxLjkiLz48Y2lyY2xlIGN4PSIzMyIgY3k9IjM0IiByPSIxLjkiLz48L2c+PHBhdGggZD0iTTI0IDM4LjZzLTMuNC0yLjItMy40LTQuNWMwLTEuMy45LTIuMiAyLTIuMi42IDAgMS4xLjMgMS40LjcuMy0uNC44LS43IDEuNC0uNyAxLjEgMCAyIC45IDIgMi4yIDAgMi4zLTMuNCA0LjUtMy40IDQuNXoiIGZpbGw9IiNlOGE3YjgiLz48L3N2Zz4K',
+        novel: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZD0iTTI0IDEzYy0zLjQtMi44LTcuOC00LjItMTMtNC4ydjI2YzUuMiAwIDkuNiAxLjQgMTMgNC4yIDMuNC0yLjggNy44LTQuMiAxMy00LjJ2LTI2Yy01LjIgMC05LjYgMS40LTEzIDQuMnoiIGZpbGw9IiNmYmU3ZWUiIHN0cm9rZT0iI2E5N2M4YyIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjQgMTN2MjYiIHN0cm9rZT0iI2U4YTdiOCIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48cGF0aCBkPSJNMTcgMTguNWMxLjYuMSAyLjkuNSA0IDEuMk0zMSAxOC41Yy0xLjYuMS0yLjkuNS00IDEuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjY2Y4Mjk5IiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+Cg==',
+        door: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZD0iTTI0IDEzYy0zLjQtMi44LTcuOC00LjItMTMtNC4ydjI2YzUuMiAwIDkuNiAxLjQgMTMgNC4yIDMuNC0yLjggNy44LTQuMiAxMy00LjJ2LTI2Yy01LjIgMC05LjYgMS40LTEzIDQuMnoiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2E5N2M4YyIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjQgMTN2MjYiIHN0cm9rZT0iI2U4YTdiOCIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48cGF0aCBkPSJNMTUuNSAxNi41YzIuMi4xIDQgLjYgNS41IDEuNU0xNS41IDIxLjVjMi4yLjEgNCAuNiA1LjUgMS41TTMyLjUgMTYuNWMtMi4yLjEtNCAuNi01LjUgMS41TTMyLjUgMjEuNWMtMi4yLjEtNCAuNi01LjUgMS41IiBmaWxsPSJub25lIiBzdHJva2U9IiNjZjgyOTkiIHN0cm9rZS13aWR0aD0iMS43IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjQgMzQuNXMtMy0yLTMtNGMwLTEuMS44LTIgMS44LTIgLjUgMCAuOS4yIDEuMi42LjMtLjQuNy0uNiAxLjItLjYgMSAwIDEuOC45IDEuOCAyIDAgMi0zIDQtMyA0eiIgZmlsbD0iI2U4YTdiOCIvPjwvc3ZnPgo=',
+        photo: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3QgeD0iNyIgeT0iMTAiIHdpZHRoPSIzNCIgaGVpZ2h0PSIyOCIgcng9IjUiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2E5N2M4YyIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48cGF0aCBkPSJNMTMgMTVsLTEuOC00LjRMMTcgMTNNMzUgMTVsMS44LTQuNEwzMSAxMyIgZmlsbD0iI2Y0Y2JkNiIgc3Ryb2tlPSIjYTk3YzhjIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjI0IiBjeT0iMjIiIHI9IjgiIGZpbGw9IiNmYmU3ZWUiIHN0cm9rZT0iI2U4YTdiOCIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48Y2lyY2xlIGN4PSIyMSIgY3k9IjIxLjQiIHI9IjEuMyIgZmlsbD0iIzViNGE1MiIvPjxjaXJjbGUgY3g9IjI3IiBjeT0iMjEuNCIgcj0iMS4zIiBmaWxsPSIjNWI0YTUyIi8+PHBhdGggZD0iTTIyLjQgMjQuNmMxIC45IDIuMi45IDMuMiAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNjZjgyOTkiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTYgMzQuNWgxNiIgc3Ryb2tlPSIjZThhN2I4IiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+Cg==',
+        music: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PGNpcmNsZSBjeD0iMTYiIGN5PSIzNSIgcj0iNiIgZmlsbD0iI2Y0Y2JkNiIgc3Ryb2tlPSIjYTk3YzhjIiBzdHJva2Utd2lkdGg9IjEuOCIvPjxjaXJjbGUgY3g9IjM1IiBjeT0iMzEiIHI9IjYiIGZpbGw9IiNmYmU3ZWUiIHN0cm9rZT0iI2E5N2M4YyIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48cGF0aCBkPSJNMjIgMzVWMTNsMTktNHYyMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTk3YzhjIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTIyIDEzbDE5LTR2N2wtMTkgNHoiIGZpbGw9IiNlOGE3YjgiIHN0cm9rZT0iI2E5N2M4YyIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIxNCIgY3k9IjM0IiByPSIxLjIiIGZpbGw9IiM1YjRhNTIiLz48Y2lyY2xlIGN4PSIxOCIgY3k9IjM0IiByPSIxLjIiIGZpbGw9IiM1YjRhNTIiLz48L3N2Zz4K',
+        heart: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZD0iTTI0IDZsNC43IDEwLjIgMTEuMSAxLjItOC4yIDcuNSAyLjMgMTFMMjQgMzAuM2wtOS45IDUuNiAyLjMtMTEtOC4yLTcuNSAxMS4xLTEuMnoiIGZpbGw9IiNmNGNiZDYiIHN0cm9rZT0iI2NmODI5OSIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIyMC41IiBjeT0iMjAiIHI9IjEuNCIgZmlsbD0iIzViNGE1MiIvPjxjaXJjbGUgY3g9IjI3LjUiIGN5PSIyMCIgcj0iMS40IiBmaWxsPSIjNWI0YTUyIi8+PHBhdGggZD0iTTIxLjYgMjMuNmMxLjUgMS4yIDMuMyAxLjIgNC44IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2NmODI5OSIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=',
+        ribbon: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZD0iTTggMTZoMjBNMzYgMTZoNE04IDMyaDZNMjIgMzJoMTgiIHN0cm9rZT0iI2NmODI5OSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMTYiIHI9IjUuNCIgZmlsbD0iI2Y0Y2JkNiIgc3Ryb2tlPSIjYTk3YzhjIiBzdHJva2Utd2lkdGg9IjEuNyIvPjxjaXJjbGUgY3g9IjE4IiBjeT0iMzIiIHI9IjUuNCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYTk3YzhjIiBzdHJva2Utd2lkdGg9IjEuNyIvPjxwYXRoIGQ9Ik0zMiAxOC44cy0yLjQtMS42LTIuNC0zLjJjMC0uOS42LTEuNiAxLjQtMS42LjQgMCAuOC4yIDEgLjUuMi0uMy42LS41IDEtLjUuOCAwIDEuNC43IDEuNCAxLjYgMCAxLjYtMi40IDMuMi0yLjQgMy4yeiIgZmlsbD0iI2NmODI5OSIvPjwvc3ZnPgo=',
+        globe: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PGNpcmNsZSBjeD0iMTgiIGN5PSIyMCIgcj0iMTAiIGZpbGw9IiNmYmU3ZWUiIHN0cm9rZT0iI2E5N2M4YyIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjIwIiByPSIxMCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYTk3YzhjIiBzdHJva2Utd2lkdGg9IjEuOCIvPjxjaXJjbGUgY3g9IjE1IiBjeT0iMTkiIHI9IjEuNSIgZmlsbD0iIzViNGE1MiIvPjxjaXJjbGUgY3g9IjIxIiBjeT0iMTkiIHI9IjEuNSIgZmlsbD0iIzViNGE1MiIvPjxjaXJjbGUgY3g9IjI4IiBjeT0iMTkiIHI9IjEuNSIgZmlsbD0iIzViNGE1MiIvPjxjaXJjbGUgY3g9IjM0IiBjeT0iMTkiIHI9IjEuNSIgZmlsbD0iIzViNGE1MiIvPjxwYXRoIGQ9Ik0xNS44IDIzLjRjMS40IDEuMiAzIDEuMiA0LjQgME0yOC44IDIzLjRjMS40IDEuMiAzIDEuMiA0LjQgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjY2Y4Mjk5IiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTI0IDQycy02LTMuOS02LThjMC0yLjIgMS42LTMuOSAzLjYtMy45IDEgMCAxLjkuNSAyLjQgMS4zLjUtLjggMS40LTEuMyAyLjQtMS4zIDIgMCAzLjYgMS43IDMuNiAzLjkgMCA0LjEtNiA4LTYgOHoiIGZpbGw9IiNlOGE3YjgiIHN0cm9rZT0iI2NmODI5OSIgc3Ryb2tlLXdpZHRoPSIxLjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4K',
+        gear: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PGcgZmlsbD0iI2Y0Y2JkNiIgc3Ryb2tlPSIjYTk3YzhjIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTI0IDZsMi42IDUuNCA1LjktMS42IDEgNiA1LjkgMS42LTIuNyA1LjQgNC40IDQuMi01LjIgMy4yLjYgNi02LTEuMi0zLjcgNC44LTMuNy00LjgtNiAxLjIuNi02LTUuMi0zLjIgNC40LTQuMi0yLjctNS40IDUuOS0xLjYgMS02IDUuOSAxLjZ6IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDIpIi8+PC9nPjxjaXJjbGUgY3g9IjI0IiBjeT0iMjYiIHI9IjcuNCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjY2Y4Mjk5IiBzdHJva2Utd2lkdGg9IjEuNiIvPjxwYXRoIGQ9Ik0yNCAzMC42cy0zLjgtMi41LTMuOC01YzAtMS40IDEtMi41IDIuMy0yLjUuNiAwIDEuMi4zIDEuNS44LjMtLjUuOS0uOCAxLjUtLjggMS4zIDAgMi4zIDEuMSAyLjMgMi41IDAgMi41LTMuOCA1LTMuOCA1eiIgZmlsbD0iI2U4YTdiOCIvPjwvc3ZnPgo=',
+        usage: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZD0iTTEyIDM4VjI0TTI0IDM4VjE1TTM2IDM4VjIwIiBzdHJva2U9IiNlOGE3YjgiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTggNDJoMzIiIHN0cm9rZT0iI2E5N2M4YyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yNCAxMi42cy00LTIuNi00LTUuM2MwLTEuNSAxLjEtMi42IDIuNC0yLjYuNyAwIDEuMy4zIDEuNi44LjMtLjUuOS0uOCAxLjYtLjggMS4zIDAgMi40IDEuMSAyLjQgMi42IDAgMi43LTQgNS4zLTQgNS4zeiIgZmlsbD0iI2NmODI5OSIvPjwvc3ZnPgo=',
+        paw: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3QgeD0iNyIgeT0iMjUiIHdpZHRoPSIxNSIgaGVpZ2h0PSIxNSIgcng9IjQiIGZpbGw9IiNmYmU3ZWUiIHN0cm9rZT0iI2E5N2M4YyIgc3Ryb2tlLXdpZHRoPSIxLjciLz48cmVjdCB4PSIyNiIgeT0iMjUiIHdpZHRoPSIxNSIgaGVpZ2h0PSIxNSIgcng9IjQiIGZpbGw9IiNmNGNiZDYiIHN0cm9rZT0iI2E5N2M4YyIgc3Ryb2tlLXdpZHRoPSIxLjciLz48cmVjdCB4PSIxNi41IiB5PSI3IiB3aWR0aD0iMTUiIGhlaWdodD0iMTUiIHJ4PSI0IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNhOTdjOGMiIHN0cm9rZS13aWR0aD0iMS43Ii8+PHBhdGggZD0iTTI0IDE3LjZzLTMtMi0zLTRjMC0xLjEuOC0yIDEuOC0yIC41IDAgLjkuMiAxLjIuNi4zLS40LjctLjYgMS4yLS42IDEgMCAxLjguOSAxLjggMiAwIDItMyA0LTMgNHoiIGZpbGw9IiNlOGE3YjgiLz48L3N2Zz4K',
+        phone: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZD0iTTExIDE3IDguNSA2LjUgMTkgMTEuNSIgZmlsbD0iI2Y0Y2JkNiIvPjxwYXRoIGQ9Ik0zNyAxN2wyLjUtMTAuNUwyOSAxMS41IiBmaWxsPSIjZjRjYmQ2Ii8+PGVsbGlwc2UgY3g9IjI0IiBjeT0iMjciIHJ4PSIxNi41IiByeT0iMTQuNSIgZmlsbD0iI2ZmZmZmZiIvPjxjaXJjbGUgY3g9IjE3LjUiIGN5PSIyNiIgcj0iMi4xIiBmaWxsPSIjNWI0YTUyIi8+PGNpcmNsZSBjeD0iMzAuNSIgY3k9IjI2IiByPSIyLjEiIGZpbGw9IiM1YjRhNTIiLz48cGF0aCBkPSJNMjIuNiAzMS4yaDIuOGwtMS40IDEuN3oiIGZpbGw9IiNlOGE3YjgiLz48cGF0aCBkPSJNMjQgMzIuOWMtLjggMS41LTIuNiAxLjktNCAuOU0yNCAzMi45Yy44IDEuNSAyLjYgMS45IDQgLjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M5OGE5YyIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjEyLjUiIGN5PSIzMS41IiByPSIyLjYiIGZpbGw9IiNmNGNiZDYiIG9wYWNpdHk9Ii44NSIvPjxjaXJjbGUgY3g9IjM1LjUiIGN5PSIzMS41IiByPSIyLjYiIGZpbGw9IiNmNGNiZDYiIG9wYWNpdHk9Ii44NSIvPjwvc3ZnPgo=',
+        windows: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3QgeD0iNiIgeT0iOSIgd2lkdGg9IjM2IiBoZWlnaHQ9IjMwIiByeD0iNSIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYTk3YzhjIiBzdHJva2Utd2lkdGg9IjEuOCIvPjxwYXRoIGQ9Ik02IDE0YTUgNSAwIDAgMSA1LTVoMjZhNSA1IDAgMCAxIDUgNXYzSDZ6IiBmaWxsPSIjZjRjYmQ2Ii8+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMyIgcj0iMS43IiBmaWxsPSIjY2Y4Mjk5Ii8+PGNpcmNsZSBjeD0iMTgiIGN5PSIxMyIgcj0iMS43IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4IDIzbC01IDUgNSA1TTMwIDIzbDUgNS01IDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2NmODI5OSIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPgo=',
+        box: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3QgeD0iOCIgeT0iOCIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE0IiByeD0iNC41IiBmaWxsPSIjZmJlN2VlIiBzdHJva2U9IiNhOTdjOGMiIHN0cm9rZS13aWR0aD0iMS43Ii8+PHJlY3QgeD0iMjYiIHk9IjgiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxNCIgcng9IjQuNSIgZmlsbD0iI2Y0Y2JkNiIgc3Ryb2tlPSIjYTk3YzhjIiBzdHJva2Utd2lkdGg9IjEuNyIvPjxyZWN0IHg9IjgiIHk9IjI2IiB3aWR0aD0iMTQiIGhlaWdodD0iMTQiIHJ4PSI0LjUiIGZpbGw9IiNmNGNiZDYiIHN0cm9rZT0iI2E5N2M4YyIgc3Ryb2tlLXdpZHRoPSIxLjciLz48cGF0aCBkPSJNMzMgMjd2MTJNMjcgMzNoMTIiIHN0cm9rZT0iI2NmODI5OSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K'
+      };
+      function art(name) {
+        return '<img class="art" src="' + ART[name] + '" alt="" aria-hidden="true">';
+      }
+      var appSeq = 0;
+      function app(name, icon, col, row) {
+        var b = document.createElement('button');
+        b.className = 'app ' + ['tilt-a', 'tilt-b', 'tilt-c'][(appSeq++) % 3];
+        b.type = 'button';
+        b.setAttribute('aria-label', name);
+        b.dataset.app = name;
+        b.dataset.icon = icon;
+        if (col) b.style.gridColumn = col;
+        if (row) b.style.gridRow = row;
+        b.innerHTML = '<span class="tile">' + art(icon) + '</span><span class="label">' + name + '</span>';
+        b.addEventListener('click', function () { if (!suppressClick) openRoom(name, icon); });
+        return b;
+      }
+      var track = document.getElementById('track');
+
+      /* 三页都只有散排图标，小组件先不加 */
+      var PAGES_DATA = [
+        [['聊天','chat',1,1], ['记忆','moon',3,1], ['日记','diary',4,2],
+         ['信','letter',2,3], ['朋友圈','moments',1,4], ['日历','calendar',3,5]],
+        [['小说','novel',2,1], ['奇遇','door',4,1], ['相册','photo',1,2],
+         ['音乐','music',3,3], ['心情','heart',4,4], ['装扮','ribbon',2,4],
+         ['世界','globe',3,5]],
+        [['设置','gear',1,1], ['用量','usage',3,2], ['工具','paw',4,1],
+         ['电话','phone',2,3], ['换窗口','windows',1,4], ['备份','box',3,5]]
+      ];
+      PAGES_DATA.forEach(function (items) {
+        var pg = document.createElement('section');
+        pg.className = 'page';
+        var g = document.createElement('div');
+        g.className = 'grid';
+        items.forEach(function (it) { g.appendChild(app(it[0], it[1], it[2], it[3])); });
+        pg.appendChild(g);
+        track.appendChild(pg);
+      });
+
+      /* Dock：Mio 弯弯机那种宽白圆角条，四个小图均分，图标下面带小字名字 */
+      var dock = document.getElementById('dock');
+      [['聊天', 'chat'], ['记忆', 'moon'], ['日记', 'diary'], ['设置', 'gear']].forEach(function (it) {
+        dock.appendChild(app(it[0], it[1]));
+      });
+
+      /* ---------- 整页滑动翻页 ---------- */
+      var viewport = document.getElementById('viewport');
+      var dotsBox = document.getElementById('dots');
+      var PAGES = 3, page = 0, suppressClick = false;
+      var dots = [];
+      for (var i = 0; i < PAGES; i++) {
+        (function (i) {
+          var d = document.createElement('button');
+          d.type = 'button';
+          d.setAttribute('aria-label', '第 ' + (i + 1) + ' 页');
+          d.innerHTML = '<i></i>';
+          d.addEventListener('click', function () { go(i); });
+          dotsBox.appendChild(d);
+          dots.push(d);
+        })(i);
+      }
+      function paintDots() {
+        dots.forEach(function (d, i) { d.classList.toggle('on', i === page); });
+      }
+      function place(extra) {
+        track.style.transform = 'translateX(calc(' + (-page * 100) + '% + ' + (extra || 0) + 'px))';
+      }
+      var pageEls = Array.prototype.slice.call(track.children);
+      var hideTimer = null;
+      function showAll() {
+        clearTimeout(hideTimer);
+        pageEls.forEach(function (p) { p.style.visibility = 'visible'; p.removeAttribute('aria-hidden'); });
+      }
+      function hideRest() {
+        pageEls.forEach(function (p, i) {
+          p.style.visibility = i === page ? 'visible' : 'hidden';
+          if (i === page) p.removeAttribute('aria-hidden'); else p.setAttribute('aria-hidden', 'true');
+        });
+      }
+      function go(i) {
+        page = Math.max(0, Math.min(PAGES - 1, i));
+        showAll();
+        track.classList.add('settling');
+        place(0);
+        paintDots();
+        hideTimer = setTimeout(hideRest, 500);
+      }
+      place(0); paintDots(); hideRest();
+
+      var drag = null;
+      viewport.addEventListener('pointerdown', function (e) {
+        drag = { x: e.clientX, y: e.clientY, dx: 0, t: Date.now(), id: e.pointerId, locked: false };
+        track.classList.remove('settling');
+      });
+      viewport.addEventListener('pointermove', function (e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        if (!drag.locked) {
+          if (Math.abs(dx) < 7 && Math.abs(dy) < 7) return;
+          if (Math.abs(dy) > Math.abs(dx) * 1.4) { drag = null; return; }
+          drag.locked = true;
+          showAll();
+          viewport.classList.add('dragging');
+          try { viewport.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+        drag.dx = dx;
+        var shown = dx;
+        if ((page === 0 && dx > 0) || (page === PAGES - 1 && dx < 0)) shown = dx * 0.32;
+        place(shown);
+      });
+      function endDrag() {
+        if (!drag) return;
+        var dx = drag.dx, dt = Math.max(1, Date.now() - drag.t);
+        var wasLocked = drag.locked;
+        drag = null;
+        viewport.classList.remove('dragging');
+        if (!wasLocked) return;
+        suppressClick = true;
+        setTimeout(function () { suppressClick = false; }, 80);
+        var flick = Math.abs(dx) / dt > 0.45 && Math.abs(dx) > 24;
+        if (dx < -58 || (flick && dx < 0)) go(page + 1);
+        else if (dx > 58 || (flick && dx > 0)) go(page - 1);
+        else go(page);
+      }
+      viewport.addEventListener('pointerup', endDrag);
+      viewport.addEventListener('pointercancel', endDrag);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') go(page + 1);
+        if (e.key === 'ArrowLeft') go(page - 1);
+        if (e.key === 'Escape') closeSheet();
+      });
+
+      /* ---------- 小房间 / 定日子 ---------- */
+      var scrim = document.getElementById('scrim');
+      var sheet = document.getElementById('sheet');
+      function closeSheet() { scrim.classList.remove('open'); sheet.classList.remove('open'); }
+      scrim.addEventListener('click', closeSheet);
+      function show(html) {
+        sheet.innerHTML = html;
+        scrim.classList.add('open');
+        sheet.classList.add('open');
+      }
+      function openRoom(name, icon) {
+        show('<div class="tile">' + art(icon) + '</div><h2>' + name + '</h2>' +
+          '<p>这间房还没搬进来，先占个位置</p>' +
+          '<div class="row"><button class="btn main" id="sheetClose" type="button">回桌面</button></div>');
+        document.getElementById('sheetClose').addEventListener('click', closeSheet);
+      }
+
+    </script>
+  </body>
+</html>
