@@ -34,8 +34,8 @@
         /* 图标尺寸跟着屏幕走，不写死像素：正常手机约 66px，
            浏览器切电脑版（视口变宽一倍多）也同比例放大，不会缩成小点；
            宽屏电脑则被高度拦住，不至于大得离谱 */
-        --icon: clamp(42px, min(13.5vw, 6.8vh), 54px);
-        --icon: clamp(42px, min(13.5vw, 6.8dvh), 54px);
+        --icon: clamp(40px, min(12.5vw, 6vh), 50px);
+        --icon: clamp(40px, min(12.5vw, 6dvh), 50px);
         --dock-h: calc(var(--icon) * 1.24 + 12px);
         --dock-gap: calc(var(--icon) * 0.18);
       }
@@ -107,7 +107,7 @@
         justify-content: stretch;
       }
 
-      /* ---------- 图标网格：四列，散着排 ----------
+      /* ---------- 图标网格：4 列 x 8 行，散着排 ----------
          行距照正常小手机的比例定，不再拉满整屏高，散归散、中间不空一大片；
          手机上全宽，宽屏电脑上按图标比例收在中间，底仍是整张壁纸 */
       .grid {
@@ -118,7 +118,7 @@
         margin: 0 auto;
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        grid-template-rows: repeat(6, minmax(0, 1fr));
+        grid-template-rows: repeat(8, minmax(0, 1fr));
         align-content: stretch;
         column-gap: 8px;
         row-gap: 4px;
@@ -690,7 +690,8 @@
       }
       var track = document.getElementById('track');
 
-      /* 每页最多 8 个图标（两行四个），dock 里的聊天/记忆/日记/设置不再重复放桌面 */
+      var GRID_COLS = 4, GRID_ROWS = 8;   /* 桌面 4 列 x 8 行 */
+      /* 每页默认放 8 个图标（两行四个），dock 里的聊天/记忆/日记/设置不再重复放桌面 */
       var PAGES_DATA = [
         [['Love Letters','letter'], ['朋友圈','moments'], ['日历','calendar'], ['小说','novel'],
          ['奇遇','door'], ['相册','photo'], ['音乐','music'], ['心情','heart']],
@@ -703,7 +704,7 @@
       var WG_ITEMS = {};
       try { WG_ITEMS = JSON.parse(localStorage.getItem('maomao.wgItems') || '{}') || {}; } catch (e) {}
       function dwSize(k) {
-        if (k.indexOf('lk:') === 0) { var w = lkItem(k.slice(3)); if (!w) return null; var a = String(w.size || '2x2').split('x'); return [Math.min(4, +a[1] || 2), Math.min(4, +a[0] || 2)]; }
+        if (k.indexOf('lk:') === 0) { var w = lkItem(k.slice(3)); if (!w) return null; var a = String(w.size || '2x2').split('x'); return [Math.min(GRID_COLS, +a[1] || 2), Math.min(GRID_ROWS, +a[0] || 2)]; }
         if (DW_SIZE[k]) return DW_SIZE[k]; var it = WG_ITEMS[k]; return it ? (it.size === 's' ? [2, 2] : it.size === 'l' ? [4, 4] : [4, 2]) : null;
       }
       var deskW = [];
@@ -726,22 +727,22 @@
         return pg;
       }
       function pageOcc(p) {
-        while (occ.length <= p) { var o = []; for (var z = 0; z < 24; z++) o.push(false); occ.push(o); }
+        while (occ.length <= p) { var o = []; for (var z = 0; z < GRID_COLS * GRID_ROWS; z++) o.push(false); occ.push(o); }
         while (track.children.length <= p) newPage();
         return occ[p];
       }
       function okSpot(p, r, c, w, h) {
-        if (p < 0 || r < 0 || c < 0 || c + w > 4 || r + h > 6) return false;
+        if (p < 0 || r < 0 || c < 0 || c + w > GRID_COLS || r + h > GRID_ROWS) return false;
         var o = pageOcc(p);
-        for (var i = r; i < r + h; i++) for (var j = c; j < c + w; j++) if (o[i * 4 + j]) return false;
+        for (var i = r; i < r + h; i++) for (var j = c; j < c + w; j++) if (o[i * GRID_COLS + j]) return false;
         return true;
       }
       function findSpot(w, h) {
-        for (var p = 0; ; p++) for (var r = 0; r < 6; r++) for (var c = 0; c < 4; c++) if (okSpot(p, r, c, w, h)) return [p, r, c];
+        for (var p = 0; ; p++) for (var r = 0; r < GRID_ROWS; r++) for (var c = 0; c < GRID_COLS; c++) if (okSpot(p, r, c, w, h)) return [p, r, c];
       }
       function keyOf(el) { return el.classList.contains('dw') ? 'w:' + el.dataset.w : 'a:' + el.dataset.app; }
       function sizeOf(el) { return el.classList.contains('dw') ? dwSize(el.dataset.w) : [1, 1]; }
-      function mark(p, r, c, w, h, v) { var o = pageOcc(p); for (var i = r; i < r + h; i++) for (var j = c; j < c + w; j++) o[i * 4 + j] = v; }
+      function mark(p, r, c, w, h, v) { var o = pageOcc(p); for (var i = r; i < r + h; i++) for (var j = c; j < c + w; j++) o[i * GRID_COLS + j] = v; }
       function putAt(el, p, r, c) {
         var sz = sizeOf(el);
         pageOcc(p);
@@ -1325,11 +1326,11 @@
       }
       function cellAt(x, y) {
         var g = track.children[page].querySelector('.grid').getBoundingClientRect();
-        return [Math.floor((x - g.left) / (g.width / 4)), Math.floor((y - g.top) / (g.height / 6)), g];
+        return [Math.floor((x - g.left) / (g.width / GRID_COLS)), Math.floor((y - g.top) / (g.height / GRID_ROWS)), g];
       }
       function startItemDrag(el, x, y) {
         var r = el.getBoundingClientRect(), sz = sizeOf(el), cell = cellAt(r.left + 2, r.top + 2);
-        var g = cell[2], cw = g.width / 4, ch = g.height / 6;
+        var g = cell[2], cw = g.width / GRID_COLS, ch = g.height / GRID_ROWS;
         var ghost = el.cloneNode(true);
         ghost.classList.add('drag-ghost');
         ghost.style.width = r.width + 'px'; ghost.style.height = r.height + 'px';
@@ -1357,7 +1358,7 @@
         clearTimeout(d.edgeT);
         d.ghost.remove(); d.el.classList.remove('drag-src');
         var el = d.el, sz = sizeOf(el), cell = cellAt(x, y);
-        var p = page, c = Math.max(0, Math.min(4 - sz[0], cell[0] - d.gx)), r = Math.max(0, Math.min(6 - sz[1], cell[1] - d.gy));
+        var p = page, c = Math.max(0, Math.min(GRID_COLS - sz[0], cell[0] - d.gx)), r = Math.max(0, Math.min(GRID_ROWS - sz[1], cell[1] - d.gy));
         var op = +el.dataset.p, or = +el.dataset.r, oc = +el.dataset.c;
         if (p === op && r === or && c === oc) return;
         mark(op, or, oc, sz[0], sz[1], false);
@@ -1388,15 +1389,16 @@
           if (e.target.closest('.dw-del')) return;
           var el = e.target.closest('.app, .dw'); if (!el) return;
           target = el; sx = e.clientX; sy = e.clientY; pid = e.pointerId;
+          try { el.setPointerCapture(e.pointerId); } catch (err) {}
           if (editing) { holdPending = true; return; }
           holdPending = true;
-          t = setTimeout(function () { t = null; enterEdit(); lpFired = true; }, 500);
+          t = setTimeout(function () { t = null; enterEdit(); lpFired = true; suppressClick = true; setTimeout(function () { suppressClick = false; }, 600); }, 450);
         });
         window.addEventListener('pointermove', function (e) {
           if (e.pointerId !== pid) return;
           if (itemDrag) { e.preventDefault(); moveItemDrag(e.clientX, e.clientY); return; }
           if (!target) return;
-          var far = Math.abs(e.clientX - sx) > 8 || Math.abs(e.clientY - sy) > 8;
+          var far = Math.abs(e.clientX - sx) > 14 || Math.abs(e.clientY - sy) > 14;
           if (!far) return;
           if (editing) { startItemDrag(target, sx, sy); moveItemDrag(e.clientX, e.clientY); target = null; return; }
           clearTimeout(t); t = null; target = null; holdPending = false;
@@ -1650,26 +1652,8 @@
       });
       document.getElementById('editDone').addEventListener('click', function () { custClosePanel(); exitEdit(); });
       document.getElementById('editAdd').addEventListener('click', function () { custClosePanel(); exitEdit(); openWidgets(); });
-      /* 长按空白桌面也进整理模式 */
-      (function () {
-        var t = null, x = 0, y = 0, pid = null;
-        viewport.addEventListener('pointerdown', function (e) {
-          if (editing || e.target.closest('.app, .dw, .dock, .cust-panel, .edit-bar')) return;
-          pid = e.pointerId; x = e.clientX; y = e.clientY; holdPending = true;
-          t = setTimeout(function () {
-            t = null; holdPending = false; enterEdit();
-            suppressClick = true; setTimeout(function () { suppressClick = false; }, 600);
-          }, 500);
-        });
-        viewport.addEventListener('pointermove', function (e) {
-          if (!t || e.pointerId !== pid) return;
-          if (Math.abs(e.clientX - x) > 8 || Math.abs(e.clientY - y) > 8) { clearTimeout(t); t = null; holdPending = false; }
-        });
-        ['pointerup', 'pointercancel'].forEach(function (ev) {
-          viewport.addEventListener(ev, function () { clearTimeout(t); t = null; if (!editing) holdPending = false; });
-        });
-        viewport.addEventListener('contextmenu', function (e) { if (!e.target.closest('.app, .dw')) e.preventDefault(); });
-      })();
+      /* 进整理模式只认长按图标/小组件（见上面 track 的长按），长按空白不再触发 */
+      viewport.addEventListener('contextmenu', function (e) { e.preventDefault(); });
       window.addEventListener('storage', function (e) {
         if (e.key === CUST_KEY) { cust = custLoad(); custApply(); custPaint(); }
         if (e.key === 'maomao.look') setTimeout(custApply, 0);
