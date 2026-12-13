@@ -534,7 +534,7 @@
 
       /* 每页最多 8 个图标（两行四个），dock 里的聊天/记忆/日记/设置不再重复放桌面 */
       var PAGES_DATA = [
-        [['时空明信片','letter'], ['朋友圈','moments'], ['日历','calendar'], ['小说','novel'],
+        [['Love Letters','letter'], ['朋友圈','moments'], ['日历','calendar'], ['小说','novel'],
          ['奇遇','door'], ['相册','photo'], ['音乐','music'], ['心情','heart']],
         [['装扮','ribbon'], ['世界','globe'], ['用量','usage'], ['工具','paw'],
          ['电话','phone'], ['换窗口','windows'], ['备份','box'], ['小组件','widgets']]
@@ -550,7 +550,7 @@
          坐标都是 0 起：页 p、行 r、列 c；第 1 页上面两行留给 Muse 的情侣小组件 */
       var LAYOUT = {};
       try { LAYOUT = JSON.parse(localStorage.getItem('maomao.layout') || '{}') || {}; } catch (e) {}
-      if (LAYOUT['a:信'] && !LAYOUT['a:时空明信片']) { LAYOUT['a:时空明信片'] = LAYOUT['a:信']; delete LAYOUT['a:信']; }   // 改名后保住原来的位置
+      ['a:信', 'a:时空明信片'].forEach(function (k) { if (LAYOUT[k] && !LAYOUT['a:Love Letters']) LAYOUT['a:Love Letters'] = LAYOUT[k]; delete LAYOUT[k]; });   // 改名后保住原来的位置
       var occ = [];
       function newPage() {
         var pg = document.createElement('section'); pg.className = 'page';
@@ -707,7 +707,7 @@
       }
       function openRoom(name, icon) {
         if (name === '小组件') { openWidgets(); return; }
-        if (name === '时空明信片') { openLetters(); return; }
+        if (name === 'Love Letters') { openLetters(); return; }
         show('<div class="tile">' + art(icon) + '</div><h2>' + name + '</h2>' +
           '<p>这间房还没搬进来，先占个位置</p>' +
           '<div class="row"><button class="btn main" id="sheetClose" type="button">回桌面</button></div>');
@@ -742,7 +742,7 @@
         if (!lettersRoom) {
           lettersRoom = document.createElement('div');
           lettersRoom.className = 'lt-room';
-          lettersRoom.innerHTML = '<iframe src="letters/index.html" title="时空明信片" allow="autoplay"></iframe>';
+          lettersRoom.innerHTML = '<iframe src="letters/index.html" title="Love Letters" allow="autoplay"></iframe>';
           document.body.appendChild(lettersRoom);
           var fr = lettersRoom.querySelector('iframe');
           fr.addEventListener('load', function () { try { ltSwipe(fr.contentDocument); } catch (e) {} });

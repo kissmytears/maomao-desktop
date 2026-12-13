@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>时空明信片</title>
+<title>Love Letters</title>
 <!-- 信箱改自 Postcards Out of Time，作者 lokilily，CC BY-NC 4.0 · https://github.com/lokilily/postcards-out-of-time
      改动：去掉服务器，信从本地 mailbox.zh.json 读，拆过的记在浏览器里。 -->
 <style>html, body { margin: 0; height: 100%; overflow: hidden; background: #e9eaf1 } @media (prefers-color-scheme: dark) { html, body { background: #000 } } postcard-rack { display: block; height: 100% }</style>
@@ -31,7 +31,7 @@
   const isOpen = id => box().letters.some(l => l.id === id && l.state === 'opened');
   await import('./postcards.js');
   const rack = document.createElement('postcard-rack');
-  rack.setAttribute('lang', 'zh'); rack.text = { title: '时空明信片' }; rack.setAttribute('src', '.');
+  rack.setAttribute('lang', 'zh'); rack.setAttribute('src', '.');
   rack.source = {
     async box() { return box(); },
     async letter(id) { if (!isOpen(id)) throw new Error('sealed'); return moved(data.full[id]); },
