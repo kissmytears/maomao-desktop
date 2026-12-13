@@ -3,200 +3,153 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>装扮</title>
-<!-- 猫猫桌面的「装扮」：照 Float 外观的分区来排（主题色 / 壁纸 / 图标 / Dock / 文字 / CSS 变量 / 导入导出 / 恢复默认），代码自己写。
-     小应用自己一套：浅色白玻璃黑字，夜间黑底白字，不跟桌面变色。 -->
+<title>外观</title>
+<!-- 猫猫桌面的「外观」：照 Float 外观的样子自己写（大卡混排、大圆角、颜色淡淡的）。
+     主题色只能调每一块的透明度，没有调色盘、没有一键配色。 -->
 <style>
-:root {
-  --bg: #f2f2f7; --card: rgba(255,255,255,.86); --text: #111; --sub: #8e8e93; --line: rgba(60,60,67,.14);
-  --accent: #000; --on-accent: #fff; --ui: "PingFang SC", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", "Heiti SC", sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #000; --card: rgba(28,28,30,.92); --text: #fff; --sub: #8e8e93; --line: rgba(84,84,88,.5); --accent: #fff; --on-accent: #000; }
-}
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: var(--ui); overflow: hidden; }
-button, input, textarea, select { font-family: inherit; color: inherit; }
-.pg { position: absolute; inset: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; background: var(--bg);
-  padding: calc(env(safe-area-inset-top, 0px) + 10px) 16px calc(env(safe-area-inset-bottom, 0px) + 40px);
-  transition: transform .32s cubic-bezier(.22,1,.36,1); }
-.pg.sub { transform: translateX(100%); }
-.pg.sub.in { transform: none; box-shadow: -10px 0 30px rgba(0,0,0,.08); }
-.pg.main.out { transform: translateX(-28%); }
-.nav { height: 44px; display: flex; align-items: center; gap: 4px; }
-.nav .back { border: 0; background: none; color: var(--accent); font-size: 17px; padding: 0 6px 0 0; display: flex; align-items: center; gap: 2px; }
-.nav .back svg { width: 12px; height: 20px; }
-h1 { font-size: 34px; font-weight: 700; margin: 2px 4px 14px; letter-spacing: .01em; }
-h2.t { font-size: 17px; font-weight: 600; text-align: center; position: absolute; left: 0; right: 0; top: calc(env(safe-area-inset-top, 0px) + 10px); line-height: 44px; margin: 0; pointer-events: none; }
-.gh { font-size: 13px; color: var(--sub); text-transform: uppercase; letter-spacing: .04em; margin: 22px 16px 7px; }
-.gf { font-size: 13px; color: var(--sub); margin: 7px 16px 0; line-height: 1.5; }
-.card { background: var(--card); border-radius: 14px; overflow: hidden; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
-.row { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 16px; position: relative; width: 100%; border: 0; background: none; text-align: left; font-size: 17px; }
-.row + .row::before { content: ""; position: absolute; top: 0; right: 0; left: 58px; border-top: .5px solid var(--line); }
-.card.plain .row + .row::before { left: 16px; }
-.row .ic { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; flex: none; color: var(--on-accent); background: var(--accent); }
-.row .ic svg { width: 18px; height: 18px; }
-.row .tx { flex: 1; min-width: 0; }
-.row .tx small { display: block; font-size: 13px; color: var(--sub); margin-top: 1px; }
-.row .val { color: var(--sub); font-size: 16px; }
-.row .chev { width: 8px; height: 14px; flex: none; color: #c4c4c7; }
-.row.danger { color: #ff3b30; justify-content: center; }
-.row.act { color: var(--accent); justify-content: center; }
-/* 开关 */
-.sw { width: 51px; height: 31px; border-radius: 16px; background: rgba(120,120,128,.24); position: relative; flex: none; border: 0; transition: background .2s; }
-.sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 3px 8px rgba(0,0,0,.15); transition: transform .22s; }
-.sw.on { background: var(--accent); } @media (prefers-color-scheme: dark) { .sw::after { background: #fff; } .sw.on::after { background: #000; } } .sw.on::after { transform: translateX(20px); }
-/* 步进（不用原生滑杆） */
-.step { display: flex; align-items: center; background: rgba(120,120,128,.12); border-radius: 9px; overflow: hidden; flex: none; }
-.step button { border: 0; background: none; width: 40px; height: 32px; font-size: 20px; }
-.step span { min-width: 46px; text-align: center; font-size: 15px; font-variant-numeric: tabular-nums; }
-/* 主题色 */
-.pal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 14px; }
-.pal button { border: 0; background: none; padding: 0; text-align: center; font-size: 13px; color: var(--sub); }
-.pal .sw3 { height: 70px; border-radius: 14px; display: grid; grid-template-columns: 1fr 1fr 1fr; overflow: hidden; border: 2px solid transparent; margin-bottom: 6px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
-.pal .on .sw3 { border-color: var(--accent); }
-.cpick { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); padding: 0; overflow: hidden; flex: none; position: relative; }
-.cpick input { position: absolute; inset: -8px; width: 50px; height: 50px; border: 0; padding: 0; opacity: 0; }
-/* 壁纸 */
-.walls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 14px; }
-.walls .w { aspect-ratio: 9 / 16; border-radius: 12px; background: center/cover no-repeat #ddd; position: relative; border: 2px solid transparent; overflow: hidden; }
-.walls .w.on { border-color: var(--accent); }
-.walls .w.add { display: grid; place-items: center; background: rgba(120,120,128,.12); color: var(--sub); font-size: 30px; border: 1.5px dashed rgba(120,120,128,.35); }
-.walls .w.def { background: #f4f4f5; display: grid; place-items: center; font-size: 12px; color: #8e8e93; }
-.walls .w .x { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: 50%; border: 0; background: rgba(0,0,0,.45); color: #fff; font-size: 14px; line-height: 22px; padding: 0; }
-.preview { margin: 14px auto 0; width: 46%; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; position: relative; background: #f4f4f5; box-shadow: 0 8px 24px rgba(0,0,0,.14); }
-.preview i { position: absolute; inset: -20px; background: center/cover no-repeat; }
-.preview b { position: absolute; inset: 0; background: #000; }
-/* 图标 */
-.icons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 8px; padding: 16px 12px; }
-.icons button { border: 0; background: none; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; color: var(--sub); }
-.icons .tl { width: 58px; height: 58px; border-radius: 15px; background: #fff; display: grid; place-items: center; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.1); position: relative; }
-.icons .tl img { width: 100%; height: 100%; object-fit: cover; }
-.icons .tl.orig img { width: 112%; height: 112%; object-fit: contain; }
-.icons .tl em { position: absolute; right: 3px; bottom: 3px; width: 9px; height: 9px; border-radius: 50%; background: #000; border: 1.5px solid #fff; }
-.dockpv { margin: 14px; height: 74px; border-radius: 24px; background: rgba(120,120,128,.1) center/cover no-repeat; position: relative; overflow: hidden; box-shadow: inset 0 0 0 .5px rgba(0,0,0,.08); }
-textarea { width: 100%; min-height: 180px; border: 0; background: none; padding: 14px 16px; font: 14px/1.6 ui-monospace, Menlo, monospace; resize: vertical; outline: none; }
-input.txt { border: 0; background: none; font-size: 17px; text-align: right; outline: none; flex: 1; min-width: 0; }
-.fontpv { padding: 18px 16px; font-size: 22px; line-height: 1.5; }
-
-/* 主题色：Float 那种分块，点哪块调哪块 */
-.chk { background-color: #fff; background-image: linear-gradient(45deg, #d9d9de 25%, transparent 25%, transparent 75%, #d9d9de 75%), linear-gradient(45deg, #d9d9de 25%, transparent 25%, transparent 75%, #d9d9de 75%); background-size: 14px 14px; background-position: 0 0, 7px 7px; }
-.roles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 10px; margin-top: 6px; }
-.roles button { border: 0; background: none; padding: 0; font-size: 13px; color: var(--text); text-align: center; }
-.roles .sq { aspect-ratio: 1; border-radius: 16px; overflow: hidden; margin-bottom: 7px; border: 2px solid var(--line); position: relative; }
-.roles .sq i { position: absolute; inset: 0; }
-.roles .on .sq { border-color: var(--text); border-width: 2.5px; }
-.ed { margin-top: 18px; border-radius: 20px; overflow: hidden; background: var(--card); border: 1px solid var(--line); }
-.sv { position: relative; height: 210px; touch-action: none; cursor: crosshair; }
-.sv::before, .sv::after { content: ""; position: absolute; inset: 0; }
-.sv::before { background: linear-gradient(90deg, #fff, rgba(255,255,255,0)); }
-.sv::after { background: linear-gradient(0deg, #000, rgba(0,0,0,0)); }
-.knob { position: absolute; width: 22px; height: 22px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 1px 6px rgba(0,0,0,.35); transform: translate(-50%, -50%); z-index: 2; pointer-events: none; }
-.edb { padding: 14px 18px 16px; background: rgba(120,120,128,.06); }
-.bar { position: relative; height: 16px; border-radius: 8px; touch-action: none; cursor: pointer; margin: 6px 0 14px; flex: 1; }
-.bar.hue { background: linear-gradient(90deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
-.bar .fill { position: absolute; inset: 0; border-radius: 8px; }
-.bar .knob { top: 50%; width: 24px; height: 24px; background: #fff; border: 0; }
-.brow { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--sub); }
-.brow .n { width: 44px; text-align: right; font-variant-numeric: tabular-nums; }
-.edn { display: flex; align-items: center; justify-content: space-between; font-size: 16px; font-weight: 500; }
-.edn input { width: 92px; border: 0; background: rgba(120,120,128,.12); border-radius: 8px; padding: 6px 8px; text-align: center; font: 14px ui-monospace, Menlo, monospace; color: var(--sub); outline: none; }
-.btns { display: flex; gap: 14px; margin-top: 20px; }
-.btns button { flex: 1; height: 52px; border-radius: 26px; font-size: 17px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; }
-.btns .ghost { background: var(--card); border: 1px solid var(--line); box-shadow: 0 2px 8px rgba(0,0,0,.05); }
-.btns .solid { background: var(--accent); color: var(--on-accent); border: 0; }
-.btns svg { width: 20px; height: 20px; }
-.chips { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 6px; scrollbar-width: none; }
-.chips::-webkit-scrollbar { display: none; }
-.chips button { flex: none; border: 1px solid var(--line); background: var(--card); border-radius: 18px; padding: 6px 12px 6px 6px; display: flex; align-items: center; gap: 7px; font-size: 14px; }
-.chips button.on { border-color: var(--text); }
-.chips b { width: 22px; height: 22px; border-radius: 50%; display: block; }
-
-/* 内置主题：点一下全套换 */
-.themes { display: flex; gap: 12px; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: none; }
-.themes::-webkit-scrollbar { display: none; }
-.themes button { flex: none; width: 104px; border: 0; background: none; padding: 0; text-align: center; font-size: 13px; color: var(--text); }
-.themes .th { height: 168px; border-radius: 18px; background: #f4f4f5 center/cover no-repeat; border: 2px solid var(--line); margin-bottom: 7px; position: relative; overflow: hidden; }
-.themes .on .th { border-color: var(--text); border-width: 2.5px; }
-.themes .th em { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); font-style: normal; font-size: 11px; background: rgba(0,0,0,.72); color: #fff; padding: 3px 9px; border-radius: 10px; white-space: nowrap; }
-/* 弹窗 */
-.toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 40px); transform: translateX(-50%) translateY(20px); background: rgba(30,30,30,.86); color: #fff; padding: 10px 18px; border-radius: 20px; font-size: 14px; opacity: 0; transition: .25s; pointer-events: none; z-index: 99; white-space: nowrap; }
-.toast.on { opacity: 1; transform: translateX(-50%); }
-.mask { position: fixed; inset: 0; background: rgba(0,0,0,.3); display: none; align-items: flex-end; z-index: 90; }
-.mask.on { display: flex; }
-.sheet { width: 100%; padding: 8px 8px calc(env(safe-area-inset-bottom, 0px) + 8px); }
-.sheet .card { margin-bottom: 8px; }
-.sheet .row { justify-content: center; color: var(--accent); }
-.sheet .ttl { font-size: 13px; color: var(--sub); text-align: center; padding: 14px 16px; }
-.sheet .row.danger { color: #ff3b30; }
-.sheet .row.bold { font-weight: 600; }
+:root{--bg:#f4f4f6;--card:#fbfbfc;--text:#2b2b2e;--sub:#9a9aa0;--line:rgba(60,60,67,.09);--accent:#111;--on-accent:#fff;--ui:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","Heiti SC",sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#161618;--card:#232326;--text:#f2f2f4;--sub:#8e8e93;--line:rgba(255,255,255,.08);--accent:#f2f2f4;--on-accent:#111}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:var(--ui);overflow:hidden}
+button,input,textarea{font-family:inherit;color:inherit}
+.pg{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg);padding:calc(env(safe-area-inset-top,0px) + 26px) 20px calc(env(safe-area-inset-bottom,0px) + 64px);transition:transform .32s cubic-bezier(.22,1,.36,1)}
+.pg.sub{transform:translateX(100%)}.pg.sub.in{transform:none;box-shadow:-10px 0 30px rgba(0,0,0,.06)}.pg.main.out{transform:translateX(-28%)}
+.nav{height:44px;display:flex;align-items:center;position:relative;margin-bottom:26px}
+.nav .back{border:0;background:none;color:var(--text);padding:8px 12px 8px 2px;display:flex;align-items:center}
+.nav .back svg{width:11px;height:19px}
+h2.t{font-size:17px;font-weight:600;text-align:center;position:absolute;left:0;right:0;top:0;line-height:44px;margin:0;pointer-events:none}
+.gh{font-size:12px;color:var(--sub);text-transform:uppercase;letter-spacing:.14em;margin:30px 2px 12px;font-weight:600}
+.gh:first-of-type{margin-top:6px}
+.card{background:var(--card);border-radius:26px;overflow:hidden}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.big{border:0;background:var(--card);border-radius:28px;padding:20px;text-align:left;min-height:138px;display:flex;flex-direction:column;position:relative;width:100%}
+.big b{font-size:17px;font-weight:700;display:block}
+.big small{font-size:12.5px;color:var(--sub);display:block;margin-top:4px}
+.big .soft{margin-top:auto;padding-top:18px}
+.big .chev{position:absolute;right:18px;bottom:22px;width:8px;height:14px;color:#c9c9ce}
+.wide{min-height:104px;justify-content:center}
+.wide .soft{position:absolute;left:20px;top:50%;transform:translateY(-50%);margin:0;padding:0}
+.wide .tx{margin-left:64px}
+.soft{width:46px;height:46px;border-radius:16px;display:grid;place-items:center}
+.soft svg{width:26px;height:26px}
+.s-pink{background:#fbe7ee;color:#d98aa5}.s-blue{background:#e3edfb;color:#7ea6d8}.s-amber{background:#fdf0dc;color:#d9a75e}.s-mint{background:#e2f2e9;color:#7cb894}.s-lilac{background:#ece7fa;color:#9a8ad0}.s-peach{background:#fde9e2;color:#dd9678}.s-grey{background:#ececef;color:#9a9aa0}
+.row{display:flex;align-items:center;gap:12px;min-height:54px;padding:10px 18px;position:relative;width:100%;border:0;background:none;text-align:left;font-size:16px}
+.row+.row::before{content:"";position:absolute;top:0;right:18px;left:18px;border-top:.5px solid var(--line)}
+.row .tx{flex:1;min-width:0}.row .tx small{display:block;font-size:12.5px;color:var(--sub);margin-top:1px}
+.row .val{color:var(--sub);font-size:15px}.row .chev{width:8px;height:14px;flex:none;color:#c9c9ce}
+.row.danger{color:#d96a63;justify-content:center}.row.act{justify-content:center;font-weight:600}
+.sw{width:51px;height:31px;border-radius:16px;background:rgba(120,120,128,.22);position:relative;flex:none;border:0;transition:background .2s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.14);transition:transform .22s}
+.sw.on{background:#b9cdbd}.sw.on::after{transform:translateX(20px)}
+.step{display:flex;align-items:center;background:rgba(120,120,128,.1);border-radius:12px;overflow:hidden;flex:none}
+.step button{border:0;background:none;width:40px;height:34px;font-size:19px;color:var(--sub)}
+.step span{min-width:48px;text-align:center;font-size:14.5px;font-variant-numeric:tabular-nums}
+.chk{background-color:#fff;background-image:linear-gradient(45deg,#e2e2e6 25%,transparent 25%,transparent 75%,#e2e2e6 75%),linear-gradient(45deg,#e2e2e6 25%,transparent 25%,transparent 75%,#e2e2e6 75%);background-size:14px 14px;background-position:0 0,7px 7px}
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 12px;margin-top:10px}
+.roles button{border:0;background:none;padding:0;font-size:12.5px;color:var(--text);text-align:center}
+.roles .sq{aspect-ratio:1;border-radius:20px;overflow:hidden;margin-bottom:8px;border:1.5px solid var(--line);position:relative}
+.roles .sq i{position:absolute;inset:0}
+.roles .on .sq{border-color:#55555a;border-width:2px}
+.btns{display:flex;gap:14px;margin-top:34px}
+.btns button{flex:1;height:54px;border-radius:27px;font-size:16.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}
+.btns .ghost{background:var(--card);border:1px solid var(--line)}
+.btns .solid{background:var(--accent);color:var(--on-accent);border:0}
+.btns svg{width:19px;height:19px}
+.themes{display:flex;gap:14px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}.themes::-webkit-scrollbar{display:none}
+.themes button{flex:none;width:108px;border:0;background:none;padding:0;text-align:center;font-size:13px;color:var(--text)}
+.themes .th{height:172px;border-radius:22px;background:#eee center/cover no-repeat;border:1.5px solid var(--line);margin-bottom:8px;position:relative;overflow:hidden}
+.themes .on .th{border-color:#55555a;border-width:2px}
+.themes .th em{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font-style:normal;font-size:11px;background:rgba(0,0,0,.66);color:#fff;padding:3px 9px;border-radius:10px;white-space:nowrap}
+.walls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px}
+.walls .w{aspect-ratio:9/16;border-radius:16px;background:center/cover no-repeat #e6e6e9;position:relative;border:2px solid transparent;overflow:hidden}
+.walls .w.on{border-color:#55555a}
+.walls .w.add{display:grid;place-items:center;background:rgba(120,120,128,.08);color:var(--sub);font-size:28px;border:1.5px dashed rgba(120,120,128,.3)}
+.walls .w.def{background:#f0f0f2;display:grid;place-items:center;font-size:12px;color:var(--sub)}
+.walls .w .x{position:absolute;top:5px;right:5px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.4);color:#fff;font-size:14px;line-height:22px;padding:0}
+.preview{margin:8px auto 4px;width:44%;aspect-ratio:9/16;border-radius:24px;overflow:hidden;position:relative;background:#eee;box-shadow:0 10px 28px rgba(0,0,0,.1)}
+.preview i{position:absolute;inset:-20px;background:center/cover no-repeat}.preview b{position:absolute;inset:0;background:#000}
+.icons{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 8px;padding:18px 12px}
+.icons button{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;color:var(--sub)}
+.icons .tl{width:58px;height:58px;border-radius:16px;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.07);position:relative}
+.icons .tl img{width:100%;height:100%;object-fit:cover}.icons .tl.orig img{width:112%;height:112%;object-fit:contain}
+.icons .tl em{position:absolute;right:3px;bottom:3px;width:9px;height:9px;border-radius:50%;background:#55555a;border:1.5px solid #fff}
+.dockpv{margin:16px;height:76px;border-radius:26px;background:rgba(120,120,128,.08) center/cover no-repeat;position:relative;overflow:hidden}
+textarea{width:100%;min-height:200px;border:0;background:none;padding:18px;font:14px/1.65 ui-monospace,Menlo,monospace;resize:vertical;outline:none}
+input.txt{border:0;background:none;font-size:16px;text-align:right;outline:none;flex:1;min-width:0}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 44px);transform:translateX(-50%) translateY(20px);background:rgba(40,40,44,.88);color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:99;white-space:nowrap}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.mask{position:fixed;inset:0;background:rgba(30,30,34,.32);display:none;align-items:flex-end;z-index:90}.mask.on{display:flex}
+.sheet{width:100%;padding:8px 10px calc(env(safe-area-inset-bottom,0px) + 10px)}
+.sheet .card{margin-bottom:10px;border-radius:26px}.sheet .row{justify-content:center}.sheet .ttl{font-size:13px;color:var(--sub);text-align:center;padding:16px}
+.sheet .row.danger{color:#d96a63}.sheet .row.bold{font-weight:600}
+.modal{position:fixed;inset:0;background:rgba(30,30,34,.34);display:none;align-items:center;justify-content:center;z-index:95;padding:26px}
+.modal.on{display:flex}
+.mcard{background:#fff;color:#2b2b2e;border-radius:30px;padding:28px 24px 22px;width:100%;max-width:400px;box-shadow:0 18px 50px rgba(0,0,0,.18)}
+@media(prefers-color-scheme:dark){.mcard{background:#26262a;color:#f2f2f4}}
+.mcard h3{text-align:center;font-size:17px;margin:0 0 24px;font-weight:600}
+.mprev{height:150px;border-radius:22px;overflow:hidden;position:relative;margin-bottom:22px}
+.mprev i{position:absolute;inset:0}
+.slrow{display:flex;align-items:center;gap:14px;font-size:14px;color:var(--sub)}
+.slrow .n{width:46px;text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:4px;border-radius:2px;background:rgba(120,120,128,.28);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18);border:.5px solid rgba(0,0,0,.06)}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18);border:.5px solid rgba(0,0,0,.06)}
+.mname{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:15.5px;font-weight:500}
+.mname span{color:var(--sub);font:13px ui-monospace,Menlo,monospace;font-weight:400}
+.mbtns{display:flex;gap:12px;margin-top:26px}
+.mbtns button{flex:1;height:52px;border-radius:26px;font-size:16px;font-weight:600;border:0}
+.mbtns .cancel{background:rgba(120,120,128,.12)}
+.mbtns .ok{background:#4a4a4e;color:#fff}
+.blackpill{width:100%;height:54px;border-radius:27px;border:0;background:#111;color:#fff;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:9px;margin-top:20px}
+.mnote{font-size:13px;color:var(--sub);line-height:1.65;margin-top:18px}
+.fontpv{text-align:center;font-size:21px;line-height:1.5;padding:6px 0 2px}
 </style>
 </head>
 <body>
-
 <div class="pg main" id="main">
-  <div class="nav"></div>
-  <h1>装扮</h1>
+  <div class="nav"><button class="back" id="main-back" aria-label="返回"><svg viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button><h2 class="t">外观</h2></div>
 
-  <div class="gh">主题</div>
+  <div class="gh">Theme Presets</div>
   <div class="themes" id="themes"></div>
 
   <div class="gh">Appearance</div>
-  <div class="card">
-    <button class="row" data-go="palette"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.6-.8 1.6-1.6 0-.5-.2-.8-.4-1.1-.3-.3-.4-.6-.4-1 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7" r="1.2" fill="currentColor"/><circle cx="15" cy="7.5" r="1.2" fill="currentColor"/></svg></span><span class="tx">主题色<small id="v-palette">分块调色</small></span><svg class="chev" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
-    <button class="row" data-go="wall"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.6"/></svg></span><span class="tx">壁纸<small>桌面背景</small></span><svg class="chev" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
-    <button class="row" data-go="icons"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg></span><span class="tx">图标<small id="v-icons">应用图标</small></span><svg class="chev" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
-    <button class="row" data-go="dock"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="14" width="18" height="6" rx="3"/><path d="M7 10h10"/></svg></span><span class="tx">Dock<small>底栏背景</small></span><svg class="chev" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  <div class="grid2">
+    <button class="big" data-go="palette"><span><b>主题色</b><small id="v-palette">透明度</small></span><span class="soft s-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.6-.8 1.6-1.6 0-.5-.2-.8-.4-1.1-.3-.3-.4-.6-.4-1 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.1" fill="currentColor"/><circle cx="10.5" cy="7" r="1.1" fill="currentColor"/><circle cx="15" cy="7.5" r="1.1" fill="currentColor"/></svg></span><svg class="chev" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <button class="big" data-go="wall"><span><b>壁纸</b><small>桌面背景</small></span><span class="soft s-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/></svg></span><svg class="chev" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <button class="big" data-go="icons"><span><b>图标</b><small id="v-icons">应用图标</small></span><span class="soft s-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg></span><svg class="chev" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <button class="big" data-go="dock"><span><b>Dock</b><small>底栏背景</small></span><span class="soft s-mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="14" width="18" height="6" rx="3"/><path d="M7 10h10"/></svg></span><svg class="chev" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
   </div>
 
   <div class="gh">System Settings</div>
   <div class="card">
-    <button class="row" data-go="font"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19L11 5h2l6 14M7.5 14h9"/></svg></span><span class="tx">文字<small id="v-font">系统黑体</small></span><svg class="chev" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
-    <div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7h14M5 12h9M5 17h11"/></svg></span><span class="tx">显示图标名字</span><button class="sw" id="sw-labels" aria-label="显示图标名字"></button></div>
+    <button class="row" data-font><span class="tx">文字<small id="v-font">系统黑体</small></span><svg class="chev" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <div class="row"><span class="tx">显示图标名字</span><button class="sw" id="sw-labels" aria-label="显示图标名字"></button></div>
   </div>
 
   <div class="gh">Advanced</div>
-  <div class="card">
-    <button class="row" data-go="css"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span><span class="tx">CSS 变量<small>主题包的小旋钮，一般不用碰</small></span><svg class="chev" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
-  </div>
+  <button class="big wide" data-go="css"><span class="soft s-lilac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span><span class="tx"><b>CSS 变量</b><small>自定义全局样式变量</small></span><svg class="chev" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
 
   <div class="gh">System</div>
-  <div class="card">
-    <button class="row" data-go="pack"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4v12M3 12l4 4 4-4M17 20V8M13 12l4-4 4 4"/></svg></span><span class="tx">主题导入 / 导出<small>美化包、备份与迁移</small></span><svg class="chev" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
-    <button class="row" id="btn-reset"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5"/></svg></span><span class="tx">恢复默认<small>回到原来的猫猫桌面</small></span></button>
+  <div class="grid2">
+    <button class="big" data-go="pack"><span><b>主题导入 / 导出</b><small>备份与迁移</small></span><span class="soft s-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v12M3 12l4 4 4-4M17 20V8M13 12l4-4 4 4"/></svg></span><svg class="chev" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <button class="big" id="btn-reset"><span><b>恢复默认</b><small>重置外观</small></span><span class="soft s-peach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5"/></svg></span><svg class="chev" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
   </div>
 </div>
 
-<!-- 主题色 -->
 <div class="pg sub" id="pg-palette">
-  <div class="nav"><button class="back" data-back><svg viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>装扮</button></div>
-  <h2 class="t">主题色</h2>
+  <div class="nav"><button class="back" data-back aria-label="返回"><svg viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button><h2 class="t">主题色</h2></div>
   <div class="roles" id="roles"></div>
-  <div class="ed">
-    <div class="sv" id="sv"><span class="knob" id="sv-k"></span></div>
-    <div class="edb">
-      <div class="brow">色相<div class="bar hue" id="hue"><span class="knob" id="hue-k"></span></div></div>
-      <div class="brow">透明度<div class="bar chk" id="alp"><i class="fill" id="alp-f"></i><span class="knob" id="alp-k"></span></div><span class="n" id="alp-n">100%</span></div>
-      <div class="edn"><span id="ed-name">图标底</span><input id="ed-hex" maxlength="7" spellcheck="false"></div>
-    </div>
-  </div>
   <div class="btns">
-    <button class="ghost" id="c-reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5"/></svg>重置</button>
-    <button class="solid" id="c-apply"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>应用</button>
+    <button class="ghost" id="c-reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5"/></svg>重置</button>
+    <button class="solid" id="c-apply"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3c3 4.5 6 7.8 6 11a6 6 0 1 1-12 0c0-3.2 3-6.5 6-11z"/></svg>应用</button>
   </div>
-  <div class="gh">一键配色</div>
-  <div class="chips" id="pal"></div>
-  <div class="gf">一键配色换的是猫猫原来那层粉；上面八块可以单独再调。小应用里面不跟着变。</div>
 </div>
 
-<!-- 壁纸 -->
 <div class="pg sub" id="pg-wall">
-  <div class="nav"><button class="back" data-back><svg viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>装扮</button></div>
-  <h2 class="t">壁纸</h2>
+  <div class="nav"><button class="back" data-back aria-label="返回"><svg viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button><h2 class="t">壁纸</h2></div>
   <div class="preview" id="wall-pv"><i></i><b></b></div>
   <div class="gh">壁纸库</div>
   <div class="card"><div class="walls" id="walls"></div></div>
-  <div class="gf">上传的壁纸都留在这里，点一下就换。</div>
   <div class="gh">效果</div>
   <div class="card">
     <div class="row"><span class="tx">模糊</span><div class="step" data-k="blur" data-min="0" data-max="30" data-s="2"><button>−</button><span></span><button>+</button></div></div>
@@ -205,74 +158,62 @@ input.txt { border: 0; background: none; font-size: 17px; text-align: right; out
   <input type="file" id="f-wall" accept="image/*" hidden>
 </div>
 
-<!-- 图标 -->
 <div class="pg sub" id="pg-icons">
-  <div class="nav"><button class="back" data-back><svg viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>装扮</button></div>
-  <h2 class="t">图标</h2>
-  <div class="gh">点图标上传自己的图片</div>
+  <div class="nav"><button class="back" data-back aria-label="返回"><svg viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button><h2 class="t">图标</h2></div>
+  <div class="gh">Icons</div>
   <div class="card"><div class="icons" id="icons"></div></div>
-  <div class="gf">带小黑点的是换过的。点它可以再换或还原。</div>
   <div class="gh">图标方案</div>
-  <div class="card plain" id="schemes"></div>
-  <div class="gf">把现在这套图标存起来，以后一键换回。</div>
+  <div class="card" id="schemes"></div>
   <input type="file" id="f-icon" accept="image/*" hidden>
 </div>
 
-<!-- Dock -->
 <div class="pg sub" id="pg-dock">
-  <div class="nav"><button class="back" data-back><svg viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>装扮</button></div>
-  <h2 class="t">Dock</h2>
-  <div class="gh">预览</div>
+  <div class="nav"><button class="back" data-back aria-label="返回"><svg viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button><h2 class="t">Dock</h2></div>
   <div class="card"><div class="dockpv" id="dock-pv"></div></div>
-  <div class="card" style="margin-top:14px">
+  <div class="card" style="margin-top:16px">
     <button class="row act" id="dock-up">点击上传 Dock 栏背景</button>
     <div class="row"><span class="tx">透明度</span><div class="step" data-k="dockop" data-min="10" data-max="100" data-s="10"><button>−</button><span></span><button>+</button></div></div>
   </div>
-  <div class="card" style="margin-top:14px"><button class="row danger" id="dock-clr">还原 Dock 栏背景</button></div>
+  <div class="card" style="margin-top:16px"><button class="row danger" id="dock-clr">还原 Dock 栏背景</button></div>
   <input type="file" id="f-dock" accept="image/*" hidden>
 </div>
 
-<!-- 文字 -->
-<div class="pg sub" id="pg-font">
-  <div class="nav"><button class="back" data-back><svg viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>装扮</button></div>
-  <h2 class="t">文字</h2>
-  <div class="gh">预览</div>
-  <div class="card"><div class="fontpv" id="font-pv">猫猫桌面 Love Letters 夜航船 0123</div></div>
-  <div class="card" style="margin-top:14px">
-    <div class="row"><span class="tx">当前字体</span><span class="val" id="font-name">系统黑体</span></div>
-    <button class="row act" id="font-up">上传字体</button>
-  </div>
-  <div class="gf">支持 TTF、OTF、WOFF。只换桌面的字，小应用里还是黑体。</div>
-  <div class="card" style="margin-top:14px"><button class="row danger" id="font-clr">清除字体</button></div>
-  <input type="file" id="f-font" accept=".ttf,.otf,.woff,.woff2,font/*" hidden>
-</div>
-
-<!-- CSS 变量 -->
 <div class="pg sub" id="pg-css">
-  <div class="nav"><button class="back" data-back><svg viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>装扮</button></div>
-  <h2 class="t">CSS 变量</h2>
-  <div class="gh">一行一个</div>
-  <div class="card"><textarea id="css" spellcheck="false" placeholder="--icon: 70px;
---ink: #5b4a52;"></textarea></div>
-  <div class="gf">主题包会自动填这里。能用的：--pink 主色、--pink-deep 深一点的主色、--rose2 浅粉、--lace 底色、--ink 字色、--ink-soft 浅字色、--icon 图标大小。</div>
-  <div class="card" style="margin-top:14px"><button class="row act" id="css-save">应用</button></div>
+  <div class="nav"><button class="back" data-back aria-label="返回"><svg viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button><h2 class="t">CSS 变量</h2></div>
+  <div class="card"><textarea id="css" spellcheck="false" placeholder="--icon: 70px;&#10;--ink: #5b4a52;"></textarea></div>
+  <div class="btns"><button class="solid" id="css-save">应用</button></div>
 </div>
 
-<!-- 导入导出 -->
 <div class="pg sub" id="pg-pack">
-  <div class="nav"><button class="back" data-back><svg viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>装扮</button></div>
-  <h2 class="t">主题导入 / 导出</h2>
+  <div class="nav"><button class="back" data-back aria-label="返回"><svg viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button><h2 class="t">主题导入 / 导出</h2></div>
   <div class="gh">导出</div>
   <div class="card">
     <div class="row"><span class="tx">美化包名字</span><input class="txt" id="pk-name" placeholder="我的猫猫桌面"></div>
     <button class="row act" id="pk-out">导出成文件</button>
   </div>
-  <div class="gf">壁纸、图标、Dock、字体、主题色和 CSS 变量都打包进一个 .json，可以发给别人。</div>
   <div class="gh">导入</div>
   <div class="card"><button class="row act" id="pk-in">选择美化包文件</button></div>
-  <div class="gf">导入会换掉现在的装扮，建议先导出一份留着。</div>
   <input type="file" id="f-pack" accept=".json,application/json" hidden>
 </div>
+
+<div class="modal" id="alpha-modal"><div class="mcard">
+  <h3 id="am-title">标题栏</h3>
+  <div class="mprev chk"><i id="am-prev"></i></div>
+  <div class="slrow">透明度<input type="range" id="am-range" min="0" max="100" step="1"><span class="n" id="am-n">100%</span></div>
+  <div class="mname"><b id="am-name">标题栏</b><span id="am-var">--c-header-bg</span></div>
+  <div class="mbtns"><button class="cancel" id="am-cancel">取消</button><button class="ok" id="am-ok">确定</button></div>
+</div></div>
+
+<div class="modal" id="font-modal"><div class="mcard">
+  <h3>文字</h3>
+  <div class="fontpv" id="font-pv">猫猫桌面 Love Letters</div>
+  <div class="slrow" style="margin-top:22px">文字缩放<input type="range" id="font-range" min="75" max="150" step="5"><span class="n" id="font-n">100%</span></div>
+  <button class="blackpill" id="font-up"><span style="font-size:19px">T</span>上传字体</button>
+  <div class="mnote">文字缩放：以当前设计字号为 100%，范围 75% ~ 150%。<br>字体：上传 .ttf / .otf / .woff2 文件。</div>
+  <button id="font-clr" style="width:100%;border:0;background:none;color:#d96a63;font-size:14px;margin-top:16px;padding:4px">清除字体</button>
+  <div class="mbtns"><button class="cancel" id="font-cancel">取消</button><button class="ok" id="font-ok">确定</button></div>
+  <input type="file" id="f-font" accept=".ttf,.otf,.woff,.woff2,font/*" hidden>
+</div></div>
 
 <div class="mask" id="mask"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
@@ -293,6 +234,8 @@ input.txt { border: 0; background: none; font-size: 17px; text-align: right; out
     $('#main').classList.add('out'); p.classList.add('in'); stack.push(p);
   }
   function back() {
+    if ($('#alpha-modal').classList.contains('on')) { closeAlpha(false); return true; }
+    if ($('#font-modal').classList.contains('on')) { closeFont(false); return true; }
     if ($('#mask').classList.contains('on')) { closeSheet(); return true; }
     var p = stack.pop(); if (!p) return false;
     p.classList.remove('in'); if (!stack.length) $('#main').classList.remove('out');
@@ -301,6 +244,7 @@ input.txt { border: 0; background: none; font-size: 17px; text-align: right; out
   window.lookBack = back;
   document.querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function () { go(b.dataset.go); }; });
   document.querySelectorAll('[data-back]').forEach(function (b) { b.onclick = back; });
+  $('#main-back').onclick = function () { history.back(); };
 
   /* ---------- 底部弹出的选择 ---------- */
   function sheet(title, items) {
@@ -350,63 +294,43 @@ input.txt { border: 0; background: none; font-size: 17px; text-align: right; out
     ['tile', '图标底', '#ffffff', .92], ['tileBd', '图标边框', '#ffffff', .95], ['label', '图标名字', '#8a737d', 1], ['dot', '页码点', '#cf8299', 1],
     ['dock', 'Dock', '#ffeef4', .16], ['dockBd', 'Dock 边框', '#ffffff', .75], ['wg', '小组件', '#ffffff', .92], ['wgBd', '小组件边框', '#ffffff', 1]
   ];
-  var curRole = 'tile', work = null;   // work: 正在调、还没点应用的 {h,s,v,a}
+  var curRole = 'tile', work = null;   // work: 弹窗里正在调的透明度 {hex, a}，颜色本身不换
+  var ROLE_VAR = { tile: '--c-tile-bg', tileBd: '--c-tile-bd', label: '--c-label', dot: '--c-dot', dock: '--c-dock-bg', dockBd: '--c-dock-bd', wg: '--c-wg-bg', wgBd: '--c-wg-bd' };
   function roleVal(k) { var r = ROLES.filter(function (x) { return x[0] === k; })[0]; var c = (cfg.colors || {})[k]; if (c) return { hex: c.hex, a: c.a };
     var P = cfg.palette; if (P && k === 'label') return { hex: P.inkSoft, a: 1 }; if (P && k === 'dot') return { hex: P.pinkDeep, a: 1 };
     return { hex: r[2], a: r[3] }; }
   function hex2rgb(h) { h = h.replace('#', ''); var n = parseInt(h, 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
-  function rgb2hex(r, g, b) { return '#' + [r, g, b].map(function (x) { return ('0' + Math.round(x).toString(16)).slice(-2); }).join(''); }
-  function rgb2hsv(r, g, b) { r /= 255; g /= 255; b /= 255; var mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, h = 0;
-    if (d) { h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; if (h < 0) h += 360; }
-    return { h: h, s: mx ? d / mx : 0, v: mx }; }
-  function hsv2hex(h, s, v) { var c = v * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = v - c, r = 0, g = 0, b = 0;
-    if (h < 60) { r = c; g = x; } else if (h < 120) { r = x; g = c; } else if (h < 180) { g = c; b = x; } else if (h < 240) { g = x; b = c; } else if (h < 300) { r = x; b = c; } else { r = c; b = x; }
-    return rgb2hex((r + m) * 255, (g + m) * 255, (b + m) * 255); }
   function rgbaOf(hex, a) { var c = hex2rgb(hex); return 'rgba(' + c.join(',') + ',' + a + ')'; }
-  function loadWork() { var v = roleVal(curRole), hsv = rgb2hsv.apply(null, hex2rgb(v.hex)); work = { h: hsv.h, s: hsv.s, v: hsv.v, a: v.a }; }
-  function workHex() { return hsv2hex(work.h, work.s, work.v); }
-  function paintEditor() {
-    var hex = workHex();
-    $('#sv').style.background = hsv2hex(work.h, 1, 1);
-    $('#sv-k').style.left = (work.s * 100) + '%'; $('#sv-k').style.top = ((1 - work.v) * 100) + '%'; $('#sv-k').style.background = hex;
-    $('#hue-k').style.left = (work.h / 360 * 100) + '%'; $('#hue-k').style.background = hsv2hex(work.h, 1, 1);
-    $('#alp-f').style.background = 'linear-gradient(90deg,' + rgbaOf(hex, 0) + ',' + hex + ')';
-    $('#alp-k').style.left = (work.a * 100) + '%';
-    $('#alp-n').textContent = Math.round(work.a * 100) + '%';
-    if (document.activeElement !== $('#ed-hex')) $('#ed-hex').value = hex;
-    var sq = $('#roles').querySelector('[data-r="' + curRole + '"] i'); if (sq) sq.style.background = rgbaOf(hex, work.a);
+  function roleName(k) { return ROLES.filter(function (r) { return r[0] === k; })[0][1]; }
+  function paintAlpha() {
+    $('#am-prev').style.background = rgbaOf(work.hex, work.a);
+    $('#am-range').value = Math.round(work.a * 100);
+    $('#am-n').textContent = Math.round(work.a * 100) + '%';
+    var sq = $('#roles').querySelector('[data-r="' + curRole + '"] i'); if (sq) sq.style.background = rgbaOf(work.hex, work.a);
   }
-  function drag(el, fn) {
-    el.onpointerdown = function (e) {
-      el.setPointerCapture(e.pointerId);
-      var mv = function (ev) { var r = el.getBoundingClientRect(); fn(Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)), Math.max(0, Math.min(1, (ev.clientY - r.top) / r.height))); paintEditor(); };
-      mv(e); el.onpointermove = mv; el.onpointerup = el.onpointercancel = function () { el.onpointermove = null; };
-    };
+  function openAlpha(k) {
+    curRole = k; var v = roleVal(k); work = { hex: v.hex, a: v.a };
+    $('#am-title').textContent = roleName(k); $('#am-name').textContent = roleName(k); $('#am-var').textContent = ROLE_VAR[k] || '';
+    renderPalette(); paintAlpha();
+    $('#alpha-modal').classList.add('on');
   }
-  drag($('#sv'), function (x, y) { work.s = x; work.v = 1 - y; });
-  drag($('#hue'), function (x) { work.h = Math.min(359.9, x * 360); });
-  drag($('#alp'), function (x) { work.a = Math.round(x * 100) / 100; });
-  $('#ed-hex').oninput = function () { var v = this.value.trim(); if (!/^#?[0-9a-f]{6}$/i.test(v)) return; var hsv = rgb2hsv.apply(null, hex2rgb(v)); work.h = hsv.h; work.s = hsv.s; work.v = hsv.v; paintEditor(); };
-  $('#c-apply').onclick = function () { cfg.colors = Object.assign({}, cfg.colors); cfg.colors[curRole] = { hex: workHex(), a: work.a }; save(); toast('应用好了'); };
-  $('#c-reset').onclick = function () { if (cfg.colors) delete cfg.colors[curRole]; save(); loadWork(); renderPalette(); toast('这块回到原来的了'); };
+  function closeAlpha(keep) {
+    $('#alpha-modal').classList.remove('on');
+    if (keep && work) { cfg.colors = Object.assign({}, cfg.colors); cfg.colors[curRole] = { hex: work.hex, a: work.a }; save(); }
+    work = null; renderPalette();
+  }
+  $('#am-range').oninput = function () { if (!work) return; work.a = +this.value / 100; paintAlpha(); };
+  $('#am-ok').onclick = function () { closeAlpha(true); toast('应用好了'); };
+  $('#am-cancel').onclick = function () { closeAlpha(false); };
+  $('#alpha-modal').onclick = function (e) { if (e.target.id === 'alpha-modal') closeAlpha(false); };
+  $('#c-apply').onclick = function () { save(); toast('应用好了'); };
+  $('#c-reset').onclick = function () { if (cfg.colors) delete cfg.colors[curRole]; save(); renderPalette(); toast(roleName(curRole) + '回到原来的了'); };
   function renderPalette() {
     $('#roles').innerHTML = ROLES.map(function (r) {
-      var v = roleVal(r[0]);
+      var v = (work && r[0] === curRole) ? work : roleVal(r[0]);
       return '<button data-r="' + r[0] + '" class="' + (r[0] === curRole ? 'on' : '') + '"><div class="sq chk"><i style="background:' + rgbaOf(v.hex, v.a) + '"></i></div>' + r[1] + '</button>';
     }).join('');
-    $('#roles').querySelectorAll('button').forEach(function (b) { b.onclick = function () { curRole = b.dataset.r; loadWork(); renderPalette(); }; });
-    $('#ed-name').textContent = ROLES.filter(function (r) { return r[0] === curRole; })[0][1];
-    if (!work) loadWork();
-    paintEditor();
-    $('#pal').innerHTML = PRESETS.map(function (x) {
-      return '<button data-p="' + x.id + '" class="' + (cfg.preset === x.id ? 'on' : '') + '"><b style="background:' + (x.p ? x.p.pinkDeep : x.dot) + '"></b>' + x.name + '</button>';
-    }).join('');
-    $('#pal').querySelectorAll('button').forEach(function (b) {
-      b.onclick = function () {
-        var x = PRESETS.filter(function (y) { return y.id === b.dataset.p; })[0];
-        cfg.preset = x.id; cfg.palette = x.p ? S.clone(x.p) : null; save(); renderPalette(); toast('换成' + x.name + '了');
-      };
-    });
+    $('#roles').querySelectorAll('button').forEach(function (b) { b.onclick = function () { openAlpha(b.dataset.r); }; });
   }
 
   /* ---------- 壁纸 ---------- */
@@ -539,29 +463,42 @@ input.txt { border: 0; background: none; font-size: 17px; text-align: right; out
     sheet('确定要还原 Dock 栏背景吗？', [{ t: '还原', danger: true, fn: function () { S.del(cfg.dock.id); cfg.dock.id = null; save(); renderDock(); } }]);
   };
 
-  /* ---------- 文字 ---------- */
-  function renderFont() {
-    $('#font-name').textContent = cfg.font.id ? cfg.font.name : '系统黑体';
-    var pv = $('#font-pv');
+  /* ---------- 文字（居中弹窗） ---------- */
+  var fontWork = null;
+  function paintFont() {
+    var pv = $('#font-pv'), scale = fontWork == null ? (cfg.fontScale || 100) : fontWork;
+    $('#font-range').value = scale; $('#font-n').textContent = scale + '%';
+    pv.style.fontSize = Math.round(21 * scale / 100) + 'px';
     if (!cfg.font.id) { pv.style.fontFamily = ''; return; }
     S.get(cfg.font.id).then(function (u) {
       if (!u) return; var fam = 'lookFont-' + cfg.font.id;
       new FontFace(fam, 'url(' + u + ')').load().then(function (f) { document.fonts.add(f); pv.style.fontFamily = '"' + fam + '", var(--ui)'; }).catch(function () { toast('这个字体文件读不出来'); });
     });
   }
+  function openFont() { fontWork = cfg.fontScale || 100; paintFont(); $('#font-modal').classList.add('on'); }
+  function closeFont(keep) {
+    $('#font-modal').classList.remove('on');
+    if (keep && fontWork != null) { cfg.fontScale = fontWork; save(); }
+    fontWork = null; renderMain();
+  }
+  document.querySelector('[data-font]').onclick = openFont;
+  $('#font-range').oninput = function () { fontWork = +this.value; paintFont(); };
+  $('#font-ok').onclick = function () { closeFont(true); toast('应用好了'); };
+  $('#font-cancel').onclick = function () { closeFont(false); };
+  $('#font-modal').onclick = function (e) { if (e.target.id === 'font-modal') closeFont(false); };
+  $('#font-clr').onclick = function () {
+    if (!cfg.font.id) return toast('现在就是系统黑体');
+    S.del(cfg.font.id); cfg.font = { id: null, name: '' }; save(); paintFont(); renderMain(); toast('字体清除了');
+  };
   $('#font-up').onclick = function () {
     pick('#f-font', function (f) {
       if (f.size > 25 * 1024 * 1024) return toast('字体太大了，超过 25MB');
       toast('正在装字体…');
       readFile(f).then(function (url) {
         var old = cfg.font.id, id = S.newId('font');
-        return S.put(id, url).then(function () { cfg.font = { id: id, name: f.name.replace(/\.\w+$/, '') }; if (old) S.del(old); save(); renderFont(); toast('字体换好了'); });
+        return S.put(id, url).then(function () { cfg.font = { id: id, name: f.name.replace(/\.\w+$/, '') }; if (old) S.del(old); save(); paintFont(); renderMain(); toast('字体换好了'); });
       }).catch(function () { toast('存不下这个字体'); });
     });
-  };
-  $('#font-clr').onclick = function () {
-    if (!cfg.font.id) return toast('现在就是系统黑体');
-    sheet('清除上传的字体？', [{ t: '清除', danger: true, fn: function () { S.del(cfg.font.id); cfg.font = { id: null, name: '' }; save(); renderFont(); } }]);
   };
 
   /* ---------- 图标名字开关 ---------- */
@@ -580,7 +517,7 @@ input.txt { border: 0; background: none; font-size: 17px; text-align: right; out
       var assets = {}; pairs.forEach(function (p) { if (p[1]) assets[p[0]] = p[1]; });
       var name = $('#pk-name').value.trim() || '我的猫猫桌面';
       var pack = { type: 'maomao-look', v: 1, name: name, made: new Date().toISOString(),
-        look: { preset: cfg.preset, palette: cfg.palette, colors: cfg.colors, wall: cfg.wall, icons: cfg.icons, dock: cfg.dock, font: cfg.font, labels: cfg.labels, css: cfg.css },
+        look: { preset: cfg.preset, palette: cfg.palette, colors: cfg.colors, wall: cfg.wall, icons: cfg.icons, dock: cfg.dock, font: cfg.font, labels: cfg.labels, css: cfg.css, fontScale: cfg.fontScale || 100 },
         assets: assets };
       var blob = new Blob([JSON.stringify(pack)], { type: 'application/json' });
       var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name + '.json'; document.body.appendChild(a); a.click();
@@ -593,7 +530,7 @@ input.txt { border: 0; background: none; font-size: 17px; text-align: right; out
       f.text().then(function (t) {
         var pk = JSON.parse(t);
         if (pk.type !== 'maomao-look' || !pk.look) throw 0;
-        sheet('导入「' + esc(pk.name || '美化包') + '」？现在的装扮会被换掉', [{ t: '导入', fn: function () {
+        sheet('导入「' + esc(pk.name || '美化包') + '」？现在的外观会被换掉', [{ t: '导入', fn: function () {
           var map = {}, jobs = Object.keys(pk.assets || {}).map(function (old) {
             var id = S.newId(old.split('-')[0] || 'img'); map[old] = id; return S.put(id, pk.assets[old]);
           });
@@ -605,7 +542,7 @@ input.txt { border: 0; background: none; font-size: 17px; text-align: right; out
             cfg.icons = {}; Object.keys(L.icons || {}).forEach(function (k) { var n = re(L.icons[k]); if (n) cfg.icons[k] = n; });
             cfg.dock = { id: re(L.dock && L.dock.id), opacity: (L.dock && L.dock.opacity) || 0.85 };
             cfg.font = { id: re(L.font && L.font.id), name: (L.font && L.font.name) || '' };
-            cfg.labels = L.labels !== false; cfg.css = L.css || '';
+            cfg.labels = L.labels !== false; cfg.css = L.css || ''; cfg.fontScale = L.fontScale || 100;
             save(); renderMain(); toast('换上「' + (pk.name || '美化包') + '」啦');
           }).catch(function () { toast('存不下，美化包太大了'); });
         } }]);
@@ -665,18 +602,17 @@ input.txt { border: 0; background: none; font-size: 17px; text-align: right; out
   }
   function renderMain() {
     renderThemes();
-    var p = PRESETS.filter(function (x) { return x.id === cfg.preset; })[0];
-    $('#v-palette').textContent = (p ? p.name : '自己调的') + (Object.keys(cfg.colors || {}).length ? '，调了 ' + Object.keys(cfg.colors).length + ' 块' : '');
+    var nc = Object.keys(cfg.colors || {}).length;
+    $('#v-palette').textContent = nc ? '调了 ' + nc + ' 块透明度' : '透明度';
     var n = Object.keys(cfg.icons).length; $('#v-icons').textContent = n ? '换了 ' + n + ' 个' : '应用图标';
     $('#v-font').textContent = cfg.font.id ? cfg.font.name : '系统黑体';
     paintSw();
   }
   function render(name) {
-    if (name === 'palette') { work = null; renderPalette(); }
+    if (name === 'palette') renderPalette();
     if (name === 'wall') renderWall();
     if (name === 'icons') renderIcons();
     if (name === 'dock') renderDock();
-    if (name === 'font') renderFont();
     if (name === 'css') $('#css').value = cfg.css || '';
   }
   renderMain();

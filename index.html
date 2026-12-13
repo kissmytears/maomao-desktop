@@ -542,7 +542,7 @@
       var PAGES_DATA = [
         [['Love Letters','letter'], ['朋友圈','moments'], ['日历','calendar'], ['小说','novel'],
          ['奇遇','door'], ['相册','photo'], ['音乐','music'], ['心情','heart']],
-        [['装扮','ribbon'], ['世界','globe'], ['用量','usage'], ['工具','paw'],
+        [['外观','ribbon'], ['世界','globe'], ['用量','usage'], ['工具','paw'],
          ['电话','phone'], ['换窗口','windows'], ['备份','box'], ['小组件','widgets']],
         [['夜航船','ferry']]
       ];
@@ -718,7 +718,7 @@
         if (name === '音乐') { openMusic(); return; }
         if (name === '夜航船') { openFerry(); return; }
         if (name === '日历') { openCal(); return; }
-        if (name === '装扮') { openLook(); return; }
+        if (name === '外观') { openLook(); return; }
         show('<div class="tile">' + art(icon) + '</div><h2>' + name + '</h2>' +
           '<p>这间房还没搬进来，先占个位置</p>' +
           '<div class="row"><button class="btn main" id="sheetClose" type="button">回桌面</button></div>');
@@ -842,7 +842,7 @@
         if (!lookRoom) {
           lookRoom = document.createElement('div');
           lookRoom.className = 'lt-room lk-room';
-          lookRoom.innerHTML = '<iframe src="look/index.html" title="装扮"></iframe>';
+          lookRoom.innerHTML = '<iframe src="look/index.html" title="外观"></iframe>';
           document.body.appendChild(lookRoom);
           var lf = lookRoom.querySelector('iframe');
           lf.addEventListener('load', function () { try { ltSwipe(lf.contentDocument); } catch (e) {} });
