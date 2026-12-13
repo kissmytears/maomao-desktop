@@ -15,3 +15,7 @@
 ## 日历 · 岁时记（calendar/）
 
 来自 [岁时记](https://github.com/Monagwd/suishi-ji)，Required Notice: Copyright Monagwd (https://github.com/Monagwd)。程序与 `calendar/stickers/` 里的贴纸都采用 PolyForm Noncommercial License 1.0.0（`calendar/LICENSE-suishi-ji.txt`），**绝对不能商用**，贴纸不能卖、不能放进收费的 App。数据只存在手机浏览器里。
+
+## 装扮（look/）
+
+分区照 Float（xiaolongbao0709/ai-virtual-phone）的外观页来排：主题色、壁纸库、图标与图标方案、Dock 背景、上传字体、CSS 变量、美化包导入导出、恢复默认。代码是自己写的，没有拷 Float 的代码（它是 AGPL）。设置存 localStorage「maomao.look」，图片和字体存 IndexedDB「maomao-look」，都只在手机里。
