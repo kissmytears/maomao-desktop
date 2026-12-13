@@ -20,8 +20,8 @@ button, input, textarea, select { font-family: inherit; color: inherit; }
 .pg { position: absolute; inset: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; background: var(--bg);
   padding: calc(env(safe-area-inset-top, 0px) + 10px) 16px calc(env(safe-area-inset-bottom, 0px) + 40px);
   transition: transform .32s cubic-bezier(.22,1,.36,1); }
-.pg.sub { transform: translateX(100%); box-shadow: -10px 0 30px rgba(0,0,0,.08); }
-.pg.sub.in { transform: none; }
+.pg.sub { transform: translateX(100%); }
+.pg.sub.in { transform: none; box-shadow: -10px 0 30px rgba(0,0,0,.08); }
 .pg.main.out { transform: translateX(-28%); }
 .nav { height: 44px; display: flex; align-items: center; gap: 4px; }
 .nav .back { border: 0; background: none; color: var(--accent); font-size: 17px; padding: 0 6px 0 0; display: flex; align-items: center; gap: 2px; }
