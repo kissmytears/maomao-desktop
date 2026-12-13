@@ -306,6 +306,41 @@
       .dw .wg-say { padding: calc(var(--icon) * 0.16); }
       .dw .wg-say .cat { width: calc(var(--icon) * 0.8); height: calc(var(--icon) * 0.8); }
       .wg-on { color: #cf8299; font-size: .9em; margin-left: 4px; }
+      /* 外观页添加的小组件（cfg.widgets）：内容和仓库预览同款，尺寸随 --icon */
+      .dw .wg.lkw-wrap { height: 100%; }
+      .dw .wg.wide.lkw-wrap { height: calc(var(--icon) * 3.3); }
+      .lkw { height: 100%; box-sizing: border-box; padding: calc(var(--icon) * .22); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--icon) * .07); color: #5a4a52; text-align: center; }
+      .lkw .tm { font-size: calc(var(--icon) * .62); font-weight: 700; line-height: 1; color: #4a3a42; }
+      .lkw .big { font-size: calc(var(--icon) * .95); }
+      .lkw .dt { font-size: max(11px, calc(var(--icon) * .17)); color: #a97c8c; letter-spacing: .14em; }
+      .lkw-cal { align-items: stretch; justify-content: flex-start; gap: calc(var(--icon) * .09); }
+      .lkw-cal .mh { display: flex; justify-content: space-between; font-size: max(12px, calc(var(--icon) * .19)); font-weight: 700; color: #c98a9c; }
+      .lkw-cal .wk, .lkw-cal .dy { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; font-size: max(10px, calc(var(--icon) * .14)); color: #b7a3ab; }
+      .lkw-cal .dy { flex: 1; align-content: space-around; font-size: max(11px, calc(var(--icon) * .16)); color: #6a5760; }
+      .lkw-cal .dy i { font-style: normal; line-height: 1.7; border-radius: 50%; }
+      .lkw-cal .dy i.on { background: #e8a7b8; color: #fff; font-weight: 700; }
+      .lkw-photo { padding: calc(var(--icon) * .16); }
+      .lkw-photo .ph { flex: 1; width: 100%; border-radius: calc(var(--icon) * .18); background: linear-gradient(160deg,#fbe7ee,#f4cbd6 55%,#e8a7b8) center/cover no-repeat; display: grid; place-items: center; color: #fff; font-size: calc(var(--icon) * .45); }
+      .lkw-photo .cap { font-size: max(11px, calc(var(--icon) * .16)); color: #a97c8c; letter-spacing: .2em; }
+      .lkw-note { align-items: flex-start; text-align: left; background: repeating-linear-gradient(#fffdf5,#fffdf5 calc(var(--icon) * .42),#f3e3d3 calc(var(--icon) * .44)); }
+      .lkw-note .f { font-size: max(10px, calc(var(--icon) * .14)); color: #c98a9c; letter-spacing: .16em; }
+      .lkw-note .q { font-size: calc(var(--icon) * .26); line-height: 1.65; color: #7a5563; }
+      .lkw-music { flex-direction: row; gap: calc(var(--icon) * .24); text-align: left; justify-content: flex-start; }
+      .lkw-music .cov, .lkw-vinyl .disc { flex: none; border-radius: 50%; background: radial-gradient(circle,#f4cbd6 0 22%,#fff 22% 25%,#5b4a52 25% 27%,#6a5760 27% 40%,#5b4a52 40% 42%,#6a5760 42% 56%,#5b4a52 56% 58%,#6a5760 58% 70%,#4e3f46 70%); display: grid; place-items: center; color: #fff; box-shadow: 0 6px 14px rgba(90,60,75,.3); }
+      .lkw-music .cov { width: calc(var(--icon) * 1.5); height: calc(var(--icon) * 1.5); font-size: calc(var(--icon) * .3); }
+      .lkw-music .cov.spin, .lkw-vinyl .disc.spin { animation: wgspin 4s linear infinite; }
+      .lkw-music .mi { flex: 1; min-width: 0; }
+      .lkw-music .sn { font-size: calc(var(--icon) * .24); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .lkw-music .sa { font-size: max(11px, calc(var(--icon) * .16)); color: #a97c8c; margin: 4px 0 10px; }
+      .lkw-music .bar { height: 5px; border-radius: 3px; background: #f0dbe2; }
+      .lkw-music .bar i { display: block; width: 38%; height: 100%; border-radius: 3px; background: #e8a7b8; }
+      .lkw-music .ct { font-size: calc(var(--icon) * .26); letter-spacing: .5em; color: #8a5a70; margin-top: 10px; }
+      .lkw-chat { align-items: stretch; gap: calc(var(--icon) * .13); }
+      .lkw-chat .bb { max-width: 72%; padding: calc(var(--icon) * .11) calc(var(--icon) * .18); border-radius: calc(var(--icon) * .24); font-size: max(12px, calc(var(--icon) * .2)); line-height: 1.45; text-align: left; }
+      .lkw-chat .bb.a { align-self: flex-start; background: #fff; color: #6a5760; border-bottom-left-radius: 5px; box-shadow: 0 2px 6px rgba(196,145,160,.18); }
+      .lkw-chat .bb.b { align-self: flex-end; background: #f4cbd6; color: #7a4256; border-bottom-right-radius: 5px; }
+      .lkw-vinyl .disc { width: calc(var(--icon) * 1.7); height: calc(var(--icon) * 1.7); font-size: calc(var(--icon) * .3); }
+      .lkw-diy { font-size: calc(var(--icon) * .26); color: #7a5563; line-height: 1.65; }
       /* ---------- 页点 + Dock ---------- */
       .dots {
         position: absolute;
@@ -550,9 +585,18 @@
       var DW_SIZE = { say: [4, 1], wx: [2, 2], pol: [2, 2], day: [2, 2], rec: [2, 2] };
       var WG_ITEMS = {};
       try { WG_ITEMS = JSON.parse(localStorage.getItem('maomao.wgItems') || '{}') || {}; } catch (e) {}
-      function dwSize(k) { if (DW_SIZE[k]) return DW_SIZE[k]; var it = WG_ITEMS[k]; return it ? (it.size === 's' ? [2, 2] : it.size === 'l' ? [4, 4] : [4, 2]) : null; }
+      function dwSize(k) {
+        if (k.indexOf('lk:') === 0) { var w = lkItem(k.slice(3)); if (!w) return null; var a = String(w.size || '2x2').split('x'); return [Math.min(4, +a[1] || 2), Math.min(4, +a[0] || 2)]; }
+        if (DW_SIZE[k]) return DW_SIZE[k]; var it = WG_ITEMS[k]; return it ? (it.size === 's' ? [2, 2] : it.size === 'l' ? [4, 4] : [4, 2]) : null;
+      }
       var deskW = [];
       try { deskW = JSON.parse(localStorage.getItem('maomao.deskWidgets') || '[]').filter(function (k) { return dwSize(k); }); } catch (e) {}
+      /* 外观页「桌面组件」添加的：存在 maomao.look 的 cfg.widgets（size 是 行x列，如 2x4） */
+      function readLookCfg() { try { return JSON.parse(localStorage.getItem('maomao.look') || '{}') || {}; } catch (e) { return {}; } }
+      var lookCfg0 = readLookCfg();
+      var lookW = Array.isArray(lookCfg0.widgets) ? lookCfg0.widgets : [];
+      var lookDiy = Array.isArray(lookCfg0.widgetDiy) ? lookCfg0.widgetDiy : [];
+      function lkItem(id) { return (lookW || []).filter(function (w) { return w.id === id; })[0]; }
       /* 排位：先放存过的位置（长按拖过的），没存过的用默认位置，冲突了就找空位。
          坐标都是 0 起：页 p、行 r、列 c；第 1 页上面两行留给 Muse 的情侣小组件 */
       var LAYOUT = {};
@@ -604,6 +648,10 @@
         items.forEach(function (it, i) { queue.push([app(it[0], it[1]), [pi, Math.floor(i / 4) + (pi === 0 ? 2 : 0), i % 4]]); });
       });
       deskW.forEach(function (k) { var el = document.createElement('div'); el.className = 'dw'; el.dataset.w = k; queue.push([el, null]); });
+      lookW.forEach(function (w) {
+        var el = document.createElement('div'); el.className = 'dw'; el.dataset.w = 'lk:' + w.id;
+        queue.push([el, [Math.max(0, (w.page || 1) - 1), Math.max(0, (w.row || 1) - 1), Math.max(0, (w.col || 1) - 1)]]);
+      });
       queue.filter(function (q) { return LAYOUT[keyOf(q[0])]; }).concat(queue.filter(function (q) { return !LAYOUT[keyOf(q[0])]; }))
         .forEach(function (q) { placeEl(q[0], q[1]); });
       /* 尾巴上的空页不要 */
@@ -1016,6 +1064,58 @@
         weEl.scrollTop = 0;
         requestAnimationFrame(function () { weEl.classList.add('open'); });
       }
+      var LOVE_NOTES = ['今天也想和你说晚安', '慢慢来，我陪你', '你笑起来最好看', '想你了，宝宝', '一起把日子过甜一点'];
+      function lookWgInner(w) {
+        var now = new Date(), pad = function (v) { return (v < 10 ? '0' : '') + v; };
+        var tm = pad(now.getHours()) + ':' + pad(now.getMinutes());
+        var dt = (now.getMonth() + 1) + '月' + now.getDate() + '日 星期' + '日一二三四五六'[now.getDay()];
+        var diy = lookDiy.filter(function (t) { return t.id === w.type; })[0];
+        if (diy) return '<div class="lkw lkw-diy">' + esc(diy.text || diy.name) + '</div>';
+        if (w.type === 'clock') return '<div class="lkw"><div class="tm">' + tm + '</div><div class="dt">' + dt + '</div></div>';
+        if (w.type === 'largeTime') return '<div class="lkw"><div class="tm big">' + tm + '</div><div class="dt">' + dt + '</div></div>';
+        if (w.type === 'calendar') {
+          var y = now.getFullYear(), m = now.getMonth(), first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate(), cells = '';
+          for (var i = 0; i < first; i++) cells += '<i></i>';
+          for (var d = 1; d <= days; d++) cells += '<i' + (d === now.getDate() ? ' class="on"' : '') + '>' + d + '</i>';
+          return '<div class="lkw lkw-cal"><div class="mh"><span>' + y + '年' + (m + 1) + '月</span><span>今天 ' + now.getDate() + ' 日</span></div>' +
+            '<div class="wk"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div><div class="dy">' + cells + '</div></div>';
+        }
+        if (w.type === 'photo') {
+          var pol = lsGet('maomao.polaroid', null);
+          return '<div class="lkw lkw-photo"><div class="ph"' + (pol && pol.img ? ' style="background-image:url(' + pol.img + ')">' : '>♥') +
+            '</div><div class="cap">' + esc(pol && pol.cap ? pol.cap : '今天也要开心') + '</div></div>';
+        }
+        if (w.type === 'loveNote') return '<div class="lkw lkw-note"><div class="f">LOVE NOTE</div><div class="q">' + LOVE_NOTES[now.getDate() % LOVE_NOTES.length] + '</div></div>';
+        if (w.type === 'music') return '<div class="lkw lkw-music"><div class="cov' + (wgAudio && !wgAudio.paused ? ' spin' : '') + '">♥</div><div class="mi"><div class="sn">' + esc(wgSong || '猫猫的歌') + '</div><div class="sa">' + (wgSong ? '正在桌面上陪你' : '点我选一首歌') + '</div><div class="bar"><i></i></div><div class="ct">⏮ ' + (wgAudio && !wgAudio.paused ? '⏸' : '▶') + ' ⏭</div></div></div>';
+        if (w.type === 'coupleChat') return '<div class="lkw lkw-chat"><div class="bb a">宝宝，今天累不累呀</div><div class="bb b">不累，想哥哥了</div><div class="bb a">那哥哥抱抱你</div></div>';
+        if (w.type === 'vinyl') return '<div class="lkw lkw-vinyl"><div class="disc' + (wgAudio && !wgAudio.paused ? ' spin' : '') + '">♥</div><div class="dt">' + esc(wgSong || '点唱片选一首歌') + '</div></div>';
+        return '<div class="lkw lkw-diy">' + esc(w.type) + '</div>';
+      }
+      /* 外观页里增删小组件，桌面这边立刻跟上（不用刷新、不用关外观） */
+      function syncLookWidgets() {
+        var c = readLookCfg();
+        lookW = Array.isArray(c.widgets) ? c.widgets : [];
+        lookDiy = Array.isArray(c.widgetDiy) ? c.widgetDiy : [];
+        var want = {};
+        lookW.forEach(function (w) { want['lk:' + w.id] = w; });
+        Array.prototype.forEach.call(track.querySelectorAll('.dw'), function (el) {
+          if (el.dataset.w.indexOf('lk:') === 0 && !want[el.dataset.w]) {
+            var sz = sizeOf(el); mark(+el.dataset.p, +el.dataset.r, +el.dataset.c, sz[0], sz[1], false); el.remove();
+          }
+        });
+        lookW.forEach(function (w) {
+          if (track.querySelector('.dw[data-w="lk:' + w.id + '"]')) return;
+          var el = document.createElement('div'); el.className = 'dw'; el.dataset.w = 'lk:' + w.id;
+          placeEl(el, [Math.max(0, (w.page || 1) - 1), Math.max(0, (w.row || 1) - 1), Math.max(0, (w.col || 1) - 1)]);
+        });
+        pageEls = Array.prototype.slice.call(track.children);
+        while (dots.length < track.children.length) addDot(dots.length);
+        PAGES = track.children.length;
+        if (page > PAGES - 1) page = PAGES - 1;
+        place(0); paintDots(); hideRest(); renderWidgets(); saveLayout();
+      }
+      window.addEventListener('storage', function (e) { if (e.key === 'maomao.look') syncLookWidgets(); });
+      try { new BroadcastChannel('maomao-look').onmessage = function () { syncLookWidgets(); }; } catch (e) {}
       function renderWidgets() {
         if (wgRoom) {
           wgRoom.querySelector('.wg-grid').innerHTML = ['say', 'wx', 'pol', 'day', 'rec'].map(function (k) {
@@ -1033,6 +1133,12 @@
             }).join('');
         }
         Array.prototype.forEach.call(document.querySelectorAll('.dw'), function (el) {
+          if (el.dataset.w.indexOf('lk:') === 0) {
+            var w = lkItem(el.dataset.w.slice(3)); if (!w) { el.innerHTML = ''; return; }
+            var sz = dwSize(el.dataset.w);
+            el.innerHTML = '<div class="wg lkw-wrap' + (sz && sz[0] >= 4 ? ' wide' : '') + '">' + lookWgInner(w) + '</div>';
+            return;
+          }
           var it = WG_ITEMS[el.dataset.w];
           el.innerHTML = '<div class="wg' + (el.dataset.w === 'say' || (it && it.size !== 's') ? ' wide' : '') + (it ? ' st-wg' : '') + '">' + wgInner(el.dataset.w) + '</div>';
           if (it) el.classList.add('dw-' + (it.size || 'm'));
@@ -1180,8 +1286,16 @@
         if (del) {
           var el = del.closest('.dw'), k = el.dataset.w, sz = sizeOf(el);
           mark(+el.dataset.p, +el.dataset.r, +el.dataset.c, sz[0], sz[1], false);
-          deskW.splice(deskW.indexOf(k), 1);
-          localStorage.setItem('maomao.deskWidgets', JSON.stringify(deskW));
+          if (k.indexOf('lk:') === 0) {
+            var c = readLookCfg();
+            c.widgets = (c.widgets || []).filter(function (w) { return 'lk:' + w.id !== k; });
+            localStorage.setItem('maomao.look', JSON.stringify(c));
+            lookW = c.widgets;
+            try { new BroadcastChannel('maomao-look').postMessage('changed'); } catch (e) {}
+          } else {
+            deskW.splice(deskW.indexOf(k), 1);
+            localStorage.setItem('maomao.deskWidgets', JSON.stringify(deskW));
+          }
           el.remove(); saveLayout(); return;
         }
         var el = e.target.closest('.dw'); if (!el || suppressClick || lpFired || editing) { lpFired = false; return; }
@@ -1193,6 +1307,12 @@
         i.click();
       }
       function wgTap(kind) {
+        if (kind.indexOf('lk:') === 0) {
+          var w = lkItem(kind.slice(3)); if (!w) return;
+          if (w.type === 'photo') { wgTap('pol'); return; }
+          if (w.type === 'music' || w.type === 'vinyl') { wgTap('rec'); return; }
+          return;
+        }
         if (WG_ITEMS[kind]) { openEditor(kind); return; }
         if (kind === 'wx') {
           if (!navigator.geolocation) { alert('这个浏览器拿不到位置'); return; }
@@ -1262,6 +1382,9 @@
         document.head.appendChild(hs);
       })();
       renderWidgets();
+      setInterval(function () {
+        if (track.querySelector('.dw[data-w^="lk:"]')) renderWidgets();
+      }, 30000);
     </script>
       <script src="look/look-store.js"></script>
     <script src="look/look-apply.js"></script>
