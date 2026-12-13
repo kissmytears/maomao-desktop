@@ -47,7 +47,8 @@ h2.t{font-size:17px;font-weight:600;text-align:center;position:absolute;left:0;r
 .chk{background-color:#fff;background-image:conic-gradient(#e3e3e7 25%,#fff 25% 50%,#e3e3e7 50% 75%,#fff 75%);background-size:10px 10px}
 .roles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 12px;margin-top:10px}
 .roles button{border:0;background:none;padding:0;font-size:12.5px;color:var(--text);text-align:center}
-.roles .sq{aspect-ratio:1;border-radius:20px;overflow:hidden;margin-bottom:8px;border:1.5px solid var(--line);position:relative}
+.roles .sq{aspect-ratio:1;border-radius:20px;overflow:hidden;margin-bottom:8px;border:2px solid #e0e0e0;position:relative;background-clip:padding-box}
+@media(prefers-color-scheme:dark){.roles .sq{border-color:rgba(255,255,255,.16)}}
 .roles .sq i{position:absolute;inset:0}
 .roles .on .sq{border-color:#55555a;border-width:2px}
 .btns{display:flex;gap:14px;margin-top:34px}
@@ -57,14 +58,17 @@ h2.t{font-size:17px;font-weight:600;text-align:center;position:absolute;left:0;r
 .btns svg{width:19px;height:19px}
 .themes{display:flex;gap:14px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}.themes::-webkit-scrollbar{display:none}
 .themes button{flex:none;width:108px;border:0;background:none;padding:0;text-align:center;font-size:13px;color:var(--text)}
-.themes .th{height:172px;border-radius:22px;background:#eee center/cover no-repeat;border:1.5px solid var(--line);margin-bottom:8px;position:relative;overflow:hidden}
+.themes .th{height:172px;border-radius:22px;background:#eee center/cover no-repeat;border:2px solid #e0e0e0;margin-bottom:8px;position:relative;overflow:hidden}
 .themes .on .th{border-color:#55555a;border-width:2px}
 .themes .th em{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font-style:normal;font-size:11px;background:rgba(0,0,0,.66);color:#fff;padding:3px 9px;border-radius:10px;white-space:nowrap}
 .walls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px}
 .walls .w{aspect-ratio:9/16;border-radius:16px;background:center/cover no-repeat #e6e6e9;position:relative;border:2px solid transparent;overflow:hidden}
 .walls .w.on{border-color:#55555a}
 .walls .w.add{display:grid;place-items:center;background:rgba(120,120,128,.08);color:var(--sub);font-size:28px;border:1.5px dashed rgba(120,120,128,.3)}
-.walls .w.def{background:#f0f0f2;display:grid;place-items:center;font-size:12px;color:var(--sub)}
+.walls .w.def{background:#fff;border-color:#e3e3e7}
+.walls .w.polka{background-color:#fdf7f8;background-image:radial-gradient(circle,rgba(232,167,184,.55) 2.2px,transparent 2.9px),radial-gradient(circle,rgba(244,203,214,.8) 2.2px,transparent 2.9px);background-size:22px 22px;background-position:0 0,11px 11px;border-color:#f0dde3}
+.walls .w.def.on,.walls .w.polka.on{border-color:#55555a}
+.walls .w .wname{position:absolute;left:50%;top:8px;transform:translateX(-50%);max-width:calc(100% - 16px);font-size:12px;color:var(--sub);background:rgba(255,255,255,.82);padding:3px 10px;border-radius:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:0;z-index:2}
 .walls .w .x{position:absolute;top:5px;right:5px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.4);color:#fff;font-size:14px;line-height:22px;padding:0}
 .preview{margin:8px auto 4px;width:44%;aspect-ratio:9/16;border-radius:24px;overflow:hidden;position:relative;background:#eee;box-shadow:0 10px 28px rgba(0,0,0,.1)}
 .preview i{position:absolute;inset:-20px;background:center/cover no-repeat}.preview b{position:absolute;inset:0;background:#000}
@@ -115,7 +119,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 .walls .w .badge{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);font-size:11px;background:rgba(30,30,34,.55);color:#fff;padding:3px 9px;border-radius:10px;white-space:nowrap}
 .icons{padding:6px 2px;gap:22px 8px}
 .icons .tl{width:62px;height:62px;border-radius:18px}
-.icons .tl .x{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;background:rgba(30,30,34,.55);color:#fff;font-size:13px;line-height:20px;font-style:normal}
+.icons .tl .x{position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;background:rgba(110,110,118,.6);color:#fff;font-size:11px;line-height:1;font-style:normal;display:grid;place-items:center;z-index:2}
 .dockpv{margin:0;height:110px;border-radius:28px;display:grid;place-items:center;color:var(--sub);font-size:13px}
 textarea{min-height:280px;padding:22px;line-height:1.7}
 .packgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
@@ -132,6 +136,13 @@ textarea{min-height:280px;padding:22px;line-height:1.7}
 .sheet .acts button.bold{background:#111;color:#fff}
 .presetrow{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:24px;padding:16px 18px;margin-bottom:12px;width:100%;border:0;text-align:left;font-size:15.5px}
 .presetrow small{display:block;color:var(--sub);font-size:12.5px;margin-top:2px}
+.wcat{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.wcat .witem{border:0;background:var(--card);border-radius:26px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:10px}
+.wprev{border-radius:18px;background:linear-gradient(150deg,#fdf3f6,#f3f4f7);display:grid;place-items:center;color:#8a737d;font-size:13px;text-align:center;padding:12px;min-height:76px}
+.wprev b{font-size:24px;font-weight:600;color:#5a4a52;display:block}
+.witem .wn{font-size:15px;font-weight:600}.witem .wd{font-size:12px;color:var(--sub);margin-top:2px}
+.witem .wadd{align-self:flex-start;height:34px;padding:0 18px;border-radius:17px;border:0;background:#111;color:#fff;font-size:13px;font-weight:600}
+.witem .wadd.on{background:rgba(120,120,128,.14);color:var(--text)}
 </style>
 </head>
 <body>
@@ -146,7 +157,7 @@ textarea{min-height:280px;padding:22px;line-height:1.7}
     <button class="big" data-go="palette"><span><b>主题色</b><small id="v-palette">透明度</small></span><span class="soft s-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.6-.8 1.6-1.6 0-.5-.2-.8-.4-1.1-.3-.3-.4-.6-.4-1 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.1" fill="currentColor"/><circle cx="10.5" cy="7" r="1.1" fill="currentColor"/><circle cx="15" cy="7.5" r="1.1" fill="currentColor"/></svg></span><svg class="chev" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
     <button class="big" data-go="wall"><span><b>壁纸</b><small>桌面背景</small></span><span class="soft s-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/></svg></span><svg class="chev" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
     <button class="big" data-go="icons"><span><b>图标</b><small id="v-icons">应用图标</small></span><span class="soft s-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg></span><svg class="chev" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
-    <button class="big" data-go="dock"><span><b>Dock</b><small>底栏背景</small></span><span class="soft s-mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="14" width="18" height="6" rx="3"/><path d="M7 10h10"/></svg></span><svg class="chev" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <button class="big" data-go="widgets"><span><b>桌面组件</b><small id="v-widgets">小组件</small></span><span class="soft s-mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="14" width="18" height="6" rx="3"/><path d="M7 10h10"/></svg></span><svg class="chev" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
   </div>
 
   <div class="gh">System Settings</div>
@@ -188,7 +199,7 @@ textarea{min-height:280px;padding:22px;line-height:1.7}
   </div>
   <div class="gh">壁纸库</div>
   <div class="walls" id="walls"></div>
-  <input type="file" id="f-wall" accept="image/*" hidden>
+  <input type="file" id="f-wall" accept="image/*" multiple hidden>
 </div>
 
 <div class="pg sub" id="pg-icons">
@@ -196,19 +207,26 @@ textarea{min-height:280px;padding:22px;line-height:1.7}
   <div class="gh">Icons</div>
   <div class="icons" id="icons"></div>
   <div class="note" style="margin-top:8px">点击图标可上传图片，换过的右上角有 × 可还原</div>
+  <div class="gh">Dock</div>
+  <div class="dockpv" id="dock-pv"><span id="dock-hint">点击上传 DOCK 栏背景</span></div>
+  <div class="sliders" style="margin-top:14px"><div class="slrow">透明度<input type="range" data-sl="dockop" min="10" max="100" step="1"><span class="n"></span></div></div>
+  <div style="margin-top:18px"><button class="pill ghost wide" id="dock-clr">还原 Dock 栏背景</button></div>
+  <input type="file" id="f-dock" accept="image/*" hidden>
   <div class="gh">图标方案</div>
   <div id="schemes"></div>
   <input type="file" id="f-icon" accept="image/*" hidden>
 </div>
 
-<div class="pg sub" id="pg-dock">
-  <div class="nav"><button class="back" data-back aria-label="返回"><svg viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button><h2 class="t">Dock</h2></div>
-  <div class="gh">Dock</div>
-  <div class="dockpv" id="dock-pv"><span id="dock-hint">点击上传 DOCK 栏背景</span></div>
-  <div class="gh">效果</div>
-  <div class="sliders"><div class="slrow">透明度<input type="range" data-sl="dockop" min="10" max="100" step="1"><span class="n"></span></div></div>
-  <div style="margin-top:26px"><button class="pill ghost wide" id="dock-clr">还原 Dock 栏背景</button></div>
-  <input type="file" id="f-dock" accept="image/*" hidden>
+<div class="pg sub" id="pg-widgets">
+  <div class="nav"><button class="back" data-back aria-label="返回"><svg viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button><h2 class="t">桌面组件</h2></div>
+  <div style="text-align:center;padding:10px 0 26px;border-bottom:.5px solid var(--line)">
+    <button class="pill" id="wg-create">＋ 创建新组件</button>
+    <div class="note" style="margin-top:14px">创建和管理个性化桌面组件</div>
+  </div>
+  <div class="gh">已添加</div>
+  <div id="wg-added"></div>
+  <div class="gh">组件仓库</div>
+  <div class="wcat" id="wg-cat"></div>
 </div>
 
 <div class="pg sub" id="pg-css">
@@ -239,7 +257,7 @@ textarea{min-height:280px;padding:22px;line-height:1.7}
 
 <div class="modal" id="font-modal"><div class="mcard">
   <h3>文字</h3>
-  <div class="fontpv" id="font-pv">猫猫桌面 Love Letters</div>
+  <div class="fontpv" id="font-pv">小兔牙 TuTooth</div>
   <div class="slrow" style="margin-top:22px">文字缩放<input type="range" id="font-range" min="75" max="150" step="5"><span class="n" id="font-n">100%</span></div>
   <button class="blackpill" id="font-up"><span style="font-size:19px">T</span>上传字体</button>
   <div class="mnote">文字缩放：以当前设计字号为 100%，范围 75% ~ 150%。<br>字体：上传 .ttf / .otf / .woff2 文件。</div>
@@ -368,30 +386,125 @@ textarea{min-height:280px;padding:22px;line-height:1.7}
   }
 
   /* ---------- 壁纸 ---------- */
+  /* 内置两张：纯白是默认，波点是猫猫那种粉雾小圆点+小爱心。
+     生成成 SVG 图片存进 IndexedDB，桌面那边照普通壁纸应用，选了就记住。 */
+  function svgWall(inner) {
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="540" height="960" viewBox="0 0 540 960">' + inner + '</svg>');
+  }
+  var BUILTIN_WALLS = [
+    { id: 'builtin-white', name: '纯白', cls: 'def',
+      url: svgWall('<rect width="540" height="960" fill="#ffffff"/>') },
+    { id: 'builtin-polka', name: '波点', cls: 'polka',
+      url: svgWall('<defs><pattern id="p" width="72" height="72" patternUnits="userSpaceOnUse">' +
+        '<circle cx="18" cy="18" r="5" fill="#e8a7b8" opacity=".45"/>' +
+        '<circle cx="54" cy="54" r="5" fill="#f4cbd6" opacity=".75"/>' +
+        '<path transform="translate(46,10) scale(.9)" fill="#f0b9c8" opacity=".65" d="M8 14C3 10 0 7.2 0 4.2 0 1.8 1.8 0 4 0c1.6 0 3.1.9 4 2.2C8.9.9 10.4 0 12 0c2.2 0 4 1.8 4 4.2 0 3-3 5.8-8 9.8z"/>' +
+        '</pattern></defs><rect width="540" height="960" fill="#fdf7f8"/><rect width="540" height="960" fill="url(#p)"/>') }
+  ];
+  function builtinWall(id) { return BUILTIN_WALLS.filter(function (b) { return b.id === id; })[0]; }
+  function applyBuiltinWall(id) {
+    var b = builtinWall(id); if (!b) return Promise.resolve();
+    return S.put(id, b.url).then(function () { cfg.wall.id = id; save(); });
+  }
+  /* 上传的壁纸：名字记在 cfg.wallNames（默认文件名，点名字小签可改），
+     预览缩略图单独存 IndexedDB 的 <id>-thumb，壁纸库只加载小图。 */
+  function wallName(id) {
+    var n = (cfg.wallNames || {})[id];
+    if (n) return n;
+    var i = cfg.wallLib.filter(function (x) { return !builtinWall(x); }).indexOf(id);
+    return '壁纸' + (i >= 0 ? ' ' + (i + 1) : '');
+  }
+  function makeThumb(url) {   // 从已存的全图补一张小预览（旧壁纸用）
+    return new Promise(function (res) {
+      var im = new Image();
+      im.onload = function () {
+        var k = Math.min(1, 360 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k));
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        res(c.toDataURL('image/jpeg', 0.82));
+      };
+      im.onerror = function () { res(null); };
+      im.src = url;
+    });
+  }
   function renderWall() {
     var box = $('#walls');
-    var h = '<button class="w def' + (!cfg.wall.id ? ' on' : '') + '" data-w="">默认</button>';
-    cfg.wallLib.forEach(function (id) { h += '<div class="w' + (cfg.wall.id === id ? ' on' : '') + '" data-w="' + id + '">' + (cfg.wall.id === id ? '<span class="badge">使用中</span>' : '') + '<button class="x" data-del="' + id + '">×</button></div>'; });
+    var h = BUILTIN_WALLS.map(function (b) {
+      var on = cfg.wall.id === b.id || (!cfg.wall.id && b.id === 'builtin-white');
+      return '<button class="w ' + b.cls + (on ? ' on' : '') + '" data-builtin="' + b.id + '" aria-label="' + b.name + '壁纸">' +
+        '<span class="wname">' + b.name + '</span>' + (on ? '<span class="badge">使用中</span>' : '') + '</button>';
+    }).join('');
+    cfg.wallLib.filter(function (id) { return !builtinWall(id); }).forEach(function (id) {
+      h += '<div class="w' + (cfg.wall.id === id ? ' on' : '') + '" data-w="' + id + '" aria-label="' + esc(wallName(id)) + '壁纸">' +
+        '<button class="wname" data-rename="' + id + '" title="点这里改名">' + esc(wallName(id)) + '</button>' +
+        (cfg.wall.id === id ? '<span class="badge">使用中</span>' : '') +
+        '<button class="x" data-del="' + id + '">×</button></div>';
+    });
     h += '<button class="w add" id="wall-add">＋</button>';
     box.innerHTML = h;
-    cfg.wallLib.forEach(function (id) { S.get(id).then(function (u) { var e = box.querySelector('[data-w="' + id + '"]'); if (e && u) e.style.backgroundImage = 'url("' + u + '")'; }); });
+    cfg.wallLib.forEach(function (id) {
+      if (builtinWall(id)) return;
+      S.get(id + '-thumb').then(function (t) {
+        var e = box.querySelector('[data-w="' + id + '"]'); if (!e) return;
+        if (t) { e.style.backgroundImage = 'url("' + t + '")'; return; }
+        S.get(id).then(function (u) {
+          if (!u) return;
+          e.style.backgroundImage = 'url("' + u + '")';
+          makeThumb(u).then(function (nt) { if (nt) S.put(id + '-thumb', nt); });
+        });
+      });
+    });
+    box.querySelectorAll('[data-builtin]').forEach(function (e) {
+      e.onclick = function () { applyBuiltinWall(e.dataset.builtin).then(function () { renderWall(); toast('换好啦'); }); };
+    });
     box.querySelectorAll('[data-w]').forEach(function (e) {
-      e.onclick = function (ev) { if (ev.target.dataset.del) return; cfg.wall.id = e.dataset.w || null; save(); renderWall(); };
+      e.onclick = function (ev) { if (ev.target.dataset.del || ev.target.dataset.rename) return; cfg.wall.id = e.dataset.w || null; save(); renderWall(); };
+    });
+    box.querySelectorAll('[data-rename]').forEach(function (b) {
+      b.onclick = function (ev) {
+        ev.stopPropagation();
+        var id = b.dataset.rename, n = prompt('这张壁纸叫什么？', wallName(id));
+        if (n == null) return;
+        n = n.trim().slice(0, 30); if (!n) return;
+        cfg.wallNames = cfg.wallNames || {}; cfg.wallNames[id] = n; save(); renderWall(); toast('改好啦');
+      };
     });
     box.querySelectorAll('[data-del]').forEach(function (b) {
       b.onclick = function () {
         sheet('确定要删除这张壁纸吗？', [{ t: '删除', danger: true, fn: function () {
           var id = b.dataset.del; cfg.wallLib = cfg.wallLib.filter(function (x) { return x !== id; });
-          if (cfg.wall.id === id) cfg.wall.id = null; S.del(id); save(); renderWall();
+          if (cfg.wallNames) delete cfg.wallNames[id];
+          S.del(id); S.del(id + '-thumb');
+          if (cfg.wall.id === id) applyBuiltinWall('builtin-white').then(renderWall);
+          else { save(); renderWall(); }
         } }]);
       };
     });
     var addWall = function () {
-      pick('#f-wall', function (f) {
+      var el = $('#f-wall'); el.value = '';
+      el.onchange = function () {
+        var files = [].slice.call(el.files || []); if (!files.length) return;
         toast('正在放进壁纸库…');
-        shrink(f, 1800).then(function (url) { var id = S.newId('wall'); return S.put(id, url).then(function () { cfg.wallLib.push(id); cfg.wall.id = id; save(); renderWall(); toast('换好啦'); }); })
-          .catch(function () { toast('存不下，换张小一点的图试试'); });
-      });
+        var last = null;
+        files.reduce(function (chain, f) {
+          return chain.then(function () {
+            return Promise.all([shrink(f, 1800), shrink(f, 360)]).then(function (urls) {
+              var id = S.newId('wall');
+              return S.put(id, urls[0]).then(function () { return S.put(id + '-thumb', urls[1]); }).then(function () {
+                cfg.wallLib.push(id);
+                cfg.wallNames = cfg.wallNames || {};
+                cfg.wallNames[id] = (f.name.replace(/\.[^.]+$/, '').trim() || '我的壁纸').slice(0, 30);
+                last = id;
+              });
+            });
+          });
+        }, Promise.resolve()).then(function () {
+          if (last) cfg.wall.id = last;
+          save(); renderWall(); toast(files.length > 1 ? files.length + ' 张都放好啦' : '换好啦');
+        }).catch(function () { save(); renderWall(); toast('存不下，换张小一点的图试试'); });
+      };
+      el.click();
     };
     $('#wall-add').onclick = addWall; $('#wall-add-top').onclick = addWall;
     var pv = $('#wall-pv');
@@ -425,7 +538,7 @@ textarea{min-height:280px;padding:22px;line-height:1.7}
       ICONS.push({ k: k, name: a.dataset.app, src: img ? (img.dataset.orig || img.getAttribute('src')) : '' });
     });
   } catch (e) {}
-  function renderIcons() {
+  function renderIcons() { renderDock();
     var box = $('#icons');
     if (!ICONS.length) { box.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--sub);padding:20px">从桌面打开才看得到图标</div>'; return; }
     box.innerHTML = ICONS.map(function (x) {
@@ -435,8 +548,14 @@ textarea{min-height:280px;padding:22px;line-height:1.7}
     box.querySelectorAll('button').forEach(function (b) {
       var k = b.dataset.k;
       if (cfg.icons[k]) S.get(cfg.icons[k]).then(function (u) { if (u) b.querySelector('img').src = u; });
-      b.onclick = function () {
+      b.onclick = function (ev) {
         var x = ICONS.filter(function (y) { return y.k === k; })[0];
+        if (ev.target.classList.contains('x')) {
+          sheet('确定要还原这个图标吗？', [{ t: '还原', danger: true, fn: function () {
+            var old = cfg.icons[k]; delete cfg.icons[k]; if (!inSchemes(old)) S.del(old); save(); renderIcons();
+          } }]);
+          return;
+        }
         var up = function () {
           pick('#f-icon', function (f) {
             shrink(f, 360, true).then(function (url) {
@@ -482,7 +601,7 @@ textarea{min-height:280px;padding:22px;line-height:1.7}
   function renderDock() {
     var pv = $('#dock-pv');
     S.get(cfg.dock.id).then(function (u) { pv.style.backgroundImage = u ? 'url("' + u + '")' : 'none'; pv.style.opacity = u ? cfg.dock.opacity : 1; $('#dock-hint').style.display = u ? 'none' : ''; });
-    paintSteps('#pg-dock');
+    paintSteps('#pg-icons');
   }
   $('#dock-pv').onclick = function () {
     pick('#f-dock', function (f) {
@@ -543,13 +662,13 @@ textarea{min-height:280px;padding:22px;line-height:1.7}
 
   /* ---------- 导入 / 导出 ---------- */
   $('#pk-out').onclick = function () {
-    var ids = [].concat(cfg.wall.id ? [cfg.wall.id] : [], Object.keys(cfg.icons).map(function (k) { return cfg.icons[k]; }), cfg.dock.id ? [cfg.dock.id] : [], cfg.font.id ? [cfg.font.id] : []);
+    var ids = [].concat(cfg.wall.id ? [cfg.wall.id, cfg.wall.id + '-thumb'] : [], Object.keys(cfg.icons).map(function (k) { return cfg.icons[k]; }), cfg.dock.id ? [cfg.dock.id] : [], cfg.font.id ? [cfg.font.id] : []);
     toast('正在打包…');
     Promise.all(ids.map(function (id) { return S.get(id).then(function (u) { return [id, u]; }); })).then(function (pairs) {
       var assets = {}; pairs.forEach(function (p) { if (p[1]) assets[p[0]] = p[1]; });
       var name = $('#pk-name').value.trim() || '我的猫猫桌面';
       var pack = { type: 'maomao-look', v: 1, name: name, made: new Date().toISOString(),
-        look: { preset: cfg.preset, palette: cfg.palette, colors: cfg.colors, wall: cfg.wall, icons: cfg.icons, dock: cfg.dock, font: cfg.font, labels: cfg.labels, css: cfg.css, fontScale: cfg.fontScale || 100 },
+        look: { preset: cfg.preset, palette: cfg.palette, colors: cfg.colors, wall: cfg.wall, icons: cfg.icons, dock: cfg.dock, font: cfg.font, labels: cfg.labels, css: cfg.css, fontScale: cfg.fontScale || 100, widgets: cfg.widgets || [], widgetDiy: cfg.widgetDiy || [], wallNames: cfg.wallNames || {} },
         assets: assets };
       var blob = new Blob([JSON.stringify(pack)], { type: 'application/json' });
       var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name + '.json'; document.body.appendChild(a); a.click();
@@ -569,13 +688,17 @@ textarea{min-height:280px;padding:22px;line-height:1.7}
           Promise.all(jobs).then(function () {
             var L = pk.look, re = function (id) { return id ? map[id] || null : null; };
             cfg.preset = L.preset || 'custom'; cfg.palette = L.palette || null; cfg.colors = L.colors || {};
-            cfg.wall = { id: re(L.wall && L.wall.id), blur: (L.wall && L.wall.blur) || 0, dim: (L.wall && L.wall.dim) || 0 };
-            if (cfg.wall.id) cfg.wallLib.push(cfg.wall.id);
+            cfg.wall = { id: re(L.wall && L.wall.id) || 'builtin-white', blur: (L.wall && L.wall.blur) || 0, dim: (L.wall && L.wall.dim) || 0 };
+            if (cfg.wall.id !== 'builtin-white') cfg.wallLib.push(cfg.wall.id);
+            cfg.wallNames = cfg.wallNames || {};
+            if (L.wall && L.wall.id && (L.wallNames || {})[L.wall.id]) cfg.wallNames[cfg.wall.id] = L.wallNames[L.wall.id];
+            if (L.wall && L.wall.id && (pk.assets || {})[L.wall.id + '-thumb']) S.put(cfg.wall.id + '-thumb', pk.assets[L.wall.id + '-thumb']);
             cfg.icons = {}; Object.keys(L.icons || {}).forEach(function (k) { var n = re(L.icons[k]); if (n) cfg.icons[k] = n; });
             cfg.dock = { id: re(L.dock && L.dock.id), opacity: (L.dock && L.dock.opacity) || 0.85 };
             cfg.font = { id: re(L.font && L.font.id), name: (L.font && L.font.name) || '' };
-            cfg.labels = L.labels !== false; cfg.css = L.css || ''; cfg.fontScale = L.fontScale || 100;
-            save(); renderMain(); toast('换上「' + (pk.name || '美化包') + '」啦');
+            cfg.labels = L.labels !== false; cfg.css = L.css || ''; cfg.fontScale = L.fontScale || 100; cfg.widgets = L.widgets || []; cfg.widgetDiy = L.widgetDiy || [];
+            var done = function () { save(); renderMain(); toast('换上「' + (pk.name || '美化包') + '」啦'); };
+            if (cfg.wall.id === 'builtin-white') S.put('builtin-white', builtinWall('builtin-white').url).then(done); else done();
           }).catch(function () { toast('存不下，美化包太大了'); });
         } }]);
       }).catch(function () { toast('这不是猫猫桌面的美化包'); });
@@ -585,7 +708,7 @@ textarea{min-height:280px;padding:22px;line-height:1.7}
   /* ---------- 恢复默认 ---------- */
   $('#btn-reset').onclick = function () {
     sheet('恢复默认外观？壁纸库、图标、字体、方案都会清掉', [{ t: '恢复默认', danger: true, fn: function () {
-      S.clearAll().then(function () { cfg = S.clone(S.DEF); save(); renderMain(); toast('回到原来的猫猫桌面了'); });
+      S.clearAll().then(function () { cfg = S.clone(S.DEF); return applyBuiltinWall('builtin-white'); }).then(function () { renderMain(); toast('回到原来的猫猫桌面了'); });
     } }]);
   };
 
@@ -618,7 +741,7 @@ textarea{min-height:280px;padding:22px;line-height:1.7}
         if (p) { cfg.preset = p.id; cfg.palette = p.p ? S.clone(p.p) : null; }
         cfg.icons = {}; Object.keys(want).forEach(function (k) { cfg.icons[k] = local[want[k]]; });
         var w = local[tp.wallpaperAssetId];
-        if (w) { if (cfg.wallLib.indexOf(w) < 0) cfg.wallLib.push(w); cfg.wall = { id: w, blur: tp.wallpaperBlur || 0, dim: 0, opacity: tp.wallpaperOpacity == null ? 1 : tp.wallpaperOpacity }; }
+        if (w) { if (cfg.wallLib.indexOf(w) < 0) cfg.wallLib.push(w); cfg.wallNames = cfg.wallNames || {}; cfg.wallNames[w] = t.name; cfg.wall = { id: w, blur: tp.wallpaperBlur || 0, dim: 0, opacity: tp.wallpaperOpacity == null ? 1 : tp.wallpaperOpacity }; }
         cfg.dock.id = local[tp.dockSkinAssetId] || null;
         cfg.colors = {};
         cfg.theme = t.id;
@@ -638,15 +761,99 @@ textarea{min-height:280px;padding:22px;line-height:1.7}
     $('#v-palette').textContent = nc ? '调了 ' + nc + ' 块透明度' : '透明度';
     var n = Object.keys(cfg.icons).length; $('#v-icons').textContent = n ? '换了 ' + n + ' 个' : '应用图标';
     $('#v-font').textContent = cfg.font.id ? cfg.font.name : '系统黑体';
+    var nw = (cfg.widgets || []).length; $('#v-widgets').textContent = nw ? '已添加 ' + nw + ' 个' : '小组件';
     paintSw();
   }
   function render(name) {
     if (name === 'palette') renderPalette();
     if (name === 'wall') renderWall();
     if (name === 'icons') renderIcons();
-    if (name === 'dock') renderDock();
+    if (name === 'widgets') renderWidgets();
     if (name === 'css') $('#css').value = cfg.css || '';
   }
+
+  /* ---------- 桌面组件（照 Float 组件仓库思路自己写，存 cfg.widgets） ---------- */
+  var WCAT = [
+    { type: 'clock', name: '时钟 + 日期', desc: '大号时间 + 日期星期', size: '2x2', pv: '<b id="wg-clock">--:--</b>时钟' },
+    { type: 'calendar', name: '日历', desc: '月视图 + 高亮今天', size: '2x2', pv: '<b id="wg-day">--</b>日历' },
+    { type: 'photo', name: '照片相框', desc: '放一张照片', size: '2x2', pv: '照片相框' },
+    { type: 'loveNote', name: '情话便签', desc: '随机甜蜜情话', size: '2x2', pv: '情话便签' },
+    { type: 'music', name: '音乐播放器', desc: '封面 + 歌名 + 播放控制', size: '2x4', pv: '音乐播放器' },
+    { type: 'largeTime', name: '极简数字大时钟', desc: '大画幅数字时间与日期', size: '2x4', pv: '<b>12:00</b>大时钟' },
+    { type: 'coupleChat', name: '悄悄话', desc: '模拟双人气泡对话', size: '2x4', pv: '悄悄话' },
+    { type: 'vinyl', name: '黑胶唱片', desc: '旋转的黑胶音乐装饰', size: '2x2', pv: '黑胶唱片' }
+  ];
+  function wgCells(size) { var a = size.split('x'); return [+a[0], +a[1]]; } // [行, 列]，桌面 4 列 × 6 行
+  function wgPlace(size) {
+    var rc = wgCells(size), list = cfg.widgets || [];
+    for (var page = 1; page <= 3; page++) {
+      var occ = {};
+      list.filter(function (w) { return w.page === page; }).forEach(function (w) {
+        var c = wgCells(w.size);
+        for (var r = 0; r < c[0]; r++) for (var q = 0; q < c[1]; q++) occ[(w.row + r) + ',' + (w.col + q)] = 1;
+      });
+      for (var row = 1; row + rc[0] - 1 <= 6; row++) for (var col = 1; col + rc[1] - 1 <= 4; col++) {
+        var ok = true;
+        for (var r2 = 0; r2 < rc[0] && ok; r2++) for (var q2 = 0; q2 < rc[1]; q2++) if (occ[(row + r2) + ',' + (col + q2)]) ok = false;
+        if (ok) return { page: page, row: row, col: col };
+      }
+    }
+    return null;
+  }
+  function wgCatalog() {
+    return WCAT.concat((cfg.widgetDiy || []).map(function (t) {
+      return { type: t.id, name: t.name, desc: '自制组件', size: t.size || '2x2', pv: esc(t.text || t.name), diy: true };
+    }));
+  }
+  function renderWidgets() {
+    cfg.widgets = cfg.widgets || [];
+    var cat = wgCatalog(), byType = {};
+    cat.forEach(function (c) { byType[c.type] = c; });
+    $('#wg-added').innerHTML = cfg.widgets.length ? cfg.widgets.map(function (w, i) {
+      var c = byType[w.type] || { name: w.type };
+      return '<div class="presetrow"><span style="flex:1">' + esc(c.name) + '<small>第 ' + w.page + ' 页 · ' + w.size + '</small></span>' +
+        '<button class="pill ghost" data-wdel="' + i + '" style="height:36px;padding:0 16px">移除</button></div>';
+    }).join('') : '<div class="note" style="padding:20px 0">还没有添加小组件，从下面仓库挑</div>';
+    $('#wg-cat').innerHTML = cat.map(function (c) {
+      var n = cfg.widgets.filter(function (w) { return w.type === c.type; }).length;
+      return '<div class="witem"><div class="wprev">' + c.pv + '</div><div><div class="wn">' + esc(c.name) + '</div>' +
+        '<div class="wd">' + esc(c.desc) + ' · ' + c.size + '</div></div>' +
+        '<button class="wadd' + (n ? ' on' : '') + '" data-wadd="' + c.type + '">' + (n ? '已添加 ' + n + ' · 再加一个' : '添加') + '</button>' +
+        (c.diy ? '<button class="wadd on" data-wdiy="' + c.type + '">删除自制</button>' : '') + '</div>';
+    }).join('');
+    var now = new Date(), pad = function (v) { return (v < 10 ? '0' : '') + v; };
+    var ck = $('#wg-clock'); if (ck) ck.textContent = pad(now.getHours()) + ':' + pad(now.getMinutes());
+    var dy = $('#wg-day'); if (dy) dy.textContent = now.getDate();
+    $('#wg-added').querySelectorAll('[data-wdel]').forEach(function (b) {
+      b.onclick = function () { cfg.widgets.splice(+b.dataset.wdel, 1); save(); renderWidgets(); renderMain(); };
+    });
+    $('#wg-cat').querySelectorAll('[data-wadd]').forEach(function (b) {
+      b.onclick = function () {
+        var c = byType[b.dataset.wadd], pos = wgPlace(c.size);
+        if (!pos) return toast('桌面放不下了，先移除一个');
+        cfg.widgets.push({ id: S.newId('wg'), type: c.type, size: c.size, page: pos.page, row: pos.row, col: pos.col });
+        save(); renderWidgets(); renderMain(); toast(c.name + ' 放到第 ' + pos.page + ' 页了');
+      };
+    });
+    $('#wg-cat').querySelectorAll('[data-wdiy]').forEach(function (b) {
+      b.onclick = function () {
+        sheet('删除这个自制组件？桌面上已添加的也会一起移除', [{ t: '删除', danger: true, fn: function () {
+          cfg.widgetDiy = (cfg.widgetDiy || []).filter(function (t) { return t.id !== b.dataset.wdiy; });
+          cfg.widgets = cfg.widgets.filter(function (w) { return w.type !== b.dataset.wdiy; });
+          save(); renderWidgets(); renderMain();
+        } }]);
+      };
+    });
+  }
+  $('#wg-create').onclick = function () {
+    var name = prompt('组件叫什么？', '我的便签'); if (!name) return;
+    var text = prompt('上面写什么字？', '今天也要开心') || name;
+    cfg.widgetDiy = cfg.widgetDiy || [];
+    cfg.widgetDiy.push({ id: S.newId('diy'), name: name.slice(0, 16), text: text.slice(0, 40), size: '2x2' });
+    save(); renderWidgets(); toast('自制组件做好了');
+  };
+
+  if (!cfg.wall.id) applyBuiltinWall('builtin-white');
   renderMain();
 })();
 </script>
