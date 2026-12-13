@@ -224,7 +224,7 @@
       .wg-rec .arm { position: absolute; right: 12%; top: 10%; width: 8%; height: 40%; border-right: 3px solid #a97c8c; border-radius: 0 0 0 30px; transform-origin: top right; transform: rotate(18deg); transition: transform .4s; }
       .wg-rec .disc.spin ~ .arm { transform: rotate(32deg); }
       .wg-rec .song { margin-top: 8px; font-size: max(11px, calc(var(--icon) * 0.15)); color: var(--ink-soft); max-width: 86%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      /* ---------- 自定义小组件：Story（冷系黑灰照片文案） ---------- */
+      /* ---------- 自定义小组件：Story（小纸条） ---------- */
       .wg.st-wg { background: #fff; background-image: none; border: 1px solid #eee; box-shadow: 0 8px 22px rgba(0,0,0,.12); color: #222; }
       .wg-cell.wide .wg.st-wg, .dw .wg.st-wg { aspect-ratio: auto; }
       .st { position: relative; height: 100%; box-sizing: border-box; padding: 9px 11px 11px; display: flex; flex-direction: column; gap: 7px;
@@ -279,6 +279,14 @@
       .we-seg { display: flex; gap: 10px; }
       .we-seg button { flex: 1; border: 1.5px solid #e3e3e6; background: #fff; border-radius: 12px; padding: 10px 0; font-size: 14px; color: #555; }
       .we-seg button.on { border-color: #222; color: #222; font-weight: 600; }
+      /* 二档开关（只在编辑页里用，桌面上不放开关） */
+      .we-row { display: flex; align-items: center; justify-content: space-between; margin: 22px 0 6px; font-size: 16px; font-weight: 500; }
+      .we-sw { position: relative; width: 52px; height: 30px; padding: 0; border: 0; border-radius: 99px; background: #e6e6ea; cursor: pointer; transition: background .24s; }
+      .we-sw i { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.22); transition: transform .26s cubic-bezier(.22,1,.36,1); }
+      .we-sw[aria-checked="true"] { background: #5b6cf0; }
+      .we-sw[aria-checked="true"] i { transform: translateX(22px); }
+      .we-sw:active i { width: 28px; }
+      .we-sw[aria-checked="true"]:active i { transform: translateX(18px); }
       .we-foot { position: sticky; bottom: 0; display: flex; gap: 10px; padding: 12px 20px calc(env(safe-area-inset-bottom, 0px) + 14px); background: linear-gradient(transparent, #fff 30%); }
       .we-foot button { flex: 1; border: 0; border-radius: 99px; padding: 14px 0; font-size: 15px; background: #f0f0f2; color: #333; }
       .we-foot button.main { background: #222; color: #fff; }
@@ -807,7 +815,7 @@
             return '<button type="button" data-v="' + o[0] + '"' + (String(it[key]) === String(o[0]) ? ' class="on"' : '') + (o[2] ? ' style="background:' + o[0] + ';color:' + o[2] + '"' : '') + '>' + o[1] + '</button>';
           }).join('') + '</div>';
         }
-        weEl.innerHTML = '<div class="we-head"><button type="button" class="we-back" aria-label="返回">‹</button><h3>冷系黑灰照片文案</h3></div>' +
+        weEl.innerHTML = '<div class="we-head"><button type="button" class="we-back" aria-label="返回">‹</button><h3>小纸条</h3></div>' +
           '<div class="we-prev"></div><div class="we-form">' +
           '<label>尺寸</label>' + seg('size', [['s', '小号'], ['m', '中号'], ['l', '大号']]) +
           '<label>选择照片</label><div class="we-pics"><button type="button" class="we-pic" data-p="avatar">＋<small>头像</small></button><button type="button" class="we-pic" data-p="bg">＋<small>背景图</small></button></div>' +
@@ -815,7 +823,7 @@
           '<label>签名</label><input type="text" data-f="sub" maxlength="40">' +
           '<label>文案</label><textarea data-f="text" maxlength="80"></textarea>' +
           '<label>背景颜色</label>' + seg('bgColor', [['#ffffff', '白', '#333'], ['#111111', '黑', '#fff'], ['#e9e9ec', '灰', '#333'], ['#f6dbe3', '粉', '#333']]) +
-          '<label>背景不透明度 <span class="we-av"></span></label><input type="range" min="0" max="100" step="5" data-f="alpha" style="width:100%">' +
+          '<div class="we-row"><span>透明背景</span><button type="button" class="we-sw" role="switch" aria-label="透明背景"><i></i></button></div>' +
           '<label>文字颜色</label>' + seg('ink', [['#222222', '黑', '#fff'], ['#ffffff', '白', '#333'], ['#777777', '灰', '#fff'], ['#a97c8c', '粉', '#fff']]) +
           '<label>字体</label>' + seg('font', [['sans', '默认'], ['serif', '宋体'], ['round', '圆体']]) +
           '<label>照片黑白</label>' + seg('gray', [['true', '黑白'], ['false', '原色']]) +
@@ -824,7 +832,7 @@
         var prev = weEl.querySelector('.we-prev');
         function draw() {
           prev.innerHTML = '<div class="wg st-wg' + (it.size === 's' ? ' sm' : '') + '" style="' + (it.size === 'l' ? 'height:340px' : it.size === 'm' ? 'height:190px' : '') + '">' + stHTML(it) + '</div>';
-          weEl.querySelector('.we-av').textContent = it.alpha + '%';
+          var sw = weEl.querySelector('.we-sw'); sw.setAttribute('aria-checked', it.alpha < 50 ? 'true' : 'false');
           ['avatar', 'bg'].forEach(function (k) {
             var b = weEl.querySelector('[data-p="' + k + '"]');
             b.style.backgroundImage = it[k] ? 'url(' + it[k] + ')' : ''; b.firstChild.textContent = it[k] ? '' : '＋';
@@ -849,6 +857,7 @@
             pickFile('image/*', function (f) { imgData(f, k === 'avatar' ? 200 : 720, k === 'avatar', function (u) { it[k] = u; draw(); }); });
           });
         });
+        weEl.querySelector('.we-sw').onclick = function () { it.alpha = it.alpha < 50 ? 100 : 0; draw(); };
         function store() { var key = id || ('c' + Date.now().toString(36)); WG_ITEMS[key] = it; saveItems(); return key; }
         weEl.querySelector('.we-back').onclick = function () { weEl.classList.remove('open'); };
         weEl.querySelector('.save').onclick = function () { var k = store(); weEl.classList.remove('open'); if (deskW.indexOf(k) >= 0) location.reload(); else renderWidgets(); };
@@ -872,7 +881,7 @@
             return '<div class="wg-cell' + wide + '"><div class="wg' + wide + '" data-w="' + k + '">' + wgInner(k) + '</div><div class="wg-name">' + WG_NAME[k] + on + '</div></div>';
           }).join('') +
             '<div class="wg-sec">自己做一个</div>' +
-            '<div class="wg-cell wide"><div class="wg wide st-wg" data-new="story" style="height:170px">' + stHTML(ST_DEF) + '</div><div class="wg-name">冷系黑灰照片文案 · 点开编辑</div></div>' +
+            '<div class="wg-cell wide"><div class="wg wide st-wg" data-new="story" style="height:170px">' + stHTML(ST_DEF) + '</div><div class="wg-name">小纸条 · 点开编辑</div></div>' +
             (Object.keys(WG_ITEMS).length ? '<div class="wg-sec">我的组件</div>' : '') +
             Object.keys(WG_ITEMS).map(function (k) {
               var it = WG_ITEMS[k], sm = it.size === 's';
