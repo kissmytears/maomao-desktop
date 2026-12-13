@@ -8,7 +8,7 @@
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch (_) { return null; } };
   const st = load() || { theme: "", wishes: [], logs: [], entries: [] };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (_) {} };
-  const cfg = () => { let c = {}; try { c = JSON.parse(localStorage.getItem(CFG)) || {}; } catch (_) {} return Object.assign({ key: "", model: "deepseek-chat", writer: "猫猫", reader: "小宝", length: 900 }, c); };
+  const cfg = () => { let c = {}; try { c = JSON.parse(localStorage.getItem(CFG)) || {}; } catch (_) {} return Object.assign({ key: "", model: "deepseek-flash", writer: "猫猫", reader: "小宝", length: 900 }, c, (/^deepseek-(chat|reasoner)$/.test(c.model||"") ? { model: "deepseek-flash" } : {})); };
   const setCfg = (patch) => { const c = Object.assign(cfg(), patch); try { localStorage.setItem(CFG, JSON.stringify(c)); } catch (_) {} return c; };
   const p2 = (n) => String(n).padStart(2, "0");
   const today = () => { const d = new Date(); return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()); };
@@ -24,7 +24,7 @@
     const r = await fetch("https://api.deepseek.com/chat/completions", {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: "Bearer " + c.key },
-      body: JSON.stringify(Object.assign({ model: c.model || "deepseek-chat", messages, temperature: 1.1 }, json ? { response_format: { type: "json_object" } } : {})),
+      body: JSON.stringify(Object.assign({ model: c.model || "deepseek-flash", messages, temperature: 1.1 }, json ? { response_format: { type: "json_object" } } : {})),
     });
     let j = null; try { j = await r.json(); } catch (_) {}
     if (r.status === 401) throw new Error("key 不对，去设置里看看");
