@@ -19,3 +19,4 @@
 ## 装扮（look/）
 
 分区照 Float（xiaolongbao0709/ai-virtual-phone）的外观页来排：主题色、壁纸库、图标与图标方案、Dock 背景、上传字体、CSS 变量、美化包导入导出、恢复默认。代码是自己写的，没有拷 Float 的代码（它是 AGPL）。设置存 localStorage「maomao.look」，图片和字体存 IndexedDB「maomao-look」，都只在手机里。
+
