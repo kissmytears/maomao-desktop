@@ -3,7 +3,9 @@
 (function () {
   var real = window.fetch.bind(window);
   var DATA = null;
-  var ready = real('demo-data.json').then(function (r) { return r.json(); }).then(function (d) { DATA = d; });
+  var ready = real('demo-data.json').then(function (r) { return r.json(); }).then(function (d) { DATA = d; })
+    /* 改过的名字、签名、头像存在手机里，刷新也还在 */
+    .then(function () { return kvGet('profile'); }).then(function (saved) { if (saved && DATA['/music/profile']) Object.assign(DATA['/music/profile'].profile, saved); });
   /* 自己的底图存在手机里（IndexedDB），不上传到哪儿 */
   function db() { return new Promise(function (ok, no) { var r = indexedDB.open('maomao-music', 1); r.onupgradeneeded = function () { r.result.createObjectStore('kv'); }; r.onsuccess = function () { ok(r.result); }; r.onerror = no; }); }
   function kvGet(k) { return db().then(function (d) { return new Promise(function (ok) { var q = d.transaction('kv').objectStore('kv').get(k); q.onsuccess = function () { ok(q.result || null); }; q.onerror = function () { ok(null); }; }); }).catch(function () { return null; }); }
@@ -32,7 +34,7 @@
       }
       if (method !== 'GET') {
         if (p === '/music/profile') {
-          try { var b = JSON.parse(opts.body || '{}'); var pr = DATA['/music/profile'].profile; Object.keys(b).forEach(function (k) { pr[k] = b[k]; }); return J({ ok: true, profile: pr }); } catch (e) {}
+          try { var b = JSON.parse(opts.body || '{}'); var pr = DATA['/music/profile'].profile; Object.keys(b).forEach(function (k) { pr[k] = b[k]; }); return kvSet('profile', JSON.parse(JSON.stringify(pr))).then(function () { return J({ ok: true, profile: pr }); }); } catch (e) {}
         }
         return J({ ok: true });
       }

@@ -1562,7 +1562,9 @@ html[data-skin="mono"], html[data-skin="custom"][data-ink="light"] { --mm-groupe
 #settings-sheet .hs-btn-quiet { color: var(--mm-label2); font-weight: 400; }
 #settings-sheet .hs-input { text-align: right; border-bottom: 0; font-size: 17px; color: var(--mm-label2); padding: 0; }
 #settings-sheet .hs-input:focus { color: var(--ink); }
-#settings-sheet .hs-avatar { width: 30px; height: 30px; border: 0; background: var(--mm-grouped-bg); }
+#settings-sheet .hs-avatar { width: 44px; height: 44px; border: 0; background: var(--mm-grouped-bg); position: relative; overflow: visible; }
+#settings-sheet .hs-avatar img { border-radius: 50%; }
+#settings-sheet .hs-avatar::after { content: ""; position: absolute; right: -3px; bottom: -3px; width: 18px; height: 18px; border-radius: 50%; background: var(--mm-tint) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16z'/%3E%3C/svg%3E") center/11px no-repeat; box-shadow: 0 0 0 2px var(--mm-cell); }
 #settings-sheet .accent-pick { width: 28px !important; height: 28px !important; box-shadow: inset 0 0 0 0.5px var(--mm-sep) !important; }
 /* 外观：iOS「浅色/深色」那种三张小预览，下面字，再下面一个勾选圈 */
 #settings-sheet .mm-appear { display: flex; justify-content: space-around; padding: 18px 8px 14px; }
