@@ -7,3 +7,7 @@
 
 改自 [Music-Mcp-Netease](https://github.com/Anko3o/Music-Mcp-Netease)（Anko3o），其基于 [eryu（耳屿）](https://github.com/sebastianevan200-stack/eryu) © Evelyn & River。
 这部分依原协议 **CC BY-NC-SA 4.0** 共享，禁止商用，见 `music/LICENSE-music.txt`。有改动：放进桌面全屏房间、返回交给手势、液态玻璃底栏/迷你条/圆钮（Hyalite，MIT）、演示数据（`demo-shim.js` + `demo-data.json`，还没接真后端）。
+
+## 夜航船（ferry/）
+
+来自 [Night Ferry 夜航船](https://github.com/miya-tonya/night-ferry) © 2026 Miya，MIT 许可（`ferry/LICENSE-night-ferry.txt`）。画作与图片的出处见 `ferry/assets/CREDITS.md`。目前用它自带的示范文章，还没接 AI 每晚写。

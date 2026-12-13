@@ -170,6 +170,7 @@
       .editing #track, #track .app, #track .dw { touch-action: none; -webkit-touch-callout: none; }
       /* ---------- 小组件库：点「小组件」打开，五个小组件排在里面 ---------- */
       .lt-room.mm-room { background: #fbeff3; }
+      .lt-room.ft-room { background: #1b2233; }
       .lt-room { position: fixed; inset: 0; z-index: 60; background: #e9eaf1; opacity: 0; pointer-events: none; transform: scale(.96); transition: opacity .25s, transform .25s; }
       .lt-room.open { opacity: 1; pointer-events: auto; transform: none; }
       .lt-room iframe { border: 0; width: 100%; height: 100%; display: block; }
@@ -502,6 +503,7 @@
         novel: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZD0iTTI0IDEzYy0zLjQtMi44LTcuOC00LjItMTMtNC4ydjI2YzUuMiAwIDkuNiAxLjQgMTMgNC4yIDMuNC0yLjggNy44LTQuMiAxMy00LjJ2LTI2Yy01LjIgMC05LjYgMS40LTEzIDQuMnoiIGZpbGw9IiNmYmU3ZWUiIHN0cm9rZT0iI2E5N2M4YyIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjQgMTN2MjYiIHN0cm9rZT0iI2U4YTdiOCIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48cGF0aCBkPSJNMTcgMTguNWMxLjYuMSAyLjkuNSA0IDEuMk0zMSAxOC41Yy0xLjYuMS0yLjkuNS00IDEuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjY2Y4Mjk5IiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+Cg==',
         door: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZD0iTTI0IDEzYy0zLjQtMi44LTcuOC00LjItMTMtNC4ydjI2YzUuMiAwIDkuNiAxLjQgMTMgNC4yIDMuNC0yLjggNy44LTQuMiAxMy00LjJ2LTI2Yy01LjIgMC05LjYgMS40LTEzIDQuMnoiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2E5N2M4YyIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjQgMTN2MjYiIHN0cm9rZT0iI2U4YTdiOCIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48cGF0aCBkPSJNMTUuNSAxNi41YzIuMi4xIDQgLjYgNS41IDEuNU0xNS41IDIxLjVjMi4yLjEgNCAuNiA1LjUgMS41TTMyLjUgMTYuNWMtMi4yLjEtNCAuNi01LjUgMS41TTMyLjUgMjEuNWMtMi4yLjEtNCAuNi01LjUgMS41IiBmaWxsPSJub25lIiBzdHJva2U9IiNjZjgyOTkiIHN0cm9rZS13aWR0aD0iMS43IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjQgMzQuNXMtMy0yLTMtNGMwLTEuMS44LTIgMS44LTIgLjUgMCAuOS4yIDEuMi42LjMtLjQuNy0uNiAxLjItLjYgMSAwIDEuOC45IDEuOCAyIDAgMi0zIDQtMyA0eiIgZmlsbD0iI2U4YTdiOCIvPjwvc3ZnPgo=',
         photo: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3QgeD0iNyIgeT0iMTAiIHdpZHRoPSIzNCIgaGVpZ2h0PSIyOCIgcng9IjUiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2E5N2M4YyIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48cGF0aCBkPSJNMTMgMTVsLTEuOC00LjRMMTcgMTNNMzUgMTVsMS44LTQuNEwzMSAxMyIgZmlsbD0iI2Y0Y2JkNiIgc3Ryb2tlPSIjYTk3YzhjIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjI0IiBjeT0iMjIiIHI9IjgiIGZpbGw9IiNmYmU3ZWUiIHN0cm9rZT0iI2U4YTdiOCIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48Y2lyY2xlIGN4PSIyMSIgY3k9IjIxLjQiIHI9IjEuMyIgZmlsbD0iIzViNGE1MiIvPjxjaXJjbGUgY3g9IjI3IiBjeT0iMjEuNCIgcj0iMS4zIiBmaWxsPSIjNWI0YTUyIi8+PHBhdGggZD0iTTIyLjQgMjQuNmMxIC45IDIuMi45IDMuMiAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNjZjgyOTkiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTYgMzQuNWgxNiIgc3Ryb2tlPSIjZThhN2I4IiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+Cg==',
+        ferry: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PGNpcmNsZSBjeD0iMzUiIGN5PSIxMiIgcj0iNSIgZmlsbD0iI2ZmZjRjOSIgc3Ryb2tlPSIjYTk3YzhjIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxwYXRoIGQ9Ik0yNCAxMHYyMiIgc3Ryb2tlPSIjYTk3YzhjIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yNSAxMmwxMSAxNkgyNXoiIGZpbGw9IiNmYmU3ZWUiIHN0cm9rZT0iI2E5N2M4YyIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjMgMTRsLTggMTRoOHoiIGZpbGw9IiNmNGNiZDYiIHN0cm9rZT0iI2E5N2M4YyIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNOSAzMmgzMGwtNCA3SDEzeiIgZmlsbD0iI2U4YTdiOCIgc3Ryb2tlPSIjYTk3YzhjIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik02IDQycTMtMiA2IDB0NiAwIDYgMCA2IDAgNiAwIDYgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWJiNmQ2IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+',
         music: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PGNpcmNsZSBjeD0iMTYiIGN5PSIzNSIgcj0iNiIgZmlsbD0iI2Y0Y2JkNiIgc3Ryb2tlPSIjYTk3YzhjIiBzdHJva2Utd2lkdGg9IjEuOCIvPjxjaXJjbGUgY3g9IjM1IiBjeT0iMzEiIHI9IjYiIGZpbGw9IiNmYmU3ZWUiIHN0cm9rZT0iI2E5N2M4YyIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48cGF0aCBkPSJNMjIgMzVWMTNsMTktNHYyMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTk3YzhjIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTIyIDEzbDE5LTR2N2wtMTkgNHoiIGZpbGw9IiNlOGE3YjgiIHN0cm9rZT0iI2E5N2M4YyIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIxNCIgY3k9IjM0IiByPSIxLjIiIGZpbGw9IiM1YjRhNTIiLz48Y2lyY2xlIGN4PSIxOCIgY3k9IjM0IiByPSIxLjIiIGZpbGw9IiM1YjRhNTIiLz48L3N2Zz4K',
         heart: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZD0iTTI0IDZsNC43IDEwLjIgMTEuMSAxLjItOC4yIDcuNSAyLjMgMTFMMjQgMzAuM2wtOS45IDUuNiAyLjMtMTEtOC4yLTcuNSAxMS4xLTEuMnoiIGZpbGw9IiNmNGNiZDYiIHN0cm9rZT0iI2NmODI5OSIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIyMC41IiBjeT0iMjAiIHI9IjEuNCIgZmlsbD0iIzViNGE1MiIvPjxjaXJjbGUgY3g9IjI3LjUiIGN5PSIyMCIgcj0iMS40IiBmaWxsPSIjNWI0YTUyIi8+PHBhdGggZD0iTTIxLjYgMjMuNmMxLjUgMS4yIDMuMyAxLjIgNC44IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2NmODI5OSIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=',
         ribbon: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZD0iTTggMTZoMjBNMzYgMTZoNE04IDMyaDZNMjIgMzJoMTgiIHN0cm9rZT0iI2NmODI5OSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMTYiIHI9IjUuNCIgZmlsbD0iI2Y0Y2JkNiIgc3Ryb2tlPSIjYTk3YzhjIiBzdHJva2Utd2lkdGg9IjEuNyIvPjxjaXJjbGUgY3g9IjE4IiBjeT0iMzIiIHI9IjUuNCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYTk3YzhjIiBzdHJva2Utd2lkdGg9IjEuNyIvPjxwYXRoIGQ9Ik0zMiAxOC44cy0yLjQtMS42LTIuNC0zLjJjMC0uOS42LTEuNiAxLjQtMS42LjQgMCAuOC4yIDEgLjUuMi0uMy42LS41IDEtLjUuOCAwIDEuNC43IDEuNCAxLjYgMCAxLjYtMi40IDMuMi0yLjQgMy4yeiIgZmlsbD0iI2NmODI5OSIvPjwvc3ZnPgo=',
@@ -538,7 +540,8 @@
         [['Love Letters','letter'], ['朋友圈','moments'], ['日历','calendar'], ['小说','novel'],
          ['奇遇','door'], ['相册','photo'], ['音乐','music'], ['心情','heart']],
         [['装扮','ribbon'], ['世界','globe'], ['用量','usage'], ['工具','paw'],
-         ['电话','phone'], ['换窗口','windows'], ['备份','box'], ['小组件','widgets']]
+         ['电话','phone'], ['换窗口','windows'], ['备份','box'], ['小组件','widgets']],
+        [['夜航船','ferry']]
       ];
       /* 桌面上的小组件：接在图标后面的空位放，放不下就加一页（内容在脚本最后画） */
       var DW_SIZE = { say: [4, 1], wx: [2, 2], pol: [2, 2], day: [2, 2], rec: [2, 2] };
@@ -710,6 +713,7 @@
         if (name === '小组件') { openWidgets(); return; }
         if (name === 'Love Letters') { openLetters(); return; }
         if (name === '音乐') { openMusic(); return; }
+        if (name === '夜航船') { openFerry(); return; }
         show('<div class="tile">' + art(icon) + '</div><h2>' + name + '</h2>' +
           '<p>这间房还没搬进来，先占个位置</p>' +
           '<div class="row"><button class="btn main" id="sheetClose" type="button">回桌面</button></div>');
@@ -778,6 +782,25 @@
         }
         history.pushState({ mm: 1 }, '');
         requestAnimationFrame(function () { musicRoom.classList.add('open'); });
+      }
+
+      /* ---------- 夜航船：Night Ferry（miya-tonya，MIT），放在 ferry/；还没接 AI，先读自带的示范文章 ---------- */
+      var ferryRoom = null;
+      window.addEventListener('popstate', function () {
+        if (ferryRoom && ferryRoom.classList.contains('open')) ferryRoom.classList.remove('open');
+      });
+      function openFerry() {
+        if (!ferryRoom) {
+          ferryRoom = document.createElement('div');
+          ferryRoom.className = 'lt-room ft-room';
+          ferryRoom.innerHTML = '<iframe src="ferry/index.html?demo=1" title="夜航船" allow="fullscreen"></iframe>';
+          document.body.appendChild(ferryRoom);
+          var fr = ferryRoom.querySelector('iframe');
+          fr.addEventListener('load', function () { try { ltSwipe(fr.contentDocument); } catch (e) {} });
+          ltSwipe(ferryRoom);
+        }
+        history.pushState({ ft: 1 }, '');
+        requestAnimationFrame(function () { ferryRoom.classList.add('open'); });
       }
 
       /* ---------- 小组件库 ---------- */
