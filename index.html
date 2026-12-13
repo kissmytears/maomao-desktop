@@ -169,6 +169,7 @@
       .drag-ghost .tile, .drag-ghost .wg { animation: none !important; }
       .editing #track, #track .app, #track .dw { touch-action: none; -webkit-touch-callout: none; }
       /* ---------- 小组件库：点「小组件」打开，五个小组件排在里面 ---------- */
+      .lt-room.mm-room { background: #fbeff3; }
       .lt-room { position: fixed; inset: 0; z-index: 60; background: #e9eaf1; opacity: 0; pointer-events: none; transform: scale(.96); transition: opacity .25s, transform .25s; }
       .lt-room.open { opacity: 1; pointer-events: auto; transform: none; }
       .lt-room iframe { border: 0; width: 100%; height: 100%; display: block; }
@@ -708,6 +709,7 @@
       function openRoom(name, icon) {
         if (name === '小组件') { openWidgets(); return; }
         if (name === 'Love Letters') { openLetters(); return; }
+        if (name === '音乐') { openMusic(); return; }
         show('<div class="tile">' + art(icon) + '</div><h2>' + name + '</h2>' +
           '<p>这间房还没搬进来，先占个位置</p>' +
           '<div class="row"><button class="btn main" id="sheetClose" type="button">回桌面</button></div>');
@@ -750,6 +752,32 @@
         }
         history.pushState({ lt: 1 }, '');
         requestAnimationFrame(function () { lettersRoom.classList.add('open'); });
+      }
+
+      /* ---------- 音乐：改自 Music-Mcp-Netease（Anko3o；基于 eryu © Evelyn & River），CC BY-NC-SA 4.0，放在 music/ ----------
+         关掉房间歌不停（iframe 留着），回来接着听 */
+      var musicRoom = null;
+      function mmBack() {
+        try { var w = musicRoom.querySelector('iframe').contentWindow; if (w.mmBack && w.mmBack()) return true; } catch (e) {}
+        musicRoom.classList.remove('open');
+        return false;
+      }
+      window.addEventListener('popstate', function () {
+        if (!musicRoom || !musicRoom.classList.contains('open')) return;
+        if (mmBack()) history.pushState({ mm: 1 }, '');
+      });
+      function openMusic() {
+        if (!musicRoom) {
+          musicRoom = document.createElement('div');
+          musicRoom.className = 'lt-room mm-room';
+          musicRoom.innerHTML = '<iframe src="music/index.html" title="音乐" allow="autoplay; picture-in-picture; fullscreen"></iframe>';
+          document.body.appendChild(musicRoom);
+          var fr = musicRoom.querySelector('iframe');
+          fr.addEventListener('load', function () { try { ltSwipe(fr.contentDocument); } catch (e) {} });
+          ltSwipe(musicRoom);
+        }
+        history.pushState({ mm: 1 }, '');
+        requestAnimationFrame(function () { musicRoom.classList.add('open'); });
       }
 
       /* ---------- 小组件库 ---------- */
