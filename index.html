@@ -172,8 +172,6 @@
       .lt-room { position: fixed; inset: 0; z-index: 60; background: #e9eaf1; opacity: 0; pointer-events: none; transform: scale(.96); transition: opacity .25s, transform .25s; }
       .lt-room.open { opacity: 1; pointer-events: auto; transform: none; }
       .lt-room iframe { border: 0; width: 100%; height: 100%; display: block; }
-      .lt-close { position: absolute; left: 12px; top: calc(env(safe-area-inset-top) + 12px); width: 36px; height: 36px; border-radius: 50%; border: 0; padding: 7px; color: #6b5a62; background: rgba(255,255,255,.72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 2px 8px rgba(0,0,0,.08); }
-      .lt-close svg { width: 100%; height: 100%; display: block; }
       .wg-room {
         position: absolute; inset: 0; z-index: 9;
         background: rgba(253,242,246,.86);
@@ -536,7 +534,7 @@
 
       /* 每页最多 8 个图标（两行四个），dock 里的聊天/记忆/日记/设置不再重复放桌面 */
       var PAGES_DATA = [
-        [['信','letter'], ['朋友圈','moments'], ['日历','calendar'], ['小说','novel'],
+        [['时空明信片','letter'], ['朋友圈','moments'], ['日历','calendar'], ['小说','novel'],
          ['奇遇','door'], ['相册','photo'], ['音乐','music'], ['心情','heart']],
         [['装扮','ribbon'], ['世界','globe'], ['用量','usage'], ['工具','paw'],
          ['电话','phone'], ['换窗口','windows'], ['备份','box'], ['小组件','widgets']]
@@ -552,6 +550,7 @@
          坐标都是 0 起：页 p、行 r、列 c；第 1 页上面两行留给 Muse 的情侣小组件 */
       var LAYOUT = {};
       try { LAYOUT = JSON.parse(localStorage.getItem('maomao.layout') || '{}') || {}; } catch (e) {}
+      if (LAYOUT['a:信'] && !LAYOUT['a:时空明信片']) { LAYOUT['a:时空明信片'] = LAYOUT['a:信']; delete LAYOUT['a:信']; }   // 改名后保住原来的位置
       var occ = [];
       function newPage() {
         var pg = document.createElement('section'); pg.className = 'page';
@@ -708,7 +707,7 @@
       }
       function openRoom(name, icon) {
         if (name === '小组件') { openWidgets(); return; }
-        if (name === '信') { openLetters(); return; }
+        if (name === '时空明信片') { openLetters(); return; }
         show('<div class="tile">' + art(icon) + '</div><h2>' + name + '</h2>' +
           '<p>这间房还没搬进来，先占个位置</p>' +
           '<div class="row"><button class="btn main" id="sheetClose" type="button">回桌面</button></div>');
@@ -718,20 +717,38 @@
 
       /* ---------- 信：改自 Postcards Out of Time（lokilily，CC BY-NC 4.0），放在 letters/ ---------- */
       var lettersRoom = null;
+      /* 没有按钮：手机的返回手势/返回键，或从左边缘往右划，一层层退（先放下信，再回桌面） */
+      function ltRack() { try { return lettersRoom.querySelector('iframe').contentDocument.querySelector('postcard-rack'); } catch (e) { return null; } }
+      function ltBack() {
+        var r = ltRack();
+        if (r && r.held) { r.back(); return true; }
+        lettersRoom.classList.remove('open');
+        return false;
+      }
+      window.addEventListener('popstate', function () {
+        if (!lettersRoom || !lettersRoom.classList.contains('open')) return;
+        if (ltBack()) history.pushState({ lt: 1 }, '');   // 还在信箱里，留一格给下次返回
+      });
+      function ltSwipe(doc) {
+        var x0 = null, y0 = 0;
+        doc.addEventListener('touchstart', function (e) { var t = e.touches[0]; x0 = t.clientX < 28 ? t.clientX : null; y0 = t.clientY; }, { passive: true, capture: true });
+        doc.addEventListener('touchmove', function (e) {
+          if (x0 === null) return;
+          var t = e.touches[0];
+          if (t.clientX - x0 > 70 && Math.abs(t.clientY - y0) < 60) { x0 = null; history.back(); }
+        }, { passive: true, capture: true });
+      }
       function openLetters() {
         if (!lettersRoom) {
           lettersRoom = document.createElement('div');
           lettersRoom.className = 'lt-room';
-          lettersRoom.innerHTML = '<iframe src="letters/index.html" title="信" allow="autoplay"></iframe>' +
-            '<button class="lt-close" type="button" aria-label="回桌面"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+          lettersRoom.innerHTML = '<iframe src="letters/index.html" title="时空明信片" allow="autoplay"></iframe>';
           document.body.appendChild(lettersRoom);
-          lettersRoom.querySelector('.lt-close').addEventListener('click', function () {
-            var r = null;
-            try { r = lettersRoom.querySelector('iframe').contentDocument.querySelector('postcard-rack'); } catch (e) {}
-            if (r && r.held) { r.back(); return; }      // 拿在手里的信先放回去，再点才回桌面
-            lettersRoom.classList.remove('open');
-          });
+          var fr = lettersRoom.querySelector('iframe');
+          fr.addEventListener('load', function () { try { ltSwipe(fr.contentDocument); } catch (e) {} });
+          ltSwipe(lettersRoom);
         }
+        history.pushState({ lt: 1 }, '');
         requestAnimationFrame(function () { lettersRoom.classList.add('open'); });
       }
 
