@@ -169,6 +169,11 @@
       .drag-ghost .tile, .drag-ghost .wg { animation: none !important; }
       .editing #track, #track .app, #track .dw { touch-action: none; -webkit-touch-callout: none; }
       /* ---------- 小组件库：点「小组件」打开，五个小组件排在里面 ---------- */
+      .lt-room { position: fixed; inset: 0; z-index: 60; background: #e9eaf1; opacity: 0; pointer-events: none; transform: scale(.96); transition: opacity .25s, transform .25s; }
+      .lt-room.open { opacity: 1; pointer-events: auto; transform: none; }
+      .lt-room iframe { border: 0; width: 100%; height: 100%; display: block; }
+      .lt-close { position: absolute; left: 12px; top: calc(env(safe-area-inset-top) + 12px); width: 36px; height: 36px; border-radius: 50%; border: 0; padding: 7px; color: #6b5a62; background: rgba(255,255,255,.72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+      .lt-close svg { width: 100%; height: 100%; display: block; }
       .wg-room {
         position: absolute; inset: 0; z-index: 9;
         background: rgba(253,242,246,.86);
@@ -703,10 +708,31 @@
       }
       function openRoom(name, icon) {
         if (name === '小组件') { openWidgets(); return; }
+        if (name === '信') { openLetters(); return; }
         show('<div class="tile">' + art(icon) + '</div><h2>' + name + '</h2>' +
           '<p>这间房还没搬进来，先占个位置</p>' +
           '<div class="row"><button class="btn main" id="sheetClose" type="button">回桌面</button></div>');
         document.getElementById('sheetClose').addEventListener('click', closeSheet);
+      }
+
+
+      /* ---------- 信：改自 Postcards Out of Time（lokilily，CC BY-NC 4.0），放在 letters/ ---------- */
+      var lettersRoom = null;
+      function openLetters() {
+        if (!lettersRoom) {
+          lettersRoom = document.createElement('div');
+          lettersRoom.className = 'lt-room';
+          lettersRoom.innerHTML = '<iframe src="letters/index.html" title="信" allow="autoplay"></iframe>' +
+            '<button class="lt-close" type="button" aria-label="回桌面"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+          document.body.appendChild(lettersRoom);
+          lettersRoom.querySelector('.lt-close').addEventListener('click', function () {
+            var r = null;
+            try { r = lettersRoom.querySelector('iframe').contentDocument.querySelector('postcard-rack'); } catch (e) {}
+            if (r && r.held) { r.back(); return; }      // 拿在手里的信先放回去，再点才回桌面
+            lettersRoom.classList.remove('open');
+          });
+        }
+        requestAnimationFrame(function () { lettersRoom.classList.add('open'); });
       }
 
       /* ---------- 小组件库 ---------- */

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>信</title>
+<!-- 信箱改自 Postcards Out of Time，作者 lokilily，CC BY-NC 4.0 · https://github.com/lokilily/postcards-out-of-time
+     改动：去掉服务器，信从本地 mailbox.zh.json 读，拆过的记在浏览器里。 -->
+<style>html, body { margin: 0; height: 100%; overflow: hidden; background: #e9eaf1 } @media (prefers-color-scheme: dark) { html, body { background: #000 } } postcard-rack { display: block; height: 100% }</style>
+</head>
+<body>
+<script type="module">
+  const KEY = 'maomao.lettersOpened';
+  const base = new URL('.', location.href).href.replace(/\/$/, '');
+  const data = await fetch('mailbox.zh.json').then(r => r.json());
+  const shift = Date.now() - data.now;                 // 让示例信的日子跟着今天走
+  const opened = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
+  const moved = l => ({ ...l, sent: l.sent + shift, arrive: l.arrive + shift });
+  const box = () => {
+    const letters = data.letters.map(moved).map(l => {
+      if (l.state === 'arrived' && opened.has(l.id)) {
+        const f = data.full[l.id];
+        for (const k of ['art', 'place', 'era', 'time', 'year']) if (f[k] != null) l[k] = f[k];
+        l.state = 'opened'; l.env = f.env;
+      }
+      return l;
+    });
+    const shut = new Set(letters.filter(l => l.state !== 'opened').map(l => l.id));
+    return { letters, foot: data.foot.filter(f => !shut.has(f.id)) };
+  };
+  const isOpen = id => box().letters.some(l => l.id === id && l.state === 'opened');
+  await import('./postcards.js');
+  const rack = document.createElement('postcard-rack');
+  rack.setAttribute('lang', 'zh'); rack.setAttribute('src', '.');
+  rack.source = {
+    async box() { return box(); },
+    async letter(id) { if (!isOpen(id)) throw new Error('sealed'); return moved(data.full[id]); },
+    async open(id) {
+      if (!data.full[id]) throw new Error('none');
+      opened.add(id); localStorage.setItem(KEY, JSON.stringify([...opened]));
+      return moved(data.full[id]);
+    },
+    url(path) { return base + '/assets/' + String(path).split('/').map(encodeURIComponent).join('/'); }
+  };
+  document.body.appendChild(rack);
+</script>
+</body>
+</html>
