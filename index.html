@@ -171,6 +171,7 @@
       /* ---------- 小组件库：点「小组件」打开，五个小组件排在里面 ---------- */
       .lt-room.mm-room { background: #fbeff3; }
       .lt-room.ft-room { background: #1b2233; }
+      .lt-room.ct-room { background: #dbe5f0; }
       .lt-room { position: fixed; inset: 0; z-index: 60; background: #e9eaf1; opacity: 0; pointer-events: none; transform: scale(.96); transition: opacity .25s, transform .25s; }
       .lt-room.open { opacity: 1; pointer-events: auto; transform: none; }
       .lt-room iframe { border: 0; width: 100%; height: 100%; display: block; }
@@ -714,6 +715,7 @@
         if (name === 'Love Letters') { openLetters(); return; }
         if (name === '音乐') { openMusic(); return; }
         if (name === '夜航船') { openFerry(); return; }
+        if (name === '日历') { openCal(); return; }
         show('<div class="tile">' + art(icon) + '</div><h2>' + name + '</h2>' +
           '<p>这间房还没搬进来，先占个位置</p>' +
           '<div class="row"><button class="btn main" id="sheetClose" type="button">回桌面</button></div>');
@@ -782,6 +784,25 @@
         }
         history.pushState({ mm: 1 }, '');
         requestAnimationFrame(function () { musicRoom.classList.add('open'); });
+      }
+
+      /* ---------- 日历：岁时记（Monagwd，PolyForm Noncommercial 1.0.0，贴纸只许非商用），放在 calendar/；数据只在手机里 ---------- */
+      var calRoom = null;
+      window.addEventListener('popstate', function () {
+        if (calRoom && calRoom.classList.contains('open') && !(history.state && history.state.ct)) calRoom.classList.remove('open');
+      });
+      function openCal() {
+        if (!calRoom) {
+          calRoom = document.createElement('div');
+          calRoom.className = 'lt-room ct-room';
+          calRoom.innerHTML = '<iframe src="calendar/index.html" title="岁时记" allow="fullscreen"></iframe>';
+          document.body.appendChild(calRoom);
+          var cf = calRoom.querySelector('iframe');
+          cf.addEventListener('load', function () { try { ltSwipe(cf.contentDocument); } catch (e) {} });
+          ltSwipe(calRoom);
+        }
+        history.pushState({ ct: 1 }, '');
+        requestAnimationFrame(function () { calRoom.classList.add('open'); });
       }
 
       /* ---------- 夜航船：Night Ferry（miya-tonya，MIT），放在 ferry/；不放示范文章，猫猫用她自己的 DeepSeek 写，存在手机里 ---------- */
