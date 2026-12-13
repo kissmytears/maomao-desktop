@@ -784,16 +784,19 @@
         requestAnimationFrame(function () { musicRoom.classList.add('open'); });
       }
 
-      /* ---------- 夜航船：Night Ferry（miya-tonya，MIT），放在 ferry/；还没接 AI，先读自带的示范文章 ---------- */
+      /* ---------- 夜航船：Night Ferry（miya-tonya，MIT），放在 ferry/；不放示范文章，猫猫用她自己的 DeepSeek 写，存在手机里 ---------- */
       var ferryRoom = null;
       window.addEventListener('popstate', function () {
-        if (ferryRoom && ferryRoom.classList.contains('open')) ferryRoom.classList.remove('open');
+        if (!ferryRoom || !ferryRoom.classList.contains('open')) return;
+        /* 返回手势先关夜航船里的设置页，再关整个房间 */
+        try { var fw = ferryRoom.querySelector('iframe').contentWindow; if (fw.nfmCloseSettings && fw.nfmCloseSettings()) { history.pushState({ ft: 1 }, ''); return; } } catch (e) {}
+        ferryRoom.classList.remove('open');
       });
       function openFerry() {
         if (!ferryRoom) {
           ferryRoom = document.createElement('div');
           ferryRoom.className = 'lt-room ft-room';
-          ferryRoom.innerHTML = '<iframe src="ferry/index.html?demo=1" title="夜航船" allow="fullscreen"></iframe>';
+          ferryRoom.innerHTML = '<iframe src="ferry/index.html" title="夜航船" allow="fullscreen"></iframe>';
           document.body.appendChild(ferryRoom);
           var fr = ferryRoom.querySelector('iframe');
           fr.addEventListener('load', function () { try { ltSwipe(fr.contentDocument); } catch (e) {} });

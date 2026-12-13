@@ -10,4 +10,4 @@
 
 ## 夜航船（ferry/）
 
-来自 [Night Ferry 夜航船](https://github.com/miya-tonya/night-ferry) © 2026 Miya，MIT 许可（`ferry/LICENSE-night-ferry.txt`）。画作与图片的出处见 `ferry/assets/CREDITS.md`。目前用它自带的示范文章，还没接 AI 每晚写。
+来自 [Night Ferry 夜航船](https://github.com/miya-tonya/night-ferry) © 2026 Miya，MIT 许可（`ferry/LICENSE-night-ferry.txt`）。画作与图片的出处见 `ferry/assets/CREDITS.md`。不放示范文章：`nf-mine.js` 把文章、批注、想听的存在手机里，用你自己在设置里填的 DeepSeek key 来写、来回批注；`nf-mine-ui.js` 是设置页和小作文字体。
