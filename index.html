@@ -456,10 +456,10 @@
       /* ---------- 编辑模式：添加/装扮/完成 + 个性化装扮面板（照 Float 样子自己写） ---------- */
       .dw { align-self: stretch; height: 100%; padding: 5px; }
       .dw .wg, .dw .wg.wide, .dw .wg.wide.lkw-wrap, .dw.dw-m .wg, .dw.dw-l .wg { height: 100%; aspect-ratio: auto; }
-      .edit-bar { position: absolute; z-index: 31; top: calc(env(safe-area-inset-top, 0px) + 14px); left: 18px; right: 18px;
+      .edit-bar { position: fixed; z-index: 70; top: calc(env(safe-area-inset-top, 0px) + 14px); left: 18px; right: 18px;
         display: flex; justify-content: space-between; align-items: center; pointer-events: none;
-        opacity: 0; transform: translateY(-10px); transition: opacity .24s ease, transform .3s cubic-bezier(.22,1,.36,1); }
-      .editing .edit-bar { opacity: 1; transform: none; }
+        opacity: 0; visibility: hidden; transform: translateY(-10px); transition: opacity .24s ease, transform .3s cubic-bezier(.22,1,.36,1), visibility .24s; }
+      body.editing .edit-bar { opacity: 1 !important; transform: none; visibility: visible; }
       .edit-bar button { pointer-events: none; border: 0; cursor: pointer; font-family: var(--sans);
         min-width: 76px; height: 42px; padding: 0 20px; border-radius: 99px;
         background: rgba(128,128,132,.82); color: #fff; font-size: 15px; font-weight: 500; letter-spacing: .08em;
@@ -716,10 +716,14 @@
       var lookDiy = Array.isArray(lookCfg0.widgetDiy) ? lookCfg0.widgetDiy : [];
       function lkItem(id) { return (lookW || []).filter(function (w) { return w.id === id; })[0]; }
       /* 排位：先放存过的位置（长按拖过的），没存过的用默认位置，冲突了就找空位。
-         坐标都是 0 起：页 p、行 r、列 c；第 1 页上面两行留给 Muse 的情侣小组件 */
+         坐标都是 0 起：页 p、行 r、列 c；第一页不锁行，哪里都能放 */
       var LAYOUT = {};
       try { LAYOUT = JSON.parse(localStorage.getItem('maomao.layout') || '{}') || {}; } catch (e) {}
       ['a:信', 'a:时空明信片'].forEach(function (k) { if (LAYOUT[k] && !LAYOUT['a:Love Letters']) LAYOUT['a:Love Letters'] = LAYOUT[k]; delete LAYOUT[k]; });   // 改名后保住原来的位置
+      if (!localStorage.getItem('maomao.layoutV2')) {   // 第一页以前锁了上面两行，存过的位置整体上移解锁
+        Object.keys(LAYOUT).forEach(function (k) { var v = LAYOUT[k]; if (v && v[0] === 0 && v[1] >= 2) v[1] -= 2; });
+        try { localStorage.setItem('maomao.layout', JSON.stringify(LAYOUT)); localStorage.setItem('maomao.layoutV2', '1'); } catch (e) {}
+      }
       var occ = [];
       function newPage() {
         var pg = document.createElement('section'); pg.className = 'page';
@@ -763,7 +767,7 @@
       /* 存过位置的先放，免得被默认位置占掉 */
       var queue = [];
       PAGES_DATA.forEach(function (items, pi) {
-        items.forEach(function (it, i) { queue.push([app(it[0], it[1]), [pi, Math.floor(i / 4) + (pi === 0 ? 2 : 0), i % 4]]); });
+        items.forEach(function (it, i) { queue.push([app(it[0], it[1]), [pi, Math.floor(i / 4), i % 4]]); });
       });
       deskW.forEach(function (k) { var el = document.createElement('div'); el.className = 'dw'; el.dataset.w = k; queue.push([el, null]); });
       lookW.forEach(function (w) {
