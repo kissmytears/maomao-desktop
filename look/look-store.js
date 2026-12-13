@@ -13,6 +13,7 @@
     dock: { id: null, opacity: 0.85 },
     font: { id: null, name: '' },
     colors: {},                  // 桌面分块颜色：tile/tileBd/label/dot/dock/dockBd/wg/wgBd -> {hex, a}
+    theme: null,                 // 正在用的内置主题 id
     labels: true,
     css: ''
   };

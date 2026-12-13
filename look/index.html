@@ -111,6 +111,14 @@ input.txt { border: 0; background: none; font-size: 17px; text-align: right; out
 .chips button { flex: none; border: 1px solid var(--line); background: var(--card); border-radius: 18px; padding: 6px 12px 6px 6px; display: flex; align-items: center; gap: 7px; font-size: 14px; }
 .chips button.on { border-color: var(--text); }
 .chips b { width: 22px; height: 22px; border-radius: 50%; display: block; }
+
+/* 内置主题：点一下全套换 */
+.themes { display: flex; gap: 12px; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: none; }
+.themes::-webkit-scrollbar { display: none; }
+.themes button { flex: none; width: 104px; border: 0; background: none; padding: 0; text-align: center; font-size: 13px; color: var(--text); }
+.themes .th { height: 168px; border-radius: 18px; background: #f4f4f5 center/cover no-repeat; border: 2px solid var(--line); margin-bottom: 7px; position: relative; overflow: hidden; }
+.themes .on .th { border-color: var(--text); border-width: 2.5px; }
+.themes .th em { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); font-style: normal; font-size: 11px; background: rgba(0,0,0,.72); color: #fff; padding: 3px 9px; border-radius: 10px; white-space: nowrap; }
 /* 弹窗 */
 .toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 40px); transform: translateX(-50%) translateY(20px); background: rgba(30,30,30,.86); color: #fff; padding: 10px 18px; border-radius: 20px; font-size: 14px; opacity: 0; transition: .25s; pointer-events: none; z-index: 99; white-space: nowrap; }
 .toast.on { opacity: 1; transform: translateX(-50%); }
@@ -129,6 +137,9 @@ input.txt { border: 0; background: none; font-size: 17px; text-align: right; out
 <div class="pg main" id="main">
   <div class="nav"></div>
   <h1>装扮</h1>
+
+  <div class="gh">主题</div>
+  <div class="themes" id="themes"></div>
 
   <div class="gh">Appearance</div>
   <div class="card">
@@ -610,7 +621,50 @@ input.txt { border: 0; background: none; font-size: 17px; text-align: right; out
   };
 
   /* ---------- 渲染 ---------- */
+
+  /* ---------- 内置主题（Float 的主题包格式，文件放在 /themes/<名字>/） ---------- */
+  var THEMES = [{ id: 'jianyue', name: '简约灰白', dir: '../themes/%E7%AE%80%E7%BA%A6%E7%81%B0%E7%99%BD/', thumb: 'assets/001-wallpaper_92a5273a-f413-4924-8d21-b63e50b13ab7.jpg', preset: 'mono' }];
+  /* Float 的图标名 → 猫猫桌面的图标名（状态栏、灵动岛那些不要） */
+  var FLOAT_ICON = { chat: 'chat', diary: 'diary', music: 'music', calendar: 'calendar', settings: 'gear', resources: 'moon', theme: 'ribbon',
+    reading: 'novel', xiaohongshu: 'moments', story: 'door', checkphone: 'phone', worldbuilder: 'globe', resource_hub: 'box',
+    appmarket: 'widgets', game: 'paw', interview_magazine: 'letter', shopping: 'usage', cocreate: 'photo', mapmode: 'windows',
+    vnmode: 'ferry', dwelling: 'heart' };
+  function urlToData(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(readFile); }
+  function applyTheme(t) {
+    toast('正在换' + t.name + '…');
+    return fetch(t.dir + 'manifest.json').then(function (r) { return r.json(); }).then(function (m) {
+      var tp = m.themeProfile || {}, path = {};
+      (m.assets || []).forEach(function (a) { path[a.id] = a.path; });
+      var want = {};   // assetId -> 我们的 key
+      Object.keys(FLOAT_ICON).forEach(function (f) { var id = (tp.iconSkins || {})[f]; if (id && path[id]) want[FLOAT_ICON[f]] = id; });
+      var ids = Object.keys(want).map(function (k) { return want[k]; });
+      if (tp.wallpaperAssetId && path[tp.wallpaperAssetId]) ids.push(tp.wallpaperAssetId);
+      if (tp.dockSkinAssetId && path[tp.dockSkinAssetId]) ids.push(tp.dockSkinAssetId);
+      var local = {};
+      return Promise.all(ids.filter(function (v, i) { return ids.indexOf(v) === i; }).map(function (id) {
+        var nid = 'th-' + t.id + '-' + id.slice(-8);
+        return urlToData(t.dir + path[id]).then(function (d) { return S.put(nid, d); }).then(function () { local[id] = nid; });
+      })).then(function () {
+        var p = PRESETS.filter(function (x) { return x.id === t.preset; })[0];
+        if (p) { cfg.preset = p.id; cfg.palette = p.p ? S.clone(p.p) : null; }
+        cfg.icons = {}; Object.keys(want).forEach(function (k) { cfg.icons[k] = local[want[k]]; });
+        var w = local[tp.wallpaperAssetId];
+        if (w) { if (cfg.wallLib.indexOf(w) < 0) cfg.wallLib.push(w); cfg.wall = { id: w, blur: tp.wallpaperBlur || 0, dim: 0, opacity: tp.wallpaperOpacity == null ? 1 : tp.wallpaperOpacity }; }
+        cfg.dock.id = local[tp.dockSkinAssetId] || null;
+        cfg.colors = {};
+        cfg.theme = t.id;
+        save(); renderMain(); toast(t.name + ' 换好啦');
+      });
+    }).catch(function () { toast('没换成，网络不太好，再点一次'); });
+  }
+  function renderThemes() {
+    $('#themes').innerHTML = THEMES.map(function (t) {
+      return '<button data-t="' + t.id + '" class="' + (cfg.theme === t.id ? 'on' : '') + '"><div class="th" style="background-image:url(\'' + t.dir + t.thumb + '\')">' + (cfg.theme === t.id ? '<em>正在用</em>' : '') + '</div>' + t.name + '</button>';
+    }).join('');
+    $('#themes').querySelectorAll('button').forEach(function (b) { b.onclick = function () { applyTheme(THEMES.filter(function (t) { return t.id === b.dataset.t; })[0]); }; });
+  }
   function renderMain() {
+    renderThemes();
     var p = PRESETS.filter(function (x) { return x.id === cfg.preset; })[0];
     $('#v-palette').textContent = (p ? p.name : '自己调的') + (Object.keys(cfg.colors || {}).length ? '，调了 ' + Object.keys(cfg.colors).length + ' 块' : '');
     var n = Object.keys(cfg.icons).length; $('#v-icons').textContent = n ? '换了 ' + n + ' 个' : '应用图标';
