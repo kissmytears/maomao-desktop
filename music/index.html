@@ -1493,6 +1493,114 @@ button:active,
 }
 
 </style>
+<style>
+/* ══ 猫猫桌面：小应用自己的一套，和桌面墙纸/图标的颜色无关 ══
+   浅色＝白玻璃黑字（rose 这把钥匙），夜间＝黑底白字（mono），自己的图＝custom */
+html:not([data-skin]) {
+  --ink: #111111; --ink-soft: #4a4a4a; --muted: #8b8b8b; --faint: #cfcfcf;
+  --rose: #3a3a3a; --rose-deep: #111111; --butter: #f1f1f1;
+  --accent: #111111; --accent-soft: #555555; --btn: #111111; --btn-ink: #ffffff;
+  --accent-tint: rgba(0, 0, 0, 0.05);
+  --bg: #f6f6f7; --paper: #ffffff;
+  --milk: rgba(255, 255, 255, 0.66); --milk-strong: rgba(255, 255, 255, 0.86);
+  --line: rgba(0, 0, 0, 0.07); --hairline: rgba(0, 0, 0, 0.08);
+  --rose-rgb: 0, 0, 0; --rose-deep-rgb: 0, 0, 0; --butter-rgb: 241, 241, 241;
+  --glass-rgb: 255, 255, 255; --glass-k: 1;
+  --shadow-rgb: 0, 0, 0; --shadow2-rgb: 0, 0, 0;
+  --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.07); --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.05);
+  --pop-rgb: 20, 20, 22; --on-pop: #ffffff; --on-pop-rgb: 255, 255, 255;
+  --veil: linear-gradient(to bottom, rgba(255,255,255,.72), rgba(255,255,255,.86) 55%, rgba(255,255,255,.94));
+  color-scheme: light;
+}
+html:not([data-skin]) #skin-bg, html[data-skin="mono"] #skin-bg { filter: blur(var(--bg-blur, 14px)) grayscale(1); }
+html:not([data-skin]) #skin-bg.empty, html:not([data-skin]) body { background: #ffffff; }
+html:not([data-skin]) #skin-bg.empty { background-image: radial-gradient(circle at 20% 12%, rgba(0,0,0,.05), transparent 45%), radial-gradient(circle at 85% 40%, rgba(0,0,0,.035), transparent 50%); }
+html[data-skin="mono"] { --paper: #000000; --bg: #0a0a0b; }
+html[data-skin="mono"] body { background: #000; }
+html[data-skin="mono"] #skin-bg.empty { background-image: none; background-color: #000; }
+/* 玻璃的透色跟着模式走 */
+:root { --mm-glass: rgba(255, 255, 255, 0.34); --mm-glass-hi: rgba(255, 255, 255, 0.9); --mm-glass-sh: rgba(0, 0, 0, 0.08); }
+html[data-skin="mono"], html[data-skin="custom"][data-ink="light"] { --mm-glass: rgba(255, 255, 255, 0.06); --mm-glass-hi: rgba(255, 255, 255, 0.28); --mm-glass-sh: rgba(0, 0, 0, 0.5); }
+/* 色块：浅色白、夜间黑、自己的图 */
+.skin-sw[data-skin="rose"] { background: #ffffff; }
+.skin-sw[data-skin="mono"] { background: #0b0b0c; }
+.skin-sw[data-skin="custom"] { background: url("night-bloom.jpg") center / cover; }
+.skin-sw { border: 1px solid var(--hairline); box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+.skin-sw.active { transform: none; box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--ink); }
+.skin-sw.active::after { content: none; }
+.skin-swatches { gap: 14px; }
+
+/* 设置：照 iOS 的设置页——整屏、大标题、分组圆角卡片，组里行与行之间一条缩进的发丝线 */
+#settings-sheet { background: none; align-items: stretch; justify-content: stretch; animation: none; }
+#settings-sheet .set-card {
+  width: 100%; max-width: none; height: 100%; max-height: none; overflow-y: auto; overscroll-behavior: contain;
+  border: 0; border-radius: 0; box-shadow: none; text-align: left;
+  padding: calc(env(safe-area-inset-top, 0px) + 8px) 16px calc(var(--safe-bottom, 0px) + 40px);
+  background: var(--mm-grouped-bg); backdrop-filter: none; -webkit-backdrop-filter: none;
+  animation: mmPushIn .34s cubic-bezier(.2, .9, .3, 1);
+}
+#settings-sheet.closing .set-card { animation: mmPushOut .26s ease-in forwards; }
+@keyframes mmPushIn { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes mmPushOut { to { transform: translateX(100%); } }
+:root { --mm-grouped-bg: #f2f2f7; --mm-cell: #ffffff; --mm-sep: rgba(60, 60, 67, 0.18); --mm-label2: rgba(60, 60, 67, 0.6); --mm-tint: #111111; }
+html[data-skin="mono"], html[data-skin="custom"][data-ink="light"] { --mm-grouped-bg: #000000; --mm-cell: #1c1c1e; --mm-sep: rgba(84, 84, 88, 0.6); --mm-label2: rgba(235, 235, 245, 0.6); --mm-tint: #ffffff; }
+#settings-sheet .mm-nav { display: flex; justify-content: flex-end; height: 44px; align-items: center; }
+#settings-sheet .mm-done { background: none; border: 0; font: inherit; font-size: 17px; font-weight: 600; color: var(--mm-tint); padding: 8px 4px; }
+#settings-sheet .qr-title { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); text-align: left; margin: 2px 4px 18px; }
+#settings-sheet .home-settings { margin: 0; gap: 0; display: block; }
+#settings-sheet .mm-gh { margin: 22px 16px 7px; font-size: 13px; color: var(--mm-label2); letter-spacing: 0; text-transform: none; }
+#settings-sheet .mm-group { background: var(--mm-cell); border-radius: 12px; overflow: hidden; }
+#settings-sheet .mm-group + .mm-group { margin-top: 24px; }
+#settings-sheet .hs-row {
+  background: transparent; border: 0; border-radius: 0; backdrop-filter: none; -webkit-backdrop-filter: none;
+  margin: 0 !important; padding: 11px 16px; min-height: 48px; position: relative; gap: 12px;
+}
+#settings-sheet .hs-row + .hs-row::before { content: ""; position: absolute; top: 0; left: 16px; right: 0; height: 0.5px; background: var(--mm-sep); }
+#settings-sheet .hs-label { font-size: 17px; font-weight: 400; letter-spacing: 0; color: var(--ink); min-width: 0; flex-shrink: 0; }
+#settings-sheet .hs-val { font-size: 17px; color: var(--mm-label2); text-align: right; }
+#settings-sheet .hs-btn { background: none; color: var(--mm-tint); box-shadow: none; border: 0; font-size: 17px; font-weight: 500; padding: 4px 2px; }
+#settings-sheet .hs-btn-quiet { color: var(--mm-label2); font-weight: 400; }
+#settings-sheet .hs-input { text-align: right; border-bottom: 0; font-size: 17px; color: var(--mm-label2); padding: 0; }
+#settings-sheet .hs-input:focus { color: var(--ink); }
+#settings-sheet .hs-avatar { width: 30px; height: 30px; border: 0; background: var(--mm-grouped-bg); }
+#settings-sheet .accent-pick { width: 28px !important; height: 28px !important; box-shadow: inset 0 0 0 0.5px var(--mm-sep) !important; }
+/* 外观：iOS「浅色/深色」那种三张小预览，下面字，再下面一个勾选圈 */
+#settings-sheet .mm-appear { display: flex; justify-content: space-around; padding: 18px 8px 14px; }
+#settings-sheet .mm-tile { width: auto; height: auto; border: 0; border-radius: 0; background: none !important; box-shadow: none !important; transform: none !important; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0; font: inherit; color: var(--ink); }
+#settings-sheet .mm-tile::after { content: none !important; }
+#settings-sheet .mm-prev { display: flex; flex-direction: column; gap: 5px; justify-content: flex-end; width: 64px; height: 120px; border-radius: 12px; padding: 10px 8px; box-shadow: 0 0 0 0.5px var(--mm-sep), 0 4px 12px rgba(0,0,0,.08); background-size: cover; background-position: center; }
+#settings-sheet .mm-prev b { display: block; height: 7px; border-radius: 4px; }
+#settings-sheet .mm-prev b:nth-child(2) { width: 70%; } #settings-sheet .mm-prev b:nth-child(3) { width: 45%; }
+.mm-prev-rose { background-color: #fff; } .mm-prev-rose b { background: #e5e5ea; }
+.mm-prev-mono { background-color: #000; } .mm-prev-mono b { background: #2c2c2e; }
+.mm-prev-custom { background-image: url("night-bloom.jpg"); } .mm-prev-custom b { background: rgba(255,255,255,.22); }
+#settings-sheet .mm-tile span { font-size: 15px; }
+#settings-sheet .mm-tile em { width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--mm-sep); display: grid; place-items: center; }
+#settings-sheet .mm-tile.active em { background: var(--mm-tint); box-shadow: none; }
+#settings-sheet .mm-tile.active em::after { content: ""; width: 9px; height: 5px; border: 2px solid var(--mm-grouped-bg); border-top: 0; border-right: 0; transform: translateY(-1px) rotate(-45deg); }
+
+/* 滑条：不要原生的样子。细线轨道，走过的一段是墨色，圆点是一颗白玻璃珠 */
+.hs-range {
+  -webkit-appearance: none; appearance: none; background: transparent; height: 28px; flex: 1; min-width: 0; margin: 0 4px; cursor: pointer;
+  --p: 50%;
+}
+.hs-range:focus { outline: none; }
+.hs-range::-webkit-slider-runnable-track {
+  height: 3px; border-radius: 3px;
+  background: linear-gradient(to right, var(--mm-tint, var(--ink)) 0 var(--p), var(--mm-sep, var(--hairline)) var(--p) 100%);
+}
+.hs-range::-moz-range-track { height: 3px; border-radius: 3px; background: var(--hairline); }
+.hs-range::-moz-range-progress { height: 3px; border-radius: 3px; background: var(--ink); }
+.hs-range::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 24px; height: 24px; margin-top: -10.5px; border-radius: 50%;
+  background: #ffffff; border: 0.5px solid rgba(0,0,0,.08);
+  box-shadow: 0 3px 10px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.9);
+  transition: transform .15s ease;
+}
+.hs-range:active::-webkit-slider-thumb { transform: scale(1.15); }
+.hs-range::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 0.5px solid rgba(0,0,0,.08); box-shadow: 0 3px 10px rgba(0,0,0,.18); }
+</style>
+
 </head>
 <body>
 <div id="app"></div>
@@ -2318,7 +2426,7 @@ function aiName() { return (homeProfile && homeProfile.fogName) || 'AI'; }
 function aiSig() { return (homeProfile && homeProfile.fogSig) || ''; }
 // 主页上显示的昵称可以和设置里的名字不一样（主页点名字改 fogNick，吐司和批注本认 fogName）
 function aiNick() { return (homeProfile && homeProfile.fogNick) || aiName(); }
-function aiAvatar() { return (homeProfile && homeProfile.fogAvatar) || "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Crect width='60' height='60' fill='%23fbe7ee'/%3E%3Cpath d='M16 26 13 12l12 8M44 26l3-14-12 8' fill='%23f4cbd6' stroke='%23a97c8c' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cellipse cx='30' cy='35' rx='19' ry='15' fill='%23fff' stroke='%23a97c8c' stroke-width='1.8'/%3E%3Ccircle cx='23' cy='34' r='2.2' fill='%235b4a52'/%3E%3Ccircle cx='37' cy='34' r='2.2' fill='%235b4a52'/%3E%3Cpath d='M27 39q3 3 6 0' fill='none' stroke='%235b4a52' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"; }
+function aiAvatar() { return (homeProfile && homeProfile.fogAvatar) || "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Crect width='60' height='60' fill='%23f2f2f7'/%3E%3Cpath d='M16 26 13 12l12 8M44 26l3-14-12 8' fill='%23e5e5ea' stroke='%238e8e93' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cellipse cx='30' cy='35' rx='19' ry='15' fill='%23fff' stroke='%238e8e93' stroke-width='1.8'/%3E%3Ccircle cx='23' cy='34' r='2.2' fill='%233a3a3c'/%3E%3Ccircle cx='37' cy='34' r='2.2' fill='%233a3a3c'/%3E%3Cpath d='M27 39q3 3 6 0' fill='none' stroke='%233a3a3c' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"; }
 function loadProfile() {
   return api('/music/profile').then(r => { if (r.ok) homeProfile = r.profile || {}; return homeProfile; }).catch(() => homeProfile);
 }
@@ -2435,7 +2543,7 @@ function buildRecentSection(limit) {
 
 // ── 皮肤：奶油玫瑰、黑白夜、自定义 ──
 // 选中的记在 localStorage，聊天页的抽屉是同源 iframe，也跟着换。
-const SKINS = { rose: '粉色', mono: '黑白', custom: '自定义' };
+const SKINS = { rose: '浅色', mono: '夜间', custom: '自己的图' };   /* 猫猫桌面：rose 这把钥匙现在是白玻璃浅色，mono 是黑底夜间 */
 let skinOwnBg = null;   // 服务器上有没有传过底图：null 没问过 / true / false
 function getSkin() { try { let v = localStorage.getItem('music_skin'); if (v === 'glass') v = 'custom'; return SKINS[v] ? v : 'rose'; } catch { return 'rose'; } }
 function applySkin(s) {
@@ -2473,7 +2581,7 @@ async function updateSkinBg() {
   if (skinOwnBg) {
     let v = '';
     try { v = localStorage.getItem('music_skin_bg_v') || ''; } catch {}
-    const url = '/music/skin/bg' + (v ? '?v=' + v : '');
+    const url = (window.mmSkinBgUrl && await window.mmSkinBgUrl()) || ('/music/skin/bg' + (v ? '?v=' + v : ''));
     el.style.backgroundImage = `url("${url}")`;
     html.style.setProperty('--skin-bg-img', el.style.backgroundImage);
     el.classList.remove('empty');
@@ -2481,8 +2589,11 @@ async function updateSkinBg() {
     pickInkFor(url);
     return;
   }
-  html.setAttribute('data-bg', 'cover'); html.setAttribute('data-ink', 'light');
-  setCover();
+  /* 没传图：先垫一张夜里的花（night-bloom.jpg） */
+  el.style.backgroundImage = 'url("night-bloom.jpg")';
+  html.style.setProperty('--skin-bg-img', el.style.backgroundImage);
+  el.classList.remove('empty');
+  html.setAttribute('data-bg', 'own'); html.setAttribute('data-ink', 'light');
 }
 function pickInkFor(url) {
   const img = new Image();
@@ -2527,7 +2638,7 @@ async function clearSkinBg() {
   try { await fetch('/music/skin/bg', { method: 'POST', headers: { 'Content-Type': 'image/jpeg' } }); } catch {}
   skinOwnBg = false;
   updateSkinBg();
-  const v = document.getElementById('skinbg-val'); if (v) v.textContent = '没传图，先拿封面垫着';
+  const v = document.getElementById('skinbg-val'); if (v) v.textContent = '夜里的花';
   showToast('去掉了');
 }
 
@@ -2537,12 +2648,14 @@ function openSettings() {
   if (el) el.remove();
   el = document.createElement('div'); el.id = 'settings-sheet'; el.className = 'qr-sheet';
   el.innerHTML = `<div class="qr-card set-card">
+    <div class="mm-nav"><button type="button" class="mm-done" id="set-done">完成</button></div>
     <div class="qr-title">设置</div>
     ${buildHomeSettingsHTML()}
-    <div class="hs-row"><span class="hs-label">保留网页后台标签</span><button class="hs-btn" id="set-mini-btn" type="button">新建</button></div>
+    <div class="mm-group" style="display:none"><div class="hs-row"><span class="hs-label">保留网页后台标签</span><button class="hs-btn" id="set-mini-btn" type="button">新建</button></div></div>
   </div>`;
   document.body.appendChild(el);
-  const close = () => el.remove();
+  const close = () => { el.classList.add('closing'); setTimeout(() => el.remove(), 260); };
+  el.querySelector('#set-done').addEventListener('click', close);
   el.addEventListener('click', e => { if (e.target === el) close(); });
   el.querySelectorAll('.skin-sw').forEach(b => b.addEventListener('click', () => {
     applySkin(b.dataset.skin);
@@ -2552,6 +2665,7 @@ function openSettings() {
     const a = el.querySelector('#accent-input'); if (a) { a.value = getAccent() || defaultAccentHex(); a.parentElement.style.background = getAccent() || ''; a.style.opacity = getAccent() ? 0 : 1; el.querySelector('#accent-val').textContent = getAccent() ? '自定义' : '默认'; }
   }));
   const rng = el.querySelector('#bgshow-range');
+  el.querySelectorAll('.hs-range').forEach(r => { const f = () => r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%'); f(); r.addEventListener('input', f); });
   if (rng) rng.addEventListener('input', () => { setBgShow(rng.value / 100); el.querySelector('#bgshow-val').textContent = rng.value; });
   const blr = el.querySelector('#bgblur-range');
   if (blr) blr.addEventListener('input', () => { setBgBlur(blr.value); el.querySelector('#bgblur-val').textContent = blr.value; });
@@ -2604,7 +2718,7 @@ function setBgBlur(v) {
 // 主题色：一个 hex，每套皮各记各的；从它算出深一档、浅一档、通道三元组，
 // 用 inline 变量盖掉皮肤表里的那几个（inline 比 stylesheet 优先）。清掉就回这套皮原来的。
 const ACCENT_VARS = ['--accent', '--accent-soft', '--accent-tint', '--rose', '--rose-deep', '--btn', '--btn-ink', '--rose-rgb', '--rose-deep-rgb', '--hairline'];
-function defaultAccentHex() { return getSkin() === 'rose' ? '#c2708a' : '#ffffff'; }
+function defaultAccentHex() { return getSkin() === 'rose' ? '#111111' : '#ffffff'; }
 function hexToRgb(h) { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); const n = parseInt(h, 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
 function mixRgb(a, b, t) { return a.map((v, i) => Math.round(v + (b[i] - v) * t)); }
 function getAccent() { try { return localStorage.getItem('music_accent_' + getSkin()) || ''; } catch { return ''; } }
@@ -2622,16 +2736,20 @@ function setAccent(hex) {
 function buildHomeSettingsHTML() {
   const cur = getSkin();
   const sw = Object.keys(SKINS).map(k =>
-    `<button type="button" class="skin-sw${cur === k ? ' active' : ''}" data-skin="${k}" title="${SKINS[k]}" aria-label="${SKINS[k]}"></button>`).join('');
+    `<button type="button" class="skin-sw mm-tile${cur === k ? ' active' : ''}" data-skin="${k}" aria-label="${SKINS[k]}"><i class="mm-prev mm-prev-${k}"><b></b><b></b><b></b></i><span>${SKINS[k]}</span><em></em></button>`).join('');
   return `<div class="home-settings">
-    <div class="hs-row"><span class="hs-label">主题</span><div class="skin-swatches">${sw}</div></div>
-    <div class="hs-row"><span class="hs-label">背景</span><span class="hs-val" id="skinbg-val">${skinOwnBg ? '用的是你的图' : '用的是封面'}</span><button class="hs-btn" id="skinbg-pick" type="button">选择</button><button class="hs-btn hs-btn-quiet" id="skinbg-clear" type="button">清除</button><input type="file" id="skinbg-file" accept="image/*" hidden></div>
+    <div class="mm-gh">外观</div>
+    <div class="mm-group mm-appear">${sw}</div>
+    <div class="mm-group">
+    <div class="hs-row"><span class="hs-label">背景</span><span class="hs-val" id="skinbg-val">${skinOwnBg ? '用的是你的图' : '夜里的花'}</span><button class="hs-btn" id="skinbg-pick" type="button">选择</button><button class="hs-btn hs-btn-quiet" id="skinbg-clear" type="button">清除</button><input type="file" id="skinbg-file" accept="image/*" hidden></div>
     <div class="hs-row"><span class="hs-label">背景填充</span><input type="range" class="hs-range" id="bgshow-range" min="0" max="100" value="${Math.round(getBgShow() * 100)}" aria-label="背景填充"><span class="hs-val" id="bgshow-val" style="flex:0 0 3ch;text-align:right">${Math.round(getBgShow() * 100)}</span></div>
     <div class="hs-row"><span class="hs-label">背景模糊</span><input type="range" class="hs-range" id="bgblur-range" min="0" max="40" value="${getBgBlur()}" aria-label="背景模糊"><span class="hs-val" id="bgblur-val" style="flex:0 0 3ch;text-align:right">${getBgBlur()}</span></div>
-    <div class="hs-row"><span class="hs-label">当前主题色</span><span class="hs-val" id="accent-val">${getAccent() ? '自定义' : '默认'}</span><label class="hs-btn accent-pick" for="accent-input" style="padding:0;width:34px;height:34px;border-radius:50%;overflow:hidden;position:relative;background:${esc(getAccent() || '')}"><input type="color" id="accent-input" value="${esc(getAccent() || defaultAccentHex())}" style="position:absolute;inset:-8px;width:200%;height:200%;border:0;padding:0;opacity:${getAccent() ? 0 : 1};cursor:pointer"></label><button class="hs-btn hs-btn-quiet" id="accent-clear" type="button">默认</button></div>
-    <div class="hs-row"><span class="hs-label">登录</span><span class="hs-val" id="ne-status">正在加载~</span><button class="hs-btn" id="ne-login-btn" type="button">扫码登录</button></div>
-    <div class="hs-sec">两个人</div>
-    ${buildPeopleRows()}
+    <div class="hs-row"><span class="hs-label">主题色</span><span class="hs-val" id="accent-val">${getAccent() ? '自定义' : '默认'}</span><label class="hs-btn accent-pick" for="accent-input" style="padding:0;width:34px;height:34px;border-radius:50%;overflow:hidden;position:relative;background:${esc(getAccent() || '')}"><input type="color" id="accent-input" value="${esc(getAccent() || defaultAccentHex())}" style="position:absolute;inset:-8px;width:200%;height:200%;border:0;padding:0;opacity:${getAccent() ? 0 : 1};cursor:pointer"></label><button class="hs-btn hs-btn-quiet" id="accent-clear" type="button">还原</button></div>
+    </div>
+    <div class="mm-gh">网易云</div>
+    <div class="mm-group"><div class="hs-row"><span class="hs-label">登录</span><span class="hs-val" id="ne-status">正在加载~</span><button class="hs-btn" id="ne-login-btn" type="button">扫码登录</button></div></div>
+    <div class="mm-gh">两个人</div>
+    <div class="mm-group">${buildPeopleRows()}</div>
   </div>`;
 }
 // 名字签名头像：存 profile（name/avatar 是你的，fog* 是 AI 的）；名字空着就按「你」「AI」叫
@@ -4582,23 +4700,23 @@ init();
   position: absolute !important; z-index: 8 !important;
   left: 14px; right: 14px; bottom: calc(var(--safe-bottom, 0px) + 12px);
   margin: 0; padding: 4px 6px; border-top: 0; border-radius: 30px;
-  background: rgba(255, 238, 244, 0.16);
+  background: var(--mm-glass);
   backdrop-filter: var(--hyalite, blur(10px) saturate(1.3)); -webkit-backdrop-filter: var(--hyalite, blur(10px) saturate(1.3));
-  box-shadow: var(--hyalite-edge, inset 0 0 0 0.5px rgba(255,255,255,.75)), inset 0.8px 1px 0 rgba(255,255,255,.85), inset -0.5px -0.6px 0 rgba(255,220,232,.35), 0 14px 32px rgba(186,120,142,.24);
+  box-shadow: var(--hyalite-edge, inset 0 0 0 0.5px var(--mm-glass-hi)), inset 0.8px 1px 0 var(--mm-glass-hi), 0 14px 32px var(--mm-glass-sh);
 }
 #app > .np-bar {
   position: absolute !important; z-index: 8 !important;
   left: 14px; right: 14px; bottom: calc(var(--safe-bottom, 0px) + 80px); margin: 0;
   border-radius: 22px;
-  background: rgba(255, 238, 244, 0.18);
+  background: var(--mm-glass);
   backdrop-filter: var(--hyalite, blur(10px) saturate(1.3)); -webkit-backdrop-filter: var(--hyalite, blur(10px) saturate(1.3));
-  box-shadow: var(--hyalite-edge, inset 0 0 0 0.5px rgba(255,255,255,.75)), inset 0.8px 1px 0 rgba(255,255,255,.85), 0 10px 26px rgba(186,120,142,.2);
+  box-shadow: var(--hyalite-edge, inset 0 0 0 0.5px var(--mm-glass-hi)), inset 0.8px 1px 0 var(--mm-glass-hi), 0 10px 26px var(--mm-glass-sh);
 }
 #app > .np-bar.hidden { display: none; }
 .topbar-btn {
-  background: rgba(255, 238, 244, 0.12);
+  background: var(--mm-glass);
   backdrop-filter: var(--hyalite, blur(12px) saturate(1.2)); -webkit-backdrop-filter: var(--hyalite, blur(12px) saturate(1.2));
-  box-shadow: var(--hyalite-edge, none), inset 0.8px 1px 0 rgba(255,255,255,.85), 0 6px 16px rgba(186,120,142,.18);
+  box-shadow: var(--hyalite-edge, none), inset 0.8px 1px 0 var(--mm-glass-hi), 0 6px 16px var(--mm-glass-sh);
 }
 .tab-body { padding-bottom: calc(var(--safe-bottom, 0px) + 150px) !important; }
 </style>
@@ -4617,6 +4735,8 @@ init();
 /* 桌面的返回手势问这里：先关歌词页/批注本/歌单详情，一层层退；都没开就交还桌面 */
 window.mmBack = function () {
   try {
+    var st = document.getElementById('settings-sheet');
+    if (st) { st.classList.add('closing'); setTimeout(function () { st.remove(); }, 260); return true; }
     var ly = document.getElementById('lyrics-view');
     if (ly && !ly.classList.contains('hidden')) { closeLyrics(); return true; }
     var mv = document.querySelector('.memory-view:not(.hidden), .mv-view:not(.hidden)');

@@ -4,6 +4,12 @@
   var real = window.fetch.bind(window);
   var DATA = null;
   var ready = real('demo-data.json').then(function (r) { return r.json(); }).then(function (d) { DATA = d; });
+  /* 自己的底图存在手机里（IndexedDB），不上传到哪儿 */
+  function db() { return new Promise(function (ok, no) { var r = indexedDB.open('maomao-music', 1); r.onupgradeneeded = function () { r.result.createObjectStore('kv'); }; r.onsuccess = function () { ok(r.result); }; r.onerror = no; }); }
+  function kvGet(k) { return db().then(function (d) { return new Promise(function (ok) { var q = d.transaction('kv').objectStore('kv').get(k); q.onsuccess = function () { ok(q.result || null); }; q.onerror = function () { ok(null); }; }); }).catch(function () { return null; }); }
+  function kvSet(k, v) { return db().then(function (d) { return new Promise(function (ok) { var t = d.transaction('kv', 'readwrite'); if (v) t.objectStore('kv').put(v, k); else t.objectStore('kv').delete(k); t.oncomplete = ok; t.onerror = ok; }); }).catch(function () {}); }
+  var bgUrl = null;
+  window.mmSkinBgUrl = function () { return kvGet('skinbg').then(function (b) { if (!b) return null; if (bgUrl) URL.revokeObjectURL(bgUrl); bgUrl = URL.createObjectURL(b); return bgUrl; }); };
   function J(o, s) { return new Response(JSON.stringify(o), { status: s || 200, headers: { 'Content-Type': 'application/json' } }); }
   function allSongs() {
     var m = {};
@@ -20,6 +26,10 @@
     var p = u.pathname.slice(i), key = p + u.search;
     var method = String((opts && opts.method) || 'GET').toUpperCase();
     return ready.then(function () {
+      if (p === '/music/skin/bg') {
+        if (method === 'POST') { var body = opts && opts.body; return kvSet('skinbg', body && body.size ? body : null).then(function () { return J({ ok: true }); }); }
+        return kvGet('skinbg').then(function (b) { return b ? new Response(b, { status: 200 }) : new Response('', { status: 404 }); });
+      }
       if (method !== 'GET') {
         if (p === '/music/profile') {
           try { var b = JSON.parse(opts.body || '{}'); var pr = DATA['/music/profile'].profile; Object.keys(b).forEach(function (k) { pr[k] = b[k]; }); return J({ ok: true, profile: pr }); } catch (e) {}
@@ -30,7 +40,6 @@
         var id = u.searchParams.get('id');
         return J({ ok: true, url: 'https://music.163.com/song/media/outer/url?id=' + id + '.mp3', direct: true });
       }
-      if (p === '/music/skin/bg') return new Response('', { status: 404 });
       if (p === '/music/remote') return J({ ok: false, netease_login: true });
       if (p === '/music/now' || p === '/music/remote/peek') return J({ ok: false });
       if (DATA[key]) return J(DATA[key]);
