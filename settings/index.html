@@ -215,6 +215,11 @@
     box-shadow: 0 6px 20px rgba(0,0,0,.07), 0 1px 4px rgba(0,0,0,.04); }
   #pg-api .stamp, #pg-use .stamp { filter: none; }
   .stamp-sh { filter: drop-shadow(0 4px 10px rgba(0,0,0,.10)) drop-shadow(0 1px 2px rgba(0,0,0,.05)); }
+
+  /* 顶栏：和下面同色、不要线；返回箭头和标题对齐；标题加粗放大 */
+  .top { background: #f4f4f5; box-shadow: none; padding-bottom: 12px; }
+  .top h1 { font-size: 20px; font-weight: 600; line-height: 30px; }
+  .top .back { top: auto; bottom: 12px; height: 30px; width: 36px; display: flex; align-items: center; justify-content: flex-start; padding-left: 6px; }
 </style>
 </head>
 <body>
@@ -272,7 +277,6 @@
       <button class="api-row" data-use="main" type="button"><span class="api-name">主API<span class="rsub">聊天、角色回复都用它</span></span><span class="val" data-use-val="main">默认</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button><button class="api-row" data-use="sub" type="button"><span class="api-name">副API<span class="rsub">朋友圈、论坛、外卖这类后台小任务</span></span><span class="val" data-use-val="sub">跟随主API</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button><button class="api-row" data-use="memory" type="button"><span class="api-name">记忆<span class="rsub">传统记忆用它总结聊天</span></span><span class="val" data-use-val="memory">跟随主API</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button><button class="api-row" data-use="meet" type="button"><span class="api-name">见面<span class="rsub">见面模式的长文描写用</span></span><span class="val" data-use-val="meet">跟随主API</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button><button class="api-row" data-use="vision" type="button"><span class="api-name">识图<span class="rsub">看你发的图片</span></span><span class="val" data-use-val="vision">跟随主API</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button><button class="api-row" data-use="image" type="button"><span class="api-name">生图<span class="rsub">朋友圈配图、角色自拍</span></span><span class="val" data-use-val="image">未设置</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button><button class="api-row" data-use="voice" type="button"><span class="api-name">语音<span class="rsub">角色发语音</span></span><span class="val" data-use-val="voice">未设置</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button>
     </div>
     <p class="api-note">点进每个用途选套装、新建或删除。没选套装的跟着主API走，生图、语音和向量记忆要单独选。</p>
-    <div class="tiny-world">a little world of tus</div>
   </div>
 
   <div class="page" id="pg-use">
@@ -308,7 +312,6 @@
         <button id="useNew" type="button">＋ 新建套装</button>
       </div>
     </div>
-    <div class="tiny-world">a little world of tus</div>
   </div>
 
   <div class="page" id="pg-data">
