@@ -231,6 +231,14 @@
   .top .back svg { width: 10px; height: 17px; }
   .top h1 { position: absolute; left: 0; right: 0; bottom: 0; line-height: 44px; font-size: 17px; font-weight: 600; color: #2b2b2e; text-align: center; letter-spacing: 0; }
   .top .back { font-size: 0; gap: 0; padding: 0 14px 0 2px; }
+  /* ===== 字重跟外观页一样：粗一点的黑体 ===== */
+  :root { --sans: "PingFang SC","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","Heiti SC",sans-serif; }
+  .foot, .val, .p-sub, .desc, .total .cap, .search input::placeholder, .rsub,
+  #pg-api .stamp-sub, #pg-api .api-note, #pg-use .stamp-sub, #pg-use .api-note, .toast { font-weight: 400; }
+  .name, #pg-api .api-name, #pg-use .api-name, .p-name, .sheet h2 { font-weight: 600; }
+  h1, #pg-api .stamp-title, #pg-use .stamp-title, #pg-api .api-card-t, #pg-use .api-card-t,
+  .use-tabs button.on, #useNew, #pg-api .stamp-pill, .drow .dt .sz, .state b { font-weight: 600; }
+  .page:not(#pg-main) .group-label, .group-label { font-weight: 700; }
 </style>
 </head>
 <body>
@@ -311,7 +319,7 @@
         <span class="api-name">跟随主API<span class="rsub">地址、Key、模型都用主API的</span></span>
       </button>
       <div class="api-row" id="useEmpty" style="cursor:default">
-        <span class="api-name" style="text-align:center;font-weight:300;color:#a3a09b;font-size:14.5px">还没有套装，点下面新建一个</span>
+        <span class="api-name" style="text-align:center;font-weight:400;color:#a3a09b;font-size:14.5px">还没有套装，点下面新建一个</span>
       </div>
       <button class="api-row" id="usePresetRow" type="button" style="display:none">
         <span class="radio on"></span>
