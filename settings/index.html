@@ -331,6 +331,7 @@
   /* 卡片窄一点：两边留多些 */
   .wrap { padding-left: 32px; padding-right: 32px; }
   .top { margin-left: -32px !important; margin-right: -32px !important; }
+  .cur-st { font-size: 14px; color: #a2a2a6; } .cur-row .chev { color: #c4c4c8; display: grid; } .cur-row .chev svg { width: 8px; height: 14px; }
 </style>
 </head>
 <body>
@@ -351,7 +352,7 @@
 
     <div class="group">
       <button class="row" data-toggle="keepalive" data-keys="后台 保活" type="button"><span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9"/><path d="M6.3 7.3a8 8 0 1 0 11.4 0"/></svg></span><span class="name">后台保活<i class="en">Backstage</i></span><span class="switch" data-sw="keepalive"></span></button>
-      <button class="row" data-go="api" data-keys="api 模型 key 温度" type="button"><span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.8 12.5a9 9 0 0 1 12.4 0"/><path d="M9.2 16a4 4 0 0 1 5.6 0"/><circle cx="12" cy="19.3" r=".9" fill="currentColor"/></svg></span><span class="name">API设置<i class="en">API</i></span><span class="val" id="mApiVal"></span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button>
+      <button class="row" data-go="api" data-keys="api 模型 key 温度" type="button"><span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"/></svg></span><span class="name">API设置<i class="en">API</i></span><span class="val" id="mApiVal"></span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button>
       <button class="row" data-use="memory" data-keys="记忆 向量" type="button"><span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg></span><span class="name">记忆<i class="en">Memory</i></span><span class="val" data-use-val="memory"></span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button>
       <button class="row" data-use="vision" data-keys="识图 图片" type="button"><span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="name">识图<i class="en">Vision</i></span><span class="val" data-use-val="vision"></span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button>
       <button class="row" data-use="image" data-keys="生图 画图 自拍" type="button"><span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 4 3.5 2.5-2 4.5 3.5"/></svg></span><span class="name">生图<i class="en">Image</i></span><span class="val" data-use-val="image"></span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button>
@@ -420,7 +421,7 @@
       </div>
     </div></div>
     <div class="api-card cur-card">
-      <button class="cur-row" data-use="main" type="button"><span class="tick" id="curTick">✓</span><span class="cur-name" id="curName">还没选套装</span><span class="cur-ic" id="curLock"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7.5a5 5 0 0 1 10 0V10h.5A1.5 1.5 0 0 1 19 11.5v8a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-8A1.5 1.5 0 0 1 6.5 10zm2 0h6V7.5a3 3 0 0 0-6 0z"/></svg></span><span class="cur-ic" id="curWifi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 9.5a13 13 0 0 1 18 0"/><path d="M6.5 13a8 8 0 0 1 11 0"/><path d="M10 16.5a3 3 0 0 1 4 0"/></svg></span><span class="cur-ic info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/></svg></span></button>
+      <button class="cur-row" data-use="main" type="button"><span class="tick" id="curTick">✓</span><span class="cur-name" id="curName">还没选套装</span><span class="cur-st" id="curLock">使用中</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button>
     </div>
     <div class="api-card">
       <div class="api-card-t">用途<i class="en">Usage</i></div>
@@ -475,13 +476,13 @@
       <label class="ed-row"><span class="ed-k">名字<i class="en">Name</i></span><input id="edName" maxlength="24" placeholder="比如 默认"></label>
       <div class="ed-row ed-col"><span class="ed-k">服务商<i class="en">Provider</i></span>
         <div class="chips" id="edProv"></div></div>
-      <label class="ed-row"><span class="ed-k">地址<i class="en">Base URL</i></span><input id="edBase" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://api.deepseek.com/v1"></label>
+      <label class="ed-row"><span class="ed-k">地址<i class="en">Base URL</i></span><input id="edBase" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://api.deepseek.com"></label>
       <div class="ed-row"><span class="ed-k">密钥<i class="en">API Key</i></span><input id="edKey" type="password" autocapitalize="off" spellcheck="false" placeholder="只存在这台手机里"><button class="eye" id="edEye" type="button" aria-label="显示Key">显示</button></div>
     </div>
 
     <div class="api-card">
       <div class="api-card-t">模型<i class="en">Model</i></div>
-      <div class="ed-row"><span class="ed-k">模型<i class="en">Model</i></span><input id="edModel" autocapitalize="off" spellcheck="false" placeholder="deepseek-chat"><button class="eye" id="edFetch" type="button">拉取</button></div>
+      <div class="ed-row"><span class="ed-k">模型<i class="en">Model</i></span><input id="edModel" autocapitalize="off" spellcheck="false" placeholder="deepseek-flash"><button class="eye" id="edFetch" type="button">拉取</button></div>
       <div class="chips mlist" id="edModels"></div>
     </div>
 
@@ -875,7 +876,7 @@
     $('apiStampSub').textContent = (m.name || '默认') + ' · ' + (m.model || '还没设置');
     $('curName').textContent = m.name ? m.name + (m.model ? ' · ' + m.model : '') : '还没选套装';
     $('curTick').style.visibility = m.key ? 'visible' : 'hidden';
-    $('curLock').style.opacity = m.key ? 1 : .25; $('curWifi').style.opacity = m.base ? 1 : .25;
+    $('curLock').textContent = m.key ? '使用中' : '还没填 Key';
     $('mApiVal').textContent = m.model || (m.name ? m.name : '未设置');
   }
   paintApi();
@@ -935,7 +936,7 @@
   }
   var DEF = { temp: 0.9, topP: 1, freq: 0, pres: 0, max: '', ctx: '', stream: true };
   var PROV = [
-    ['DeepSeek', 'https://api.deepseek.com/v1'], ['OpenAI', 'https://api.openai.com/v1'],
+    ['DeepSeek', 'https://api.deepseek.com'], ['OpenAI', 'https://api.openai.com/v1'],
     ['Gemini', 'https://generativelanguage.googleapis.com/v1beta/openai'], ['硅基流动', 'https://api.siliconflow.cn/v1'],
     ['OpenRouter', 'https://openrouter.ai/api/v1'], ['Kimi', 'https://api.moonshot.cn/v1'],
     ['智谱', 'https://open.bigmodel.cn/api/paas/v4'], ['自定义', '']
