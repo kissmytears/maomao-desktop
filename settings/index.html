@@ -131,17 +131,17 @@
   #pg-api .rsub { color: #a3a09b; }
   #pg-api .val { color: #a3a09b; }
   #pg-api .api-note { text-align: center; font-size: 13px; color: #a3a09b; line-height: 1.8; font-weight: 300; margin: 18px 14px 0; }
-  #pg-use .stamp, #pg-edit .stamp, #pg-account .stamp { background: #fff; padding: 8px; margin: 0 8px 18px; border: 1.5px dashed #dcd8d2; border-radius: 6px; box-shadow: 0 6px 18px rgba(80,70,55,.08), 0 1px 3px rgba(80,70,55,.05); }
-  #pg-use .stamp-in, #pg-edit .stamp-in, #pg-account .stamp-in { border: 1px solid #e6e3df; padding: 24px 18px 22px; text-align: center; }
-  #pg-use .stamp-title, #pg-edit .stamp-title, #pg-account .stamp-title { font-size: 25px; font-weight: 600; letter-spacing: .1em; color: #2e2d2b; }
-  #pg-use .stamp-sub, #pg-edit .stamp-sub, #pg-account .stamp-sub { font-size: 13.5px; color: #a3a09b; margin-top: 10px; letter-spacing: .06em; font-weight: 300; }
-  #pg-use .api-card, #pg-edit .api-card, #pg-account .api-card { background: #fff; border-radius: 28px; padding: 8px 22px 18px; box-shadow: 0 6px 18px rgba(80,70,55,.07), 0 1px 3px rgba(80,70,55,.04); }
-  #pg-use .api-card-t, #pg-edit .api-card-t, #pg-account .api-card-t { text-align: center; font-size: 17px; font-weight: 600; letter-spacing: .3em; text-indent: .3em; color: #2e2d2b; padding: 18px 0 6px; }
-  #pg-use .api-row, #pg-edit .api-row, #pg-account .api-row { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: none; text-align: left;
+  #pg-use .stamp, #pg-edit .stamp, #pg-account .stamp, #pg-env .stamp { background: #fff; padding: 8px; margin: 0 8px 18px; border: 1.5px dashed #dcd8d2; border-radius: 6px; box-shadow: 0 6px 18px rgba(80,70,55,.08), 0 1px 3px rgba(80,70,55,.05); }
+  #pg-use .stamp-in, #pg-edit .stamp-in, #pg-account .stamp-in, #pg-env .stamp-in { border: 1px solid #e6e3df; padding: 24px 18px 22px; text-align: center; }
+  #pg-use .stamp-title, #pg-edit .stamp-title, #pg-account .stamp-title, #pg-env .stamp-title { font-size: 25px; font-weight: 600; letter-spacing: .1em; color: #2e2d2b; }
+  #pg-use .stamp-sub, #pg-edit .stamp-sub, #pg-account .stamp-sub, #pg-env .stamp-sub { font-size: 13.5px; color: #a3a09b; margin-top: 10px; letter-spacing: .06em; font-weight: 300; }
+  #pg-use .api-card, #pg-edit .api-card, #pg-account .api-card, #pg-env .api-card { background: #fff; border-radius: 28px; padding: 8px 22px 18px; box-shadow: 0 6px 18px rgba(80,70,55,.07), 0 1px 3px rgba(80,70,55,.04); }
+  #pg-use .api-card-t, #pg-edit .api-card-t, #pg-account .api-card-t, #pg-env .api-card-t { text-align: center; font-size: 17px; font-weight: 600; letter-spacing: .3em; text-indent: .3em; color: #2e2d2b; padding: 18px 0 6px; }
+  #pg-use .api-row, #pg-edit .api-row, #pg-account .api-row, #pg-env .api-row { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: none; text-align: left;
     font: inherit; color: inherit; cursor: pointer; padding: 15px 2px; border-top: 1px solid #efedeb; }
-  #pg-use .api-name, #pg-edit .api-name, #pg-account .api-name { flex: 1; font-size: 16px; font-weight: 600; color: #2e2d2b; }
-  #pg-use .rsub, #pg-edit .rsub, #pg-account .rsub { color: #a3a09b; }
-  #pg-use .api-note, #pg-edit .api-note, #pg-account .api-note { text-align: center; font-size: 13.5px; color: #a3a09b; line-height: 1.8; font-weight: 300; }
+  #pg-use .api-name, #pg-edit .api-name, #pg-account .api-name, #pg-env .api-name { flex: 1; font-size: 16px; font-weight: 600; color: #2e2d2b; }
+  #pg-use .rsub, #pg-edit .rsub, #pg-account .rsub, #pg-env .rsub { color: #a3a09b; }
+  #pg-use .api-note, #pg-edit .api-note, #pg-account .api-note, #pg-env .api-note { text-align: center; font-size: 13.5px; color: #a3a09b; line-height: 1.8; font-weight: 300; }
   .radio { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #cfc8bc; position: relative; }
   .radio.on::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: #2e2d2b; }
   .use-tabs { display: flex; justify-content: center; gap: 34px; margin-bottom: 16px; }
@@ -182,20 +182,20 @@
   .top .back { left: 10px; bottom: 6px; color: #2b2b2b; }
   h1 { font-size: 18px; font-weight: 500; letter-spacing: .02em; color: #222; }
   .search { background: #ebebec; }
-  .profile, #pg-main .group, .page:not(#pg-main) .group, #pg-api .api-card, #pg-use .api-card, #pg-edit .api-card, #pg-account .api-card {
+  .profile, #pg-main .group, .page:not(#pg-main) .group, #pg-api .api-card, #pg-use .api-card, #pg-edit .api-card, #pg-account .api-card, #pg-env .api-card {
     box-shadow: 0 1px 6px rgba(0,0,0,.05); }
-  .name, #pg-api .api-name, #pg-use .api-name, #pg-edit .api-name, #pg-account .api-name { font-weight: 500; color: #222; }
+  .name, #pg-api .api-name, #pg-use .api-name, #pg-edit .api-name, #pg-account .api-name, #pg-env .api-name { font-weight: 500; color: #222; }
   .p-name { font-weight: 500; }
-  .rsub, #pg-api .rsub, #pg-use .rsub, #pg-api .val, .val, #pg-api .stamp-sub, #pg-use .stamp-sub, #pg-api .api-note, #pg-use .api-note, #pg-edit .rsub, #pg-edit .stamp-sub, #pg-edit .api-note, #pg-account .rsub, #pg-account .stamp-sub, #pg-account .api-note { color: #a2a2a6; }
-  #pg-main .row, .page:not(#pg-main) .row, #pg-api .api-row, #pg-use .api-row, .use-actions, #pg-edit .api-row, #pg-account .api-row { border-top-color: #eeeeef; }
+  .rsub, #pg-api .rsub, #pg-use .rsub, #pg-api .val, .val, #pg-api .stamp-sub, #pg-use .stamp-sub, #pg-api .api-note, #pg-use .api-note, #pg-edit .rsub, #pg-edit .stamp-sub, #pg-edit .api-note, #pg-account .rsub, #pg-account .stamp-sub, #pg-account .api-note, #pg-env .rsub, #pg-env .stamp-sub, #pg-env .api-note { color: #a2a2a6; }
+  #pg-main .row, .page:not(#pg-main) .row, #pg-api .api-row, #pg-use .api-row, .use-actions, #pg-edit .api-row, #pg-account .api-row, #pg-env .api-row { border-top-color: #eeeeef; }
   /* 邮票：白底圆齿边 + 内细框 */
-  #pg-api .stamp, #pg-use .stamp, #pg-edit .stamp, #pg-account .stamp { border: 0; border-radius: 0; padding: 14px; margin: 0 6px 22px; background: #fff;
+  #pg-api .stamp, #pg-use .stamp, #pg-edit .stamp, #pg-account .stamp, #pg-env .stamp { border: 0; border-radius: 0; padding: 14px; margin: 0 6px 22px; background: #fff;
     -webkit-mask: radial-gradient(circle 5px at 50% 50%, #0000 98%, #000) -6px -6px / 12px 12px round, linear-gradient(#000 0 0) 6px 6px / calc(100% - 12px) calc(100% - 12px) no-repeat;
     -webkit-mask-composite: source-over; filter: drop-shadow(0 2px 5px rgba(0,0,0,.07)); box-shadow: none; }
-  #pg-api .stamp-in, #pg-use .stamp-in, #pg-edit .stamp-in, #pg-account .stamp-in { border: 1px solid #dedee0; }
-  #pg-api .stamp-title, #pg-use .stamp-title, #pg-edit .stamp-title, #pg-account .stamp-title { font-weight: 500; color: #222; }
+  #pg-api .stamp-in, #pg-use .stamp-in, #pg-edit .stamp-in, #pg-account .stamp-in, #pg-env .stamp-in { border: 1px solid #dedee0; }
+  #pg-api .stamp-title, #pg-use .stamp-title, #pg-edit .stamp-title, #pg-account .stamp-title, #pg-env .stamp-title { font-weight: 500; color: #222; }
   #pg-api .stamp-pill { border-color: #dedee0; background: #fff; color: #555; font-weight: 500; }
-  #pg-api .api-card-t, #pg-use .api-card-t, #pg-edit .api-card-t, #pg-account .api-card-t { font-weight: 500; color: #222; }
+  #pg-api .api-card-t, #pg-use .api-card-t, #pg-edit .api-card-t, #pg-account .api-card-t, #pg-env .api-card-t { font-weight: 500; color: #222; }
   .stamp-cat { width: 50px; height: 50px; margin-bottom: 8px; }
   .use-tabs button { color: #a2a2a6; } .use-tabs button.on { color: #222; font-weight: 500; border-bottom-width: 1.5px; }
   .radio { border-color: #bdbdc0; } .radio.on::after { background: #222; }
@@ -211,9 +211,9 @@
   .tiny-world { text-align: center; margin: 30px 0 10px; font-family: Georgia, "Times New Roman", serif; font-size: 12px; letter-spacing: .22em; color: #bdbdc0; }
 
   /* 卡片加一点柔和阴影 */
-  .profile, #pg-main .group, .page:not(#pg-main) .group, #pg-api .api-card, #pg-use .api-card, #pg-edit .api-card, #pg-account .api-card {
+  .profile, #pg-main .group, .page:not(#pg-main) .group, #pg-api .api-card, #pg-use .api-card, #pg-edit .api-card, #pg-account .api-card, #pg-env .api-card {
     box-shadow: 0 6px 20px rgba(0,0,0,.07), 0 1px 4px rgba(0,0,0,.04); }
-  #pg-api .stamp, #pg-use .stamp, #pg-edit .stamp, #pg-account .stamp { filter: none; }
+  #pg-api .stamp, #pg-use .stamp, #pg-edit .stamp, #pg-account .stamp, #pg-env .stamp { filter: none; }
   .stamp-sh { filter: drop-shadow(0 4px 10px rgba(0,0,0,.10)) drop-shadow(0 1px 2px rgba(0,0,0,.05)); }
 
   /* 顶栏：和下面同色、不要线；返回箭头和标题对齐；标题加粗放大 */
@@ -235,10 +235,10 @@
   /* ===== 字重跟外观页一样：粗一点的黑体 ===== */
   :root { --sans: "PingFang SC","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","Heiti SC",sans-serif; }
   .foot, .val, .p-sub, .desc, .total .cap, .search input::placeholder, .rsub,
-  #pg-api .stamp-sub, #pg-api .api-note, #pg-use .stamp-sub, #pg-use .api-note, .toast, #pg-edit .stamp-sub, #pg-edit .api-note, #pg-account .stamp-sub, #pg-account .api-note { font-weight: 400; }
-  .name, #pg-api .api-name, #pg-use .api-name, .p-name, .sheet h2, #pg-edit .api-name, #pg-account .api-name { font-weight: 600; }
+  #pg-api .stamp-sub, #pg-api .api-note, #pg-use .stamp-sub, #pg-use .api-note, .toast, #pg-edit .stamp-sub, #pg-edit .api-note, #pg-account .stamp-sub, #pg-account .api-note, #pg-env .stamp-sub, #pg-env .api-note { font-weight: 400; }
+  .name, #pg-api .api-name, #pg-use .api-name, .p-name, .sheet h2, #pg-edit .api-name, #pg-account .api-name, #pg-env .api-name { font-weight: 600; }
   h1, #pg-api .stamp-title, #pg-use .stamp-title, #pg-api .api-card-t, #pg-use .api-card-t,
-  .use-tabs button.on, #useNew, #pg-api .stamp-pill, .drow .dt .sz, .state b, #pg-edit .stamp-title, #pg-edit .api-card-t, #pg-account .stamp-title, #pg-account .api-card-t { font-weight: 600; }
+  .use-tabs button.on, #useNew, #pg-api .stamp-pill, .drow .dt .sz, .state b, #pg-edit .stamp-title, #pg-edit .api-card-t, #pg-account .stamp-title, #pg-account .api-card-t, #pg-env .stamp-title, #pg-env .api-card-t { font-weight: 600; }
   .page:not(#pg-main) .group-label, .group-label { font-weight: 700; }
   /* ===== 套装编辑页：跟邮票页一套 ===== */
   .ed-row { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: none; text-align: left; font: inherit; color: inherit;
@@ -304,11 +304,11 @@
   .ac-ava .avatar { width: 92px; height: 92px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: #efeff1; color: #8e8e93; }
   .ac-ava .avatar img { width: 100%; height: 100%; object-fit: cover; }
   .ac-ava .avatar svg { width: 46px; height: 46px; }
-  #pg-account .api-card { margin-bottom: 10px; padding-top: 2px; padding-bottom: 2px; }
-  #pg-account .api-card .ed-row:first-child { border-top: 0; }
-  #pg-account .ed-k { min-width: 92px; }
-  #pg-account .ed-row input { text-align: left; }
-  #pg-account .at { color: #8e8e93; font-weight: 600; margin-right: -6px; }
+  #pg-account .api-card, #pg-env .api-card { margin-bottom: 10px; padding-top: 2px; padding-bottom: 2px; }
+  #pg-account .api-card .ed-row:first-child, #pg-env .api-card .ed-row:first-child { border-top: 0; }
+  #pg-account .ed-k, #pg-env .ed-k { min-width: 92px; }
+  #pg-account .ed-row input, #pg-env .ed-row input { text-align: left; }
+  #pg-account .at, #pg-env .at { color: #8e8e93; font-weight: 600; margin-right: -6px; }
   .ac-note { font-size: 12.5px; color: #a8a8ac; line-height: 1.6; margin: 0 14px 18px; }
   .ac-label { font-size: 13.5px; font-weight: 600; color: #8e8e93; margin: 18px 14px 8px; }
   .ac-notes textarea { width: 100%; border: 0; outline: none; resize: vertical; font: inherit; font-size: 15px; color: #222; background: none; padding: 16px 2px; line-height: 1.6; }
@@ -338,6 +338,43 @@
   #edModels { max-height: 320px; }
   #edModels .m-row { cursor: pointer; }
   #edModels .m-row .ed-k { flex: 1; min-width: 0; font-weight: 500; font-size: 15px; overflow-wrap: anywhere; }
+
+  /* ── 新卡片套件 kc（环境感知起用）── */
+  .kc { background: #fff; border-radius: 28px; padding: 22px 22px 22px; margin-bottom: 18px; box-shadow: 0 6px 20px rgba(0,0,0,.07); }
+  .kc-h { display: flex; align-items: center; gap: 14px; }
+  .kc-ic { flex: none; width: 46px; height: 46px; border-radius: 15px; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.08); display: grid; place-items: center; color: #3a3a3d; }
+  .kc-ic svg { width: 24px; height: 24px; }
+  .kc-t { flex: 1; font-size: 17px; font-weight: 700; color: #222; }
+  .kc-t i.en, .kc-k i.en, .kc-l i.en, .kc-s span i.en { font-style: normal; font-weight: 400; font-size: 11px; color: #a2a2a6; margin-left: 6px; letter-spacing: .04em; }
+  .kc-t0 { font-size: 16px; }
+  .pill { flex: none; min-width: 52px; text-align: center; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 6px 12px; border-radius: 99px; background: #ececef; color: #a2a2a6; }
+  .pill.on { background: #2b2b2e; color: #fff; }
+  .kc-d { margin: 14px 0 4px; font-size: 14px; line-height: 1.7; color: #9a9a9f; font-weight: 400; }
+  .kc-row { display: flex; align-items: center; width: 100%; border: 0; background: none; font: inherit; color: inherit; padding: 14px 0 4px; cursor: pointer; text-align: left; }
+  .kc-k { flex: 1; font-size: 15.5px; font-weight: 600; color: #333; }
+  #pg-env .switch.on { background: #2b2b2e; }
+  .kc-now { margin-top: 14px; padding: 12px 16px; border-radius: 16px; background: #f5f5f7; font-size: 14px; color: #6e6e73; }
+  .kc-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+  .kc-f { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .kc-l { font-size: 13px; font-weight: 600; color: #8a8a8f; padding-left: 4px; }
+  .kc-f input { width: 100%; min-width: 0; border: 0; outline: 0; background: #f5f5f7; border-radius: 16px; padding: 14px 16px; font: inherit; font-size: 15.5px; color: #222; }
+  .kc-f input::placeholder { color: #b8b8bd; }
+  .kc-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; border: 0; background: none; padding: 4px; font: inherit; font-size: 13.5px; color: #8a8a8f; cursor: pointer; }
+  .kc-link svg { width: 16px; height: 16px; }
+  .kc-rf { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.09); display: grid; place-items: center; color: #3a3a3d; cursor: pointer; }
+  .kc-rf svg { width: 20px; height: 20px; } .kc-rf.spin svg { animation: kcspin .8s linear infinite; }
+  @keyframes kcspin { to { transform: rotate(360deg); } }
+  .kc-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+  .kc-s { background: #f5f5f7; border-radius: 20px; padding: 18px 6px 14px; display: flex; flex-direction: column; align-items: center; gap: 6px; color: #8a8a8f; }
+  .kc-s svg { width: 24px; height: 24px; }
+  .kc-s b { font-size: 22px; font-weight: 700; color: #222; }
+  .kc-s span { font-size: 12px; text-align: center; }
+  .kc-s span i.en { display: block; margin: 2px 0 0; }
+  .kc-foot { margin-top: 14px; font-size: 13px; color: #9a9a9f; display: flex; align-items: center; gap: 8px; }
+  .kc-foot i { width: 6px; height: 6px; border-radius: 50%; background: #c7c7cc; flex: none; } .kc-foot.ok i { background: #8e8e93; }
+  .kc-pre { margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: #f5f5f7; font-size: 14px; line-height: 1.75; color: #555; white-space: pre-wrap; }
+  .kc-pre.off { color: #b0b0b5; }
+  html.glass .kc { background: rgba(255,255,255,.62); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); }
 </style>
 </head>
 <body>
@@ -365,6 +402,7 @@
       <button class="row" data-use="voice" data-keys="语音 说话 tts" type="button"><span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0v-5a3 3 0 0 1 3-3z"/><path d="M6 11.5a6 6 0 0 0 12 0M12 17.5V21"/></svg></span><span class="name">语音<i class="en">Voice</i></span><span class="val" data-use-val="voice"></span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button>
     </div>
     <div class="group">
+<button class="row" data-go="env" data-keys="环境 感知 时间 定位 地点 天气" type="button"><span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span><span class="name">环境感知<i class="en">Context</i></span><span class="val" id="mEnvVal"></span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button>
       <button class="row" data-go="notify" data-keys="通知 铃声 声音" type="button"><span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg></span><span class="name">通知与铃声<i class="en">Notifications</i></span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button>
       <button class="row" data-go="notify" data-keys="声音 铃声 震动" type="button"><span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></span><span class="name">声音与触感<i class="en">Sounds</i></span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button>
       <button class="row" data-go="float" data-keys="悬浮 辅助球" type="button"><span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/></svg></span><span class="name">悬浮球<i class="en">Float Ball</i></span><span class="val" id="mFloatVal"></span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button>
@@ -560,6 +598,55 @@
       <button class="row" data-toggle="keepalive" type="button">
         <span class="name">后台保活</span><span class="val" id="keepVal">未开启</span><span class="switch" data-sw="keepalive"></span>
       </button>
+    </div>
+  </div>
+
+
+  <div class="page" id="pg-env">
+    <div class="top"><button class="back" data-back type="button"><svg viewBox="0 0 11 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 1.5 2 9.5l7.5 8"/></svg></button><h1>环境感知</h1></div>
+    <div class="stamp-sh"><div class="stamp"><div class="stamp-in"><div class="stamp-no"><span>No.002</span><span>CONTEXT</span></div>
+      <svg class="stamp-cat" viewBox="5 2 60 60" fill="none" stroke="#7d7d82" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 25.5C19.6 22.4 19.2 18.2 20.4 13.6L21.6 8.2C24 10.4 25.6 11.9 26.8 13C28.6 12.2 30.8 11.9 32.6 12.3L36.2 8.9C37 12.4 37.2 15.6 36.8 18.6C36.4 22.6 34.6 25.6 32.2 27.3C37.6 29.4 42.6 34.4 43.9 41.2C45 47 42.4 52.6 37.4 54.6C34.6 55.6 30 55.8 26.2 55.6C22.8 55.4 21.4 54 21.6 51.4C22 46.6 23.6 41.8 24.8 37.6C25.4 35.2 25 32.8 23.8 30.6C23 29 22.2 27.4 21.5 25.5Z"/>
+<path d="M30.4 55.4C30.2 50.6 29.8 46.8 28.6 43.6"/>
+<path d="M42.6 50.6C47.4 51.6 51.8 50 53.4 46.4C54.6 43.6 53.4 40.8 50.8 40.6"/>
+<path d="M25.4 19.6C26 20.2 26.8 20.2 27.4 19.6"/>
+<path d="M31.2 19.4C31.8 20 32.6 20 33.2 19.4"/>
+<path d="M28.8 22.6L29.4 23.2L30 22.6"/></svg>
+      <div class="stamp-title">环境感知</div>
+      <div class="stamp-sub" id="envStampSub">让 AI 知道你的时间和天气</div>
+    </div></div></div>
+    <p class="api-note" style="margin:0 14px 22px">打开以后，AI 回话前会知道现在几点、你在哪个城市、外面冷不冷，聊起来更自然。</p>
+
+    <div class="kc">
+      <div class="kc-h"><span class="kc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span class="kc-t">时间感知<i class="en">Time</i></span><span class="pill" id="envTimePill">ON</span></div>
+      <p class="kc-d">告诉 AI 现在的日期、星期和时段（凌晨、上午、下午、深夜）。</p>
+      <button class="kc-row" id="envTimeRow" type="button"><span class="kc-k">启用时间感知</span><span class="switch" id="envTimeSw"></span></button>
+      <div class="kc-now" id="envNow"></div>
+    </div>
+
+    <div class="kc">
+      <div class="kc-h"><span class="kc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span><span class="kc-t">地点与天气<i class="en">Place</i></span><span class="pill" id="envPlacePill">OFF</span></div>
+      <p class="kc-d">按城市拿实时天气，AI 会顺口关心你冷不冷、要不要带伞。只到城市，不用精确位置。</p>
+      <button class="kc-row" id="envPlaceRow" type="button"><span class="kc-k">启用地点感知</span><span class="switch" id="envPlaceSw"></span></button>
+      <div class="kc-fields">
+        <label class="kc-f"><span class="kc-l">城市<i class="en">Region</i></span><input id="envCity" placeholder="比如 广州" maxlength="20"></label>
+        <label class="kc-f"><span class="kc-l">地点<i class="en">Detail</i></span><input id="envDetail" placeholder="公司、家里" maxlength="20"></label>
+      </div>
+      <button class="kc-link" id="envLocate" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/><circle cx="12" cy="12" r="7"/></svg>用手机定位填城市</button>
+    </div>
+
+    <div class="kc">
+      <div class="kc-h"><span class="kc-t kc-t0">实时数据<i class="en">Current</i></span><button class="kc-rf" id="envRefresh" type="button" aria-label="刷新"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg></button></div>
+      <div class="kc-stats">
+        <div class="kc-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z"/></svg><b id="envTemp">--</b><span>温度<i class="en">Temp</i></span></div>
+        <div class="kc-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5s-6 6.6-6 11a6 6 0 0 0 12 0c0-4.4-6-11-6-11z"/></svg><b id="envHum">--</b><span>湿度<i class="en">Humid</i></span></div>
+        <div class="kc-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h11a3 3 0 1 0-3-3"/><path d="M3 15h15a3 3 0 1 1-3 3"/><path d="M3 12h8"/></svg><b id="envWind">--</b><span>风速<i class="en">Wind</i></span></div>
+      </div>
+      <div class="kc-foot" id="envFoot"><i></i>还没拿过天气</div>
+    </div>
+
+    <div class="kc">
+      <div class="kc-h"><span class="kc-t kc-t0">AI 会看到<i class="en">Preview</i></span></div>
+      <div class="kc-pre" id="envPreview"></div>
     </div>
   </div>
 
@@ -1092,6 +1179,78 @@
       .catch(function () { toast('连不上，检查一下地址'); });
   });
   $('useBack').addEventListener('click', function () { goPage(useFrom); });
+
+
+  /* ── 环境感知 maomao.env ── */
+  (function () {
+    var K = 'maomao.env';
+    function ld() { try { return Object.assign({ time: true, place: false, city: '', detail: '' }, JSON.parse(localStorage.getItem(K) || '{}')); } catch (e) { return { time: true, place: false, city: '', detail: '' }; } }
+    var E = ld();
+    function sv() { localStorage.setItem(K, JSON.stringify(E)); }
+    var WD = ['周日','周一','周二','周三','周四','周五','周六'];
+    function part(h) { return h < 5 ? '凌晨' : h < 8 ? '清晨' : h < 11 ? '上午' : h < 13 ? '中午' : h < 18 ? '下午' : h < 23 ? '晚上' : '深夜'; }
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function nowText() { var d = new Date(); return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + WD[d.getDay()] + ' ' + part(d.getHours()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+    var WC = { 0:'晴',1:'大致晴',2:'多云',3:'阴',45:'雾',48:'雾凇',51:'毛毛雨',53:'毛毛雨',55:'毛毛雨',56:'冻雨',57:'冻雨',61:'小雨',63:'中雨',65:'大雨',66:'冻雨',67:'冻雨',71:'小雪',73:'中雪',75:'大雪',77:'雪粒',80:'阵雨',81:'阵雨',82:'强阵雨',85:'阵雪',86:'阵雪',95:'雷雨',96:'雷雨冰雹',99:'雷雨冰雹' };
+    function ago(t) { var m = Math.round((Date.now() - t) / 60000); return m < 1 ? '刚刚更新' : m < 60 ? m + '分钟前更新' : Math.round(m / 60) + '小时前更新'; }
+    function paint() {
+      $('envTimeSw').classList.toggle('on', E.time); $('envTimePill').classList.toggle('on', E.time); $('envTimePill').textContent = E.time ? 'ON' : 'OFF';
+      $('envPlaceSw').classList.toggle('on', E.place); $('envPlacePill').classList.toggle('on', E.place); $('envPlacePill').textContent = E.place ? 'ON' : 'OFF';
+      $('envNow').textContent = '现在是 ' + nowText();
+      if (document.activeElement !== $('envCity')) $('envCity').value = E.city || '';
+      if (document.activeElement !== $('envDetail')) $('envDetail').value = E.detail || '';
+      var w = E.w;
+      $('envTemp').textContent = w ? Math.round(w.temp) + '°' : '--';
+      $('envHum').textContent = w ? Math.round(w.hum) + '%' : '--';
+      $('envWind').textContent = w ? Math.round(w.wind) : '--';
+      var f = $('envFoot');
+      f.classList.toggle('ok', !!w);
+      f.innerHTML = '<i></i>' + (w ? esc(w.city) + ' · ' + (WC[w.code] || '') + ' · 体感' + Math.round(w.feel) + '°C · ' + ago(w.at) : (E.city ? '点右上角刷新拿天气' : '先填城市再刷新'));
+      var lines = [];
+      if (E.time) lines.push('现在是' + nowText() + '。');
+      if (E.place && E.city) lines.push('用户在' + E.city + (E.detail ? '（' + E.detail + '）' : '') + (w && w.city === E.city ? '，' + (WC[w.code] || '') + '，' + Math.round(w.temp) + '°C，体感' + Math.round(w.feel) + '°C。' : '。'));
+      var pre = $('envPreview'); pre.classList.toggle('off', !lines.length);
+      pre.textContent = lines.length ? lines.join('\n') : '两个都关着，AI 什么也看不到';
+      E.prompt = lines.join('\n'); sv();
+      var mv = $('mEnvVal'); if (mv) mv.textContent = E.time || E.place ? '已开启' : '';
+      $('envStampSub').textContent = w && E.place ? w.city + ' · ' + (WC[w.code] || '') + ' ' + Math.round(w.temp) + '°' : '让 AI 知道你的时间和天气';
+    }
+    function refresh() {
+      var c = (E.city || '').trim(); if (!c) { toast('先填城市'); return; }
+      var b = $('envRefresh'); b.classList.add('spin');
+      fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=zh&name=' + encodeURIComponent(c))
+        .then(function (r) { return r.json(); })
+        .then(function (g) {
+          var p = g && g.results && g.results[0]; if (!p) throw new Error('nf');
+          return fetch('https://api.open-meteo.com/v1/forecast?latitude=' + p.latitude + '&longitude=' + p.longitude + '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=auto')
+            .then(function (r) { return r.json(); });
+        })
+        .then(function (d) {
+          var cu = d.current; E.w = { city: c, temp: cu.temperature_2m, hum: cu.relative_humidity_2m, feel: cu.apparent_temperature, code: cu.weather_code, wind: cu.wind_speed_10m, at: Date.now() };
+          sv(); paint(); toast('天气更新好啦');
+        })
+        .catch(function (e) { toast(e && e.message === 'nf' ? '没找到这个城市' : '拿不到天气，等会再试'); })
+        .then(function () { b.classList.remove('spin'); });
+    }
+    $('envTimeRow').addEventListener('click', function () { E.time = !E.time; paint(); });
+    $('envPlaceRow').addEventListener('click', function () { E.place = !E.place; paint(); if (E.place && E.city && !E.w) refresh(); });
+    $('envCity').addEventListener('input', function () { E.city = this.value.trim(); paint(); });
+    $('envCity').addEventListener('change', function () { if (E.place && E.city) refresh(); });
+    $('envDetail').addEventListener('input', function () { E.detail = this.value.trim(); paint(); });
+    $('envRefresh').addEventListener('click', refresh);
+    $('envLocate').addEventListener('click', function () {
+      if (!navigator.geolocation) { toast('这个浏览器不能定位'); return; }
+      toast('正在定位…');
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?localityLanguage=zh&latitude=' + pos.coords.latitude + '&longitude=' + pos.coords.longitude)
+          .then(function (r) { return r.json(); })
+          .then(function (d) { var c = (d.city || d.locality || d.principalSubdivision || '').replace(/市$/, ''); if (!c) throw 0; E.city = c; $('envCity').value = c; paint(); refresh(); })
+          .catch(function () { toast('定位到了，但认不出城市，手填一下吧'); });
+      }, function () { toast('没拿到定位权限'); }, { timeout: 10000, maximumAge: 600000 });
+    });
+    paint(); setInterval(paint, 30000);
+    if (E.place && E.city && (!E.w || Date.now() - E.w.at > 30 * 60000)) refresh();
+  })();
 
   /* 主页四行进子页，子页返回回主页 */
   var curPage = 'main';
