@@ -133,6 +133,28 @@
   #pg-api .rsub { color: #a49c90; }
   #pg-api .val { color: #a49c90; }
   #pg-api .api-note { text-align: center; font-size: 13px; color: #a49c90; line-height: 1.8; font-weight: 300; margin: 18px 14px 0; }
+  #pg-use .stamp { background: #fff; padding: 10px; margin-bottom: 18px;
+    -webkit-mask: radial-gradient(circle 5px at 5px 5px, transparent 5px, #000 5.5px) -5px -5px/16px 16px;
+            mask: radial-gradient(circle 5px at 5px 5px, transparent 5px, #000 5.5px) -5px -5px/16px 16px; }
+  #pg-use .stamp-in { border: 1px solid #e7e2da; padding: 34px 18px 30px; text-align: center; }
+  #pg-use .stamp-title { font-size: 28px; font-weight: 600; letter-spacing: .1em; color: #33302b; }
+  #pg-use .stamp-sub { font-size: 13.5px; color: #a49c90; margin-top: 10px; letter-spacing: .06em; font-weight: 300; }
+  #pg-use .api-card { background: #fff; border-radius: 28px; padding: 8px 22px 18px; box-shadow: 0 1px 4px rgba(80,70,55,.05); }
+  #pg-use .api-card-t { text-align: center; font-size: 17px; font-weight: 600; letter-spacing: .3em; text-indent: .3em; color: #33302b; padding: 18px 0 6px; }
+  #pg-use .api-row { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: none; text-align: left;
+    font: inherit; color: inherit; cursor: pointer; padding: 15px 2px; border-top: 1px solid #f0ece5; }
+  #pg-use .api-name { flex: 1; font-size: 16px; font-weight: 600; color: #33302b; }
+  #pg-use .rsub { color: #a49c90; }
+  #pg-use .api-note { text-align: center; font-size: 13.5px; color: #a49c90; line-height: 1.8; font-weight: 300; }
+  .radio { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #cfc8bc; position: relative; }
+  .radio.on::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: #33302b; }
+  .use-tabs { display: flex; justify-content: center; gap: 34px; margin-bottom: 16px; }
+  .use-tabs button { border: 0; background: none; font: inherit; font-size: 16px; color: #b3aa9c; cursor: pointer; padding: 4px 2px 8px; }
+  .use-tabs button.on { color: #33302b; font-weight: 600; border-bottom: 2px solid #33302b; }
+  .use-actions { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #f0ece5; padding-top: 16px; margin-top: 2px; }
+  .use-actions button { font: inherit; cursor: pointer; }
+  #useTest { border: 0; background: none; color: #a49c90; font-size: 14.5px; padding: 6px 2px; }
+  #useNew { border: 1px solid #ddd6cb; background: #fdfcfa; color: #33302b; border-radius: 99px; padding: 10px 20px; font-size: 14.5px; }
   .toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 34px); transform: translate(-50%, 16px);
            background: rgba(43,46,53,.88); color: #fff; font-size: 13.5px; font-weight: 300; padding: 9px 16px; border-radius: 99px;
            opacity: 0; pointer-events: none; transition: .25s; z-index: 20; white-space: nowrap; }
@@ -188,6 +210,35 @@
       <button class="api-row" data-use="main" type="button"><span class="api-name">主API<span class="rsub">聊天、角色回复都用它</span></span><span class="val" data-use-val="main">默认</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button><button class="api-row" data-use="sub" type="button"><span class="api-name">副API<span class="rsub">朋友圈、论坛、外卖这类后台小任务</span></span><span class="val" data-use-val="sub">跟随主API</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button><button class="api-row" data-use="memory" type="button"><span class="api-name">记忆<span class="rsub">传统记忆用它总结聊天</span></span><span class="val" data-use-val="memory">跟随主API</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button><button class="api-row" data-use="meet" type="button"><span class="api-name">见面<span class="rsub">见面模式的长文描写用</span></span><span class="val" data-use-val="meet">跟随主API</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button><button class="api-row" data-use="vision" type="button"><span class="api-name">识图<span class="rsub">看你发的图片</span></span><span class="val" data-use-val="vision">跟随主API</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button><button class="api-row" data-use="image" type="button"><span class="api-name">生图<span class="rsub">朋友圈配图、角色自拍</span></span><span class="val" data-use-val="image">未设置</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button><button class="api-row" data-use="voice" type="button"><span class="api-name">语音<span class="rsub">角色发语音</span></span><span class="val" data-use-val="voice">未设置</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button>
     </div>
     <p class="api-note">点进每个用途选套装、新建或删除。没选套装的跟着主API走，生图、语音和向量记忆要单独选。</p>
+  </div>
+
+  <div class="page" id="pg-use">
+    <div class="top"><button class="back" id="useBack" type="button"><svg viewBox="0 0 11 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 1.5 2 9.5l7.5 8"/></svg></button><h1 id="useTitle">主API</h1></div>
+    <div class="stamp"><div class="stamp-in">
+      <div class="stamp-title" id="useStampTitle">主API</div>
+      <div class="stamp-sub" id="useStampSub">还没选套装</div>
+    </div></div>
+    <p class="api-note" id="useDesc" style="margin:0 14px 18px"></p>
+    <div class="use-tabs" id="useTabs" style="display:none"></div>
+    <div class="api-card">
+      <div class="api-card-t">用哪个套装</div>
+      <button class="api-row" id="useFollowRow" type="button">
+        <span class="radio" id="useFollowRadio"></span>
+        <span class="api-name">跟随主API<span class="rsub">地址、Key、模型都用主API的</span></span>
+      </button>
+      <div class="api-row" id="useEmpty" style="cursor:default">
+        <span class="api-name" style="text-align:center;font-weight:300;color:#a49c90;font-size:14.5px">还没有套装，点下面新建一个</span>
+      </div>
+      <button class="api-row" id="usePresetRow" type="button" style="display:none">
+        <span class="radio on"></span>
+        <span class="api-name" id="usePresetName">默认<span class="rsub" id="usePresetSub"></span></span>
+        <span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span>
+      </button>
+      <div class="use-actions">
+        <button id="useTest" type="button">测试连接</button>
+        <button id="useNew" type="button">＋ 新建套装</button>
+      </div>
+    </div>
   </div>
 
   <div class="page" id="pg-data">
@@ -580,31 +631,84 @@
   }
   paintApi();
   var curUse = 'main';
+  var USE_DESC = {
+    main: '聊天、角色回复都用它。主API填好，其他用途没单独选的都跟着它走。',
+    sub: '朋友圈、论坛、外卖这类后台小任务用它，不占主API。',
+    memory: '传统记忆用它总结聊天，向量记忆用 embedding 模型按意思找回。',
+    meet: '见面模式的长文描写用它，写得慢一点没关系，要写得好。',
+    vision: '看你发的图片，聊天模型看不懂图时单独选一个识图套装。',
+    image: '朋友圈配图、角色自拍。聊天模型不会画画，要单独选一个生图套装。',
+    voice: '角色发语音。聊天模型不会说话，要单独选一个语音套装。'
+  };
+  var USE_TABS = { memory: ['传统记忆', '向量记忆'], voice: ['OpenAI 兼容', 'MiniMax'] };
+  function openUsePage(k) {
+    curUse = k;
+    var p = apiCfg[k] || null;
+    $('useTitle').textContent = USE_LABEL[k];
+    $('useStampTitle').textContent = USE_LABEL[k];
+    $('useStampSub').textContent = p ? ((p.name || '默认') + ' · ' + (p.model || '还没填模型')) : (k === 'main' ? '还没填 Key' : '还没选套装');
+    $('useDesc').textContent = USE_DESC[k];
+    var tabs = USE_TABS[k];
+    $('useTabs').style.display = tabs ? '' : 'none';
+    if (tabs) $('useTabs').innerHTML = tabs.map(function (t, i) {
+      return '<button type="button" class="' + (i === 0 ? 'on' : '') + '">' + t + '</button>';
+    }).join('');
+    $('useFollowRow').style.display = k === 'main' ? 'none' : '';
+    $('useFollowRadio').classList.toggle('on', !p && k !== 'main');
+    $('useEmpty').style.display = p ? 'none' : '';
+    $('usePresetRow').style.display = p ? '' : 'none';
+    if (p) {
+      $('usePresetName').firstChild.textContent = p.name || '默认';
+      $('usePresetSub').textContent = (p.model || '') + (p.key ? ' · Key 已填' : ' · 还没填 Key');
+    }
+    goPage('use');
+  }
   document.querySelectorAll('[data-use]').forEach(function (r) {
-    r.addEventListener('click', function () {
-      curUse = r.dataset.use;
-      var p = apiCfg[curUse] || {};
-      $('apiSheetTitle').textContent = USE_LABEL[curUse];
-      $('apiName').value = p.name || '';
-      $('apiBase').value = p.base || '';
-      $('apiKey').value = p.key || '';
-      $('apiModel').value = p.model || '';
-      $('apiFollow').style.display = curUse === 'main' ? 'none' : '';
-      $('apiScrim').classList.add('open'); $('apiSheet').classList.add('open');
-    });
+    r.addEventListener('click', function () { openUsePage(r.dataset.use); });
   });
+  $('useTabs').addEventListener('click', function (e) {
+    if (e.target.tagName !== 'BUTTON') return;
+    this.querySelectorAll('button').forEach(function (b) { b.classList.remove('on'); });
+    e.target.classList.add('on');
+  });
+  function openApiSheet() {
+    var p = apiCfg[curUse] || {};
+    $('apiSheetTitle').textContent = USE_LABEL[curUse];
+    $('apiName').value = p.name || '';
+    $('apiBase').value = p.base || '';
+    $('apiKey').value = p.key || '';
+    $('apiModel').value = p.model || '';
+    $('apiFollow').style.display = curUse === 'main' ? 'none' : '';
+    $('apiScrim').classList.add('open'); $('apiSheet').classList.add('open');
+  }
+  $('useNew').addEventListener('click', openApiSheet);
+  $('usePresetRow').addEventListener('click', openApiSheet);
+  $('useFollowRow').addEventListener('click', function () {
+    delete apiCfg[curUse];
+    localStorage.setItem('maomao.api', JSON.stringify(apiCfg));
+    paintApi(); openUsePage(curUse); toast('跟随主API啦');
+  });
+  $('useTest').addEventListener('click', function () {
+    var p = apiCfg[curUse] || apiCfg.main;
+    if (!p || !p.base || !p.key) { toast('先填地址和 Key 再测'); return; }
+    toast('正在测试连接…');
+    fetch(p.base.replace(/\/$/, '') + '/models', { headers: { Authorization: 'Bearer ' + p.key } })
+      .then(function (r) { toast(r.ok ? '连接好啦' : '连上了，但对方回了 ' + r.status); })
+      .catch(function () { toast('连不上，检查一下地址'); });
+  });
+  $('useBack').addEventListener('click', function () { goPage('api'); });
   function closeApiSheet() { $('apiScrim').classList.remove('open'); $('apiSheet').classList.remove('open'); }
   $('apiScrim').addEventListener('click', closeApiSheet);
   $('apiCancel').addEventListener('click', closeApiSheet);
   $('apiSave').addEventListener('click', function () {
     apiCfg[curUse] = { name: $('apiName').value.trim(), base: $('apiBase').value.trim(), key: $('apiKey').value.trim(), model: $('apiModel').value.trim() };
     localStorage.setItem('maomao.api', JSON.stringify(apiCfg));
-    paintApi(); closeApiSheet(); toast('保存好啦');
+    paintApi(); closeApiSheet(); openUsePage(curUse); toast('保存好啦');
   });
   $('apiFollow').addEventListener('click', function () {
     delete apiCfg[curUse];
     localStorage.setItem('maomao.api', JSON.stringify(apiCfg));
-    paintApi(); closeApiSheet(); toast('跟随主API啦');
+    paintApi(); closeApiSheet(); openUsePage(curUse); toast('跟随主API啦');
   });
 
   /* 主页四行进子页，子页返回回主页 */
@@ -629,6 +733,7 @@
   });
   window.settingsBack = function () {
     if ($('sheet').classList.contains('open')) { closeSheet(); return true; }
+    if (curPage === 'use') { goPage('api'); return true; }
     if (curPage !== 'main') { goPage('main'); return true; }
     return false;
   };
