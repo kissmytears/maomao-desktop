@@ -13,9 +13,9 @@
   }
   html, body { margin: 0; padding: 0; }
   body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-weight: 400; }
-  .wrap { max-width: 640px; margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 14px) 16px calc(env(safe-area-inset-bottom, 0px) + 36px); }
+  .wrap { max-width: 640px; margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 54px) 16px calc(env(safe-area-inset-bottom, 0px) + 36px); }
   .top { position: relative; display: flex; align-items: center; justify-content: center; padding: 6px 2px 14px; min-height: 40px; }
-  .back { position: absolute; left: 0; border: 0; background: none; font-size: 16px; line-height: 1; color: #3b82d6; padding: 6px 8px 6px 0; cursor: pointer; font-weight: 400; font-family: inherit; }
+  .back { position: absolute; left: 0; display: flex; align-items: center; gap: 2px; border: 0; background: none; font-size: 16px; line-height: 1; color: var(--ink); padding: 6px 8px 6px 0; cursor: pointer; font-weight: 400; font-family: inherit; }
   h1 { font-size: 19px; font-weight: 600; letter-spacing: .04em; margin: 0; }
   .page { display: none; } .page.in { display: block; }
   .foot { text-align: center; color: var(--sub); font-size: 13.5px; font-weight: 300; margin-top: 26px; line-height: 1.9; }
@@ -30,24 +30,24 @@
   .ic svg { width: 20px; height: 20px; }
   .name { flex: 1; font-size: 16.5px; font-weight: 500; }
   .val { font-size: 14px; color: var(--sub); font-weight: 300; }
-  .chev { color: #c6c8ce; font-size: 17px; font-weight: 300; }
+  .chev { color: #c6c8ce; display: flex; } .chev svg { width: 8px; height: 14px; } .back svg { width: 11px; height: 19px; }
   /* 主页卡 */
   .profile { display: flex; flex-direction: column; align-items: center; width: 100%; border: 0; text-align: center; cursor: pointer;
-             background: var(--card); border-radius: 26px; padding: 28px 18px 26px; font: inherit; color: inherit;
+             background: var(--card); border-radius: 24px; padding: 20px 18px 18px; font: inherit; color: inherit;
              box-shadow: 0 1px 3px rgba(60,64,72,.04); margin-bottom: 20px; }
   .profile:active { background: #fbfbfc; }
-  .avatar { flex: none; width: 92px; height: 92px; border-radius: 50%; overflow: hidden; background: #f2e7eb;
+  .avatar { flex: none; width: 72px; height: 72px; border-radius: 50%; overflow: hidden; background: #f2e7eb;
             display: grid; place-items: center; color: #c98a9c; }
   .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .avatar svg { width: 52px; height: 52px; }
-  .p-name { display: block; font-size: 24px; font-weight: 700; letter-spacing: .01em; margin-top: 16px; }
+  .p-name { display: block; font-size: 20px; font-weight: 700; letter-spacing: .01em; margin-top: 12px; }
   .p-sub { font-size: 14px; color: var(--sub); margin-top: 7px; font-weight: 300; }
   /* 开关 */
-  .switch { flex: none; width: 46px; height: 27px; border-radius: 99px; background: #e3e4e8; position: relative; transition: background .2s; }
-  .switch::after { content: ""; position: absolute; top: 2.5px; left: 3px; width: 22px; height: 22px; border-radius: 50%;
+  .switch { flex: none; width: 51px; height: 31px; border-radius: 99px; background: #e3e4e8; position: relative; transition: background .2s; }
+  .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%;
                    background: #fff; box-shadow: 0 1px 4px rgba(60,64,72,.22); transition: left .2s; }
-  .switch.on { background: #a8c8b2; }
-  .switch.on::after { left: 21px; }
+  .switch.on { background: #34c759; }
+  .switch.on::after { left: 22px; }
   /* 编辑主页弹窗 */
   .scrim { position: fixed; inset: 0; background: rgba(60,64,72,.28); opacity: 0; pointer-events: none; transition: opacity .22s; z-index: 9; }
   .scrim.open { opacity: 1; pointer-events: auto; }
@@ -68,6 +68,23 @@
   .btn.main { background: #2b2e35; color: #fff; }
   .btn.plain { background: #f0f0f3; color: var(--ink); }
   .btn.danger { background: none; color: #c46a7a; flex: none; width: 100%; margin-top: 6px; font-size: 13.5px; padding: 8px; }
+  .desc { font-size: 13.5px; color: var(--sub); font-weight: 300; padding: 0 18px 15px; line-height: 1.55; }
+  .state { font-size: 15px; padding: 13px 18px 16px; border-top: 1px solid var(--line); }
+  .state b { color: #34c759; font-weight: 500; } .state b.off { color: var(--sub); }
+  .total { text-align: center; padding: 24px 18px 6px; }
+  .total .num { font-size: 34px; font-weight: 700; letter-spacing: .01em; }
+  .total .cap { font-size: 13.5px; color: var(--sub); font-weight: 300; margin-top: 5px; }
+  .drow { padding: 13px 18px 11px; }
+  .drow + .drow { border-top: 1px solid var(--line); }
+  .drow .dt { display: flex; align-items: center; gap: 9px; font-size: 15.5px; }
+  .drow .dt .sz { margin-left: auto; color: var(--sub); font-weight: 500; font-size: 14.5px; }
+  .drow .bar { height: 4px; border-radius: 99px; background: #eeeef0; margin-top: 10px; overflow: hidden; }
+  .drow .bar i { display: block; height: 100%; border-radius: 99px; }
+  .dic { flex: none; width: 20px; height: 20px; display: grid; place-items: center; }
+  .dic svg { width: 18px; height: 18px; }
+  .ic.sq { color: #fff; border-radius: 9px; }
+  .ic.sq svg { width: 19px; height: 19px; }
+  .name.red { color: #e5484d; }
   .toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 34px); transform: translate(-50%, 16px);
            background: rgba(43,46,53,.88); color: #fff; font-size: 13.5px; font-weight: 300; padding: 9px 16px; border-radius: 99px;
            opacity: 0; pointer-events: none; transition: .25s; z-index: 20; white-space: nowrap; }
@@ -77,7 +94,7 @@
 <body>
 <div class="wrap">
   <div class="page in" id="pg-main">
-    <div class="top"><button class="back" id="back" type="button">‹ 返回</button><h1>设置</h1></div>
+    <div class="top"><button class="back" id="back" type="button"><svg viewBox="0 0 11 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 1.5 2 9.5l7.5 8"/></svg>返回</button><h1>设置</h1></div>
 
     <button class="profile" id="profileCard" type="button">
       <span class="avatar" id="pAvatar"></span>
@@ -88,19 +105,19 @@
     <div class="group">
       <button class="row" data-go="api" type="button">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>
-        <span class="name">API设置</span><span class="chev">›</span>
+        <span class="name">API设置</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span>
       </button>
       <button class="row" data-go="data" type="button">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13"/><path d="M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg></span>
-        <span class="name">数据管理</span><span class="chev">›</span>
+        <span class="name">数据管理</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span>
       </button>
       <button class="row" data-go="float" type="button">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>
-        <span class="name">悬浮设置</span><span class="chev">›</span>
+        <span class="name">悬浮设置</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span>
       </button>
       <button class="row" data-go="notify" type="button">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15zM10 21a2.2 2.2 0 0 0 4 0"/></svg></span>
-        <span class="name">通知设置</span><span class="chev">›</span>
+        <span class="name">通知设置</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span>
       </button>
     </div>
 
@@ -108,73 +125,119 @@
   </div>
 
   <div class="page" id="pg-api">
-    <div class="top"><button class="back" data-back type="button">‹ 返回</button><h1>API设置</h1></div>
+    <div class="top"><button class="back" data-back type="button"><svg viewBox="0 0 11 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 1.5 2 9.5l7.5 8"/></svg>设置</button><h1>API设置</h1></div>
     <div class="group">
       <button class="row" data-soon="API 配置" type="button">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>
-        <span class="name">API 配置</span><span class="val">未配置</span><span class="chev">›</span>
+        <span class="name">API 配置</span><span class="val">未配置</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span>
       </button>
       <button class="row" data-soon="语音配置" type="button">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
-        <span class="name">语音配置</span><span class="val">未配置</span><span class="chev">›</span>
+        <span class="name">语音配置</span><span class="val">未配置</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span>
       </button>
       <button class="row" data-soon="图像配置" type="button">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m5 17 5-4 3 2 3-3 3 3"/></svg></span>
-        <span class="name">图像配置</span><span class="val">未配置</span><span class="chev">›</span>
+        <span class="name">图像配置</span><span class="val">未配置</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span>
       </button>
     </div>
   </div>
 
   <div class="page" id="pg-data">
-    <div class="top"><button class="back" data-back type="button">‹ 返回</button><h1>数据管理</h1></div>
+    <div class="top"><button class="back" data-back type="button"><svg viewBox="0 0 11 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 1.5 2 9.5l7.5 8"/></svg>设置</button><h1>数据管理</h1></div>
+    <div class="group-label">数据分布概览</div>
     <div class="group">
-      <button class="row" id="exportBtn" type="button">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 15V4m0 0 4 4m-4-4L8 8M5 20h14"/></svg></span>
-        <span class="name">导出备份</span><span class="chev">›</span>
-      </button>
+      <div class="total"><div class="num" id="dataTotal">0 B</div><div class="cap">当前项目本地存储占用</div></div>
+      <div id="dataRows"></div>
+    </div>
+    <div class="group-label">本地数据操作</div>
+    <div class="group">
       <button class="row" id="importBtn" type="button">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 20h14"/></svg></span>
-        <span class="name">导入备份</span><span class="chev">›</span>
+        <span class="ic sq" style="background:#34c759"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 20h14"/></svg></span>
+        <span class="name">导入数据</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span>
+      </button>
+      <button class="row" id="exportBtn" type="button">
+        <span class="ic sq" style="background:#2f7de1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V4m0 0 4 4m-4-4L8 8M5 20h14"/></svg></span>
+        <span class="name">导出全部数据</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span>
+      </button>
+      <button class="row" id="exportPartBtn" type="button">
+        <span class="ic sq" style="background:#5ac8fa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V4m0 0 4 4m-4-4L8 8M5 20h14"/></svg></span>
+        <span class="name">导出部分数据</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span>
       </button>
       <button class="row" id="resetLayout" type="button">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 10a8 8 0 1 1 2 6M4 16v-6h6"/></svg></span>
-        <span class="name">恢复桌面布局</span><span class="chev">›</span>
+        <span class="ic sq" style="background:#a8abb3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10a8 8 0 1 1 2 6M4 16v-6h6"/></svg></span>
+        <span class="name">恢复桌面布局</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span>
+      </button>
+      <button class="row" id="clearAllBtn" type="button">
+        <span class="ic sq" style="background:#e5484d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V5h6v2m-8 0 1 13h8l1-13"/></svg></span>
+        <span class="name red">清除全部数据</span>
       </button>
     </div>
   </div>
 
   <div class="page" id="pg-float">
-    <div class="top"><button class="back" data-back type="button">‹ 返回</button><h1>悬浮设置</h1></div>
+    <div class="top"><button class="back" data-back type="button"><svg viewBox="0 0 11 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 1.5 2 9.5l7.5 8"/></svg>设置</button><h1>悬浮设置</h1></div>
     <div class="group">
       <button class="row" data-toggle="floatball" type="button">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>
-        <span class="name">悬浮球</span><span class="switch" data-sw="floatball"></span>
+        <span class="name">悬浮模式</span><span class="switch" data-sw="floatball"></span>
       </button>
+      <div class="desc">开启后显示辅助球，支持快捷返回与跳转。</div>
+      <div class="state">当前状态：<b id="floatState" class="off">未开启</b></div>
+    </div>
+    <div class="group-label">图片悬浮球样式</div>
+    <div class="group">
+      <button class="row" data-toggle="floatimg" type="button">
+        <span class="name">图片悬浮球模式</span><span class="switch" data-sw="floatimg"></span>
+      </button>
+    </div>
+    <div class="group-label">后台</div>
+    <div class="group">
       <button class="row" data-toggle="keepalive" type="button">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 3 5 13h5l-1 8 8-10h-5z"/></svg></span>
         <span class="name">后台保活</span><span class="val" id="keepVal">未开启</span><span class="switch" data-sw="keepalive"></span>
       </button>
     </div>
   </div>
 
   <div class="page" id="pg-notify">
-    <div class="top"><button class="back" data-back type="button">‹ 返回</button><h1>通知设置</h1></div>
+    <div class="top"><button class="back" data-back type="button"><svg viewBox="0 0 11 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 1.5 2 9.5l7.5 8"/></svg>设置</button><h1>通知设置</h1></div>
+    <div class="group-label">通知总控</div>
     <div class="group">
       <button class="row" data-toggle="notify" type="button">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15zM10 21a2.2 2.2 0 0 0 4 0"/></svg></span>
-        <span class="name">通知</span><span class="switch" data-sw="notify"></span>
+        <span class="name">允许通知</span><span class="switch" data-sw="notify"></span>
       </button>
+      <div class="desc">关闭后，将停用所有消息和电话的通知弹窗及提示音。</div>
+    </div>
+    <div class="group-label">消息接收铃声</div>
+    <div class="group">
       <button class="row" data-toggle="sound" type="button">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 10v4h3l5 4V6l-5 4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></span>
-        <span class="name">声音</span><span class="switch" data-sw="sound"></span>
+        <span class="name">消息接收铃声</span><span class="switch" data-sw="sound"></span>
+      </button>
+      <button class="row" data-soon="设置接收铃声" type="button">
+        <span class="ic sq" style="background:#34c759"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></span>
+        <span class="name">设置接收铃声</span><span class="val">未设置</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span>
+      </button>
+      <button class="row" id="tryRing" type="button">
+        <span class="ic sq" style="background:#f59e0b"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+        <span class="name">试听铃声</span>
+      </button>
+    </div>
+    <div class="group-label">消息发送铃声</div>
+    <div class="group">
+      <button class="row" data-toggle="sendsound" type="button">
+        <span class="name">消息发送铃声</span><span class="switch" data-sw="sendsound"></span>
+      </button>
+    </div>
+    <div class="group-label">电话铃声</div>
+    <div class="group">
+      <button class="row" data-toggle="callsound" type="button">
+        <span class="name">电话铃声</span><span class="switch" data-sw="callsound"></span>
       </button>
       <div class="row" style="cursor:default">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v4l3 2"/></svg></span>
         <span class="name">使用时长</span><span class="val" id="usageVal">0 分钟</span>
       </div>
     </div>
   </div>
-</div>
+
+  </div>
 
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" aria-hidden="true">
@@ -267,6 +330,8 @@
       sw.classList.toggle('on', !!sys[sw.dataset.sw]);
     });
     $('keepVal').textContent = sys.keepalive ? '已开启' : '未开启';
+    var fs = $('floatState');
+    if (fs) { fs.textContent = sys.floatball ? '已开启' : '未开启'; fs.classList.toggle('off', !sys.floatball); }
   }
   paintSys();
   Array.prototype.forEach.call(document.querySelectorAll('[data-toggle]'), function (row) {
@@ -287,18 +352,20 @@
   $('usageVal').textContent = mins < 60 ? mins + ' 分钟' : Math.floor(mins / 60) + ' 小时 ' + (mins % 60) + ' 分';
 
   /* 数据：导出 / 导入 / 恢复布局 */
-  $('exportBtn').addEventListener('click', function () {
+  function doExport(onlyKeys) {
     var data = {};
     for (var i = 0; i < localStorage.length; i++) {
       var k = localStorage.key(i);
-      if (k && k.indexOf('maomao.') === 0) data[k] = localStorage.getItem(k);
+      if (k && k.indexOf('maomao.') === 0 && (!onlyKeys || onlyKeys.indexOf(k) >= 0)) data[k] = localStorage.getItem(k);
     }
     var blob = new Blob([JSON.stringify({ app: 'maomao-desktop', exportedAt: new Date().toISOString(), data: data }, null, 2)], { type: 'application/json' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = '小猫屋备份.json'; a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
     toast('备份导出好啦');
-  });
+  }
+  $('exportBtn').addEventListener('click', function () { doExport(null); });
+  $('exportPartBtn').addEventListener('click', function () { doExport(['maomao.profile', 'maomao.sys']); });
   $('importBtn').addEventListener('click', function () { $('importFile').click(); });
   $('importFile').addEventListener('change', function () {
     var f = this.files && this.files[0]; this.value = '';
@@ -320,6 +387,65 @@
       localStorage.removeItem('maomao.dockApps');
     } catch (e) {}
     toast('桌面布局恢复默认啦，回到桌面刷新一下');
+  });
+
+  /* 数据分布概览：按 maomao.* 的键归类算大小 */
+  function fmtSize(n) {
+    if (n < 1024) return n + ' B';
+    if (n < 1048576) return (n / 1024).toFixed(1).replace(/\.0$/, '') + ' KB';
+    return (n / 1048576).toFixed(2).replace(/0$/, '') + ' MB';
+  }
+  function paintData() {
+    var cats = [
+      ['API 设置数据', '#2f7de1', function (k) { return /api|voice|image/i.test(k); }],
+      ['设置页资料数据', '#f59e0b', function (k) { return k === 'maomao.profile' || k === 'maomao.sys' || k === 'maomao.usageMs'; }],
+      ['主页相关数据', '#34c759', function (k) { return k === 'maomao.layout' || k === 'maomao.dockApps'; }],
+      ['主题/美化/壁纸', '#e5484d', function (k) { return k === 'maomao.look'; }],
+      ['桌面组件', '#5ac8fa', function (k) { return /widget/i.test(k); }]
+    ];
+    var sizes = cats.map(function () { return 0; }), other = 0, total = 0;
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (!k || k.indexOf('maomao.') !== 0) continue;
+      var n = new Blob([localStorage.getItem(k) || '']).size;
+      total += n;
+      var hit = -1;
+      cats.forEach(function (c, j) { if (hit < 0 && c[2](k)) hit = j; });
+      if (hit >= 0) sizes[hit] += n; else other += n;
+    }
+    $('dataTotal').textContent = fmtSize(total);
+    var rows = cats.map(function (c, j) { return [c[0], c[1], sizes[j]]; });
+    rows.push(['其他未归类数据', '#8a8f98', other]);
+    $('dataRows').innerHTML = rows.map(function (r) {
+      var pct = total ? Math.max(r[2] ? 3 : 0, Math.round(r[2] / total * 100)) : 0;
+      return '<div class="drow"><div class="dt"><span class="dic" style="color:' + r[1] + '">●</span>' + r[0] +
+        '<span class="sz">' + fmtSize(r[2]) + '</span></div>' +
+        '<div class="bar"><i style="width:' + pct + '%;background:' + r[1] + '"></i></div></div>';
+    }).join('');
+  }
+  paintData();
+  $('clearAllBtn').addEventListener('click', function () {
+    if (!confirm('确定要清除全部数据吗？头像、主题、桌面布局都会没掉，先导出备份再清更稳妥。')) return;
+    if (!confirm('真的全部清除吗？这一步不能撤销。')) return;
+    var keys = [];
+    for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf('maomao.') === 0) keys.push(k); }
+    keys.forEach(function (k) { localStorage.removeItem(k); });
+    profile = {}; sys = {}; paintProfile(); paintSys(); paintData();
+    toast('全部数据清好啦，回到桌面刷新一下');
+  });
+  $('tryRing').addEventListener('click', function () {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext, ac = new AC();
+      [880, 1174.7].forEach(function (f, i) {
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.frequency.value = f; o.type = 'sine';
+        g.gain.setValueAtTime(0.0001, ac.currentTime + i * 0.18);
+        g.gain.exponentialRampToValueAtTime(0.18, ac.currentTime + i * 0.18 + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + i * 0.18 + 0.42);
+        o.connect(g); g.connect(ac.destination);
+        o.start(ac.currentTime + i * 0.18); o.stop(ac.currentTime + i * 0.18 + 0.45);
+      });
+    } catch (e) { toast('这个浏览器放不出声音'); }
   });
 
   /* 主页四行进子页，子页返回回主页 */
