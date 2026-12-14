@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>设置</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  :root {
+    --bg: #f4f4f6; --card: #ffffff; --ink: #2b2e35; --sub: #9a9da6;
+    --line: rgba(60,64,72,.07);
+    --sans: "PingFang TC", "PingFang SC", -apple-system, "Microsoft YaHei", sans-serif;
+  }
+  html, body { margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-weight: 400; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 14px) 16px calc(env(safe-area-inset-bottom, 0px) + 36px); }
+  .top { display: flex; align-items: center; gap: 6px; padding: 2px 2px 6px; }
+  .back { border: 0; background: none; font-size: 26px; line-height: 1; color: var(--ink); padding: 4px 8px 4px 0; cursor: pointer; font-weight: 300; }
+  h1 { font-size: 27px; font-weight: 600; letter-spacing: .02em; margin: 4px 2px 18px; }
+  .group { background: var(--card); border-radius: 18px; overflow: hidden; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(60,64,72,.04); }
+  .group-label { font-size: 12.5px; color: var(--sub); margin: 18px 6px 8px; letter-spacing: .08em; }
+  .row { display: flex; align-items: center; gap: 13px; width: 100%; border: 0; background: none; text-align: left;
+         padding: 13px 16px; font: inherit; color: inherit; cursor: pointer; position: relative; }
+  .row + .row::before { content: ""; position: absolute; left: 57px; right: 0; top: 0; height: 1px; background: var(--line); }
+  .row:active { background: rgba(60,64,72,.035); }
+  .ic { flex: none; width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; color: #fff; }
+  .ic svg { width: 16px; height: 16px; }
+  .ic.grey { background: #a8abb3; } .ic.blue { background: #8fb4d9; } .ic.pink { background: #e3a7b8; }
+  .ic.green { background: #9cc7a8; } .ic.orange { background: #e8bd8f; } .ic.violet { background: #b3a8d9; }
+  .name { flex: 1; font-size: 15.5px; font-weight: 400; }
+  .val { font-size: 14px; color: var(--sub); font-weight: 300; }
+  .chev { color: #c6c8ce; font-size: 17px; font-weight: 300; }
+  /* 主页卡 */
+  .profile { display: flex; align-items: center; gap: 15px; width: 100%; border: 0; text-align: left; cursor: pointer;
+             background: var(--card); border-radius: 20px; padding: 16px 18px; font: inherit; color: inherit;
+             box-shadow: 0 1px 3px rgba(60,64,72,.04); margin-bottom: 22px; }
+  .profile:active { background: #fbfbfc; }
+  .avatar { flex: none; width: 58px; height: 58px; border-radius: 50%; overflow: hidden; background: #f2e7eb;
+            display: grid; place-items: center; color: #c98a9c; }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .avatar svg { width: 34px; height: 34px; }
+  .p-name { font-size: 19px; font-weight: 500; letter-spacing: .01em; }
+  .p-sub { font-size: 13px; color: var(--sub); margin-top: 3px; font-weight: 300; }
+  .profile .chev { margin-left: auto; }
+  /* 开关 */
+  .switch { flex: none; width: 46px; height: 27px; border-radius: 99px; background: #e3e4e8; position: relative; transition: background .2s; }
+  .switch::after { content: ""; position: absolute; top: 2.5px; left: 3px; width: 22px; height: 22px; border-radius: 50%;
+                   background: #fff; box-shadow: 0 1px 4px rgba(60,64,72,.22); transition: left .2s; }
+  .switch.on { background: #a8c8b2; }
+  .switch.on::after { left: 21px; }
+  /* 编辑主页弹窗 */
+  .scrim { position: fixed; inset: 0; background: rgba(60,64,72,.28); opacity: 0; pointer-events: none; transition: opacity .22s; z-index: 9; }
+  .scrim.open { opacity: 1; pointer-events: auto; }
+  .sheet { position: fixed; left: 50%; bottom: 0; transform: translate(-50%, 105%); width: min(100%, 640px); z-index: 10;
+           background: #fff; border-radius: 24px 24px 0 0; padding: 20px 20px calc(env(safe-area-inset-bottom, 0px) + 22px);
+           transition: transform .26s ease; }
+  .sheet.open { transform: translate(-50%, 0); }
+  .sheet h2 { font-size: 16px; font-weight: 500; margin: 0 0 16px; text-align: center; }
+  .edit-ava { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 16px; }
+  .edit-ava .avatar { width: 76px; height: 76px; }
+  .edit-ava button { border: 0; background: none; color: #c98a9c; font: inherit; font-size: 13.5px; cursor: pointer; padding: 2px 6px; }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 12.5px; color: var(--sub); margin: 0 4px 6px; letter-spacing: .06em; }
+  .field input { width: 100%; border: 0; background: #f4f4f6; border-radius: 12px; padding: 12px 14px;
+                 font: inherit; font-size: 15.5px; color: var(--ink); outline: none; }
+  .sheet .actions { display: flex; gap: 10px; margin-top: 18px; }
+  .btn { flex: 1; border: 0; border-radius: 14px; padding: 13px; font: inherit; font-size: 15px; cursor: pointer; }
+  .btn.main { background: #2b2e35; color: #fff; }
+  .btn.plain { background: #f0f0f3; color: var(--ink); }
+  .btn.danger { background: none; color: #c46a7a; flex: none; width: 100%; margin-top: 6px; font-size: 13.5px; padding: 8px; }
+  .toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 34px); transform: translate(-50%, 16px);
+           background: rgba(43,46,53,.88); color: #fff; font-size: 13.5px; font-weight: 300; padding: 9px 16px; border-radius: 99px;
+           opacity: 0; pointer-events: none; transition: .25s; z-index: 20; white-space: nowrap; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><button class="back" id="back" type="button" aria-label="返回">‹</button></div>
+  <h1>设置</h1>
+
+  <button class="profile" id="profileCard" type="button">
+    <span class="avatar" id="pAvatar"></span>
+    <span>
+      <span class="p-name" id="pName">未设置昵称</span>
+      <div class="p-sub" id="pSub">昵称 · 头像</div>
+    </span>
+    <span class="chev">›</span>
+  </button>
+
+  <div class="group">
+    <button class="row" data-soon="软件更新" type="button">
+      <span class="ic grey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 20h14"/></svg></span>
+      <span class="name">软件更新</span><span class="val">小猫屋</span><span class="chev">›</span>
+    </button>
+  </div>
+
+  <div class="group">
+    <button class="row" data-soon="API 配置" type="button">
+      <span class="ic blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 7h13M8 12h13M8 17h13"/><circle cx="4.5" cy="7" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="17" r="1" fill="currentColor"/></svg></span>
+      <span class="name">API 配置</span><span class="val">未配置</span><span class="chev">›</span>
+    </button>
+    <button class="row" data-soon="语音配置" type="button">
+      <span class="ic pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+      <span class="name">语音配置</span><span class="val">未配置</span><span class="chev">›</span>
+    </button>
+    <button class="row" data-soon="图像配置" type="button">
+      <span class="ic violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m5 17 5-4 3 2 3-3 3 3"/></svg></span>
+      <span class="name">图像配置</span><span class="val">未配置</span><span class="chev">›</span>
+    </button>
+  </div>
+
+  <div class="group">
+    <button class="row" data-toggle="notify" type="button">
+      <span class="ic pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15zM10 21a2.2 2.2 0 0 0 4 0"/></svg></span>
+      <span class="name">通知</span><span class="switch" data-sw="notify"></span>
+    </button>
+    <button class="row" data-toggle="sound" type="button">
+      <span class="ic orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4h3l5 4V6l-5 4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></span>
+      <span class="name">声音</span><span class="switch" data-sw="sound"></span>
+    </button>
+    <div class="row" style="cursor:default">
+      <span class="ic violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v4l3 2"/></svg></span>
+      <span class="name">使用时长</span><span class="val" id="usageVal">0 分钟</span>
+    </div>
+  </div>
+
+  <div class="group">
+    <button class="row" data-toggle="keepalive" type="button">
+      <span class="ic green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 3 5 13h5l-1 8 8-10h-5z"/></svg></span>
+      <span class="name">后台保活</span><span class="val" id="keepVal">未开启</span><span class="switch" data-sw="keepalive"></span>
+    </button>
+  </div>
+
+  <div class="group-label">数据</div>
+  <div class="group">
+    <button class="row" id="exportBtn" type="button">
+      <span class="ic blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V4m0 0 4 4m-4-4L8 8M5 20h14"/></svg></span>
+      <span class="name">导出备份</span><span class="chev">›</span>
+    </button>
+    <button class="row" id="importBtn" type="button">
+      <span class="ic green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 20h14"/></svg></span>
+      <span class="name">导入备份</span><span class="chev">›</span>
+    </button>
+    <button class="row" id="resetLayout" type="button">
+      <span class="ic grey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10a8 8 0 1 1 2 6M4 16v-6h6"/></svg></span>
+      <span class="name">恢复桌面布局</span><span class="chev">›</span>
+    </button>
+  </div>
+
+  <div class="group">
+    <div class="row" style="cursor:default">
+      <span class="ic grey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg></span>
+      <span class="name">关于本机</span><span class="val">小猫屋</span>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" aria-hidden="true">
+  <h2>我的主页</h2>
+  <div class="edit-ava">
+    <span class="avatar" id="eAvatar"></span>
+    <button id="pickAvatar" type="button">更换头像</button>
+  </div>
+  <div class="field"><label for="eName">昵称</label><input id="eName" type="text" maxlength="24" placeholder="输入昵称"></div>
+  <div class="field"><label for="eSub">副标题</label><input id="eSub" type="text" maxlength="40" placeholder="一句话介绍自己"></div>
+  <div class="actions">
+    <button class="btn plain" id="cancelEdit" type="button">取消</button>
+    <button class="btn main" id="saveEdit" type="button">保存</button>
+  </div>
+  <button class="btn danger" id="resetProfile" type="button">恢复默认头像和昵称</button>
+</div>
+<input type="file" id="avatarFile" accept="image/*" hidden>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var CAT = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M10 20 8 8l11 7M38 20l2-12-11 7"/><circle cx="24" cy="27" r="14"/><circle cx="19" cy="26" r="1.2" fill="currentColor"/><circle cx="29" cy="26" r="1.2" fill="currentColor"/><path d="M22 31q2 2 4 0" stroke-linecap="round"/></svg>';
+  var toastT = null;
+  function toast(msg) {
+    var t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+  function lsGet(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { toast('存不下啦，换张小一点的图试试'); return false; } }
+
+  /* 主页卡：头像 + 昵称 + 副标题，存 maomao.profile */
+  var profile = lsGet('maomao.profile', {}) || {};
+  var draftAvatar = null;
+  function paintAvatar(el, url) { el.innerHTML = url ? '<img src="' + url + '" alt="">' : CAT; }
+  function paintProfile() {
+    paintAvatar($('pAvatar'), profile.avatar);
+    $('pName').textContent = profile.name || '未设置昵称';
+    $('pSub').textContent = profile.sub || '昵称 · 头像';
+  }
+  paintProfile();
+
+  function openSheet() {
+    draftAvatar = profile.avatar || null;
+    paintAvatar($('eAvatar'), draftAvatar);
+    $('eName').value = profile.name || '';
+    $('eSub').value = profile.sub || '';
+    $('scrim').classList.add('open'); $('sheet').classList.add('open');
+    $('sheet').setAttribute('aria-hidden', 'false');
+  }
+  function closeSheet() {
+    $('scrim').classList.remove('open'); $('sheet').classList.remove('open');
+    $('sheet').setAttribute('aria-hidden', 'true');
+  }
+  $('profileCard').addEventListener('click', openSheet);
+  $('scrim').addEventListener('click', closeSheet);
+  $('cancelEdit').addEventListener('click', closeSheet);
+  $('pickAvatar').addEventListener('click', function () { $('avatarFile').click(); });
+  $('avatarFile').addEventListener('change', function () {
+    var f = this.files && this.files[0]; this.value = '';
+    if (!f) return;
+    var img = new Image(), url = URL.createObjectURL(f);
+    img.onload = function () {
+      var side = Math.min(img.width, img.height), cv = document.createElement('canvas');
+      cv.width = cv.height = 256;
+      cv.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 256, 256);
+      URL.revokeObjectURL(url);
+      draftAvatar = cv.toDataURL('image/jpeg', 0.85);
+      paintAvatar($('eAvatar'), draftAvatar);
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); toast('这张图读不出来，换一张试试'); };
+    img.src = url;
+  });
+  $('saveEdit').addEventListener('click', function () {
+    profile = { name: $('eName').value.trim(), sub: $('eSub').value.trim(), avatar: draftAvatar || '' };
+    if (!lsSet('maomao.profile', profile)) return;
+    paintProfile(); closeSheet(); toast('主页保存好啦');
+  });
+  $('resetProfile').addEventListener('click', function () {
+    profile = {}; draftAvatar = null;
+    try { localStorage.removeItem('maomao.profile'); } catch (e) {}
+    paintProfile(); closeSheet(); toast('已经恢复默认啦');
+  });
+
+  /* 系统开关，存 maomao.sys */
+  var sys = lsGet('maomao.sys', {}) || {};
+  function paintSys() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-sw]'), function (sw) {
+      sw.classList.toggle('on', !!sys[sw.dataset.sw]);
+    });
+    $('keepVal').textContent = sys.keepalive ? '已开启' : '未开启';
+  }
+  paintSys();
+  Array.prototype.forEach.call(document.querySelectorAll('[data-toggle]'), function (row) {
+    row.addEventListener('click', function () {
+      var k = row.dataset.toggle;
+      sys[k] = !sys[k]; lsSet('maomao.sys', sys); paintSys();
+      if (k === 'notify' && sys[k] && window.Notification && Notification.permission === 'default') {
+        Notification.requestPermission().catch(function () {});
+      }
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-soon]'), function (row) {
+    row.addEventListener('click', function () { toast(row.dataset.soon + '还没接，先占个位置'); });
+  });
+
+  /* 使用时长：桌面那边累计在 maomao.usageMs */
+  var mins = Math.round((+localStorage.getItem('maomao.usageMs') || 0) / 60000);
+  $('usageVal').textContent = mins < 60 ? mins + ' 分钟' : Math.floor(mins / 60) + ' 小时 ' + (mins % 60) + ' 分';
+
+  /* 数据：导出 / 导入 / 恢复布局 */
+  $('exportBtn').addEventListener('click', function () {
+    var data = {};
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && k.indexOf('maomao.') === 0) data[k] = localStorage.getItem(k);
+    }
+    var blob = new Blob([JSON.stringify({ app: 'maomao-desktop', exportedAt: new Date().toISOString(), data: data }, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = '小猫屋备份.json'; a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    toast('备份导出好啦');
+  });
+  $('importBtn').addEventListener('click', function () { $('importFile').click(); });
+  $('importFile').addEventListener('change', function () {
+    var f = this.files && this.files[0]; this.value = '';
+    if (!f) return;
+    f.text().then(function (text) {
+      var obj = JSON.parse(text), data = obj && obj.data;
+      if (!data || typeof data !== 'object') throw new Error('bad');
+      Object.keys(data).forEach(function (k) {
+        if (k.indexOf('maomao.') === 0 && typeof data[k] === 'string') localStorage.setItem(k, data[k]);
+      });
+      profile = lsGet('maomao.profile', {}) || {}; paintProfile();
+      sys = lsGet('maomao.sys', {}) || {}; paintSys();
+      toast('备份导入好啦，回到桌面刷新一下');
+    }).catch(function () { toast('这个备份文件读不出来'); });
+  });
+  $('resetLayout').addEventListener('click', function () {
+    try {
+      localStorage.removeItem('maomao.layout');
+      localStorage.removeItem('maomao.dockApps');
+    } catch (e) {}
+    toast('桌面布局恢复默认啦，回到桌面刷新一下');
+  });
+
+  $('back').addEventListener('click', function () {
+    if (window.parent !== window) history.back();
+    else location.href = '../';
+  });
+  window.settingsBack = function () {
+    if ($('sheet').classList.contains('open')) { closeSheet(); return true; }
+    return false;
+  };
+})();
+</script>
+</body>
+</html>

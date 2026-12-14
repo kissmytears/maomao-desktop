@@ -914,6 +914,7 @@
         if (name === '夜航船') { openFerry(); return; }
         if (name === '日历') { openCal(); return; }
         if (name === '外观') { openLook(); return; }
+        if (name === '设置') { openSettings(); return; }
         show('<div class="tile">' + art(icon) + '</div><h2>' + name + '</h2>' +
           '<p>这间房还没搬进来，先占个位置</p>' +
           '<div class="row"><button class="btn main" id="sheetClose" type="button">回桌面</button></div>');
@@ -1046,6 +1047,32 @@
         history.pushState({ lk: 1 }, '');
         requestAnimationFrame(function () { lookRoom.classList.add('open'); });
       }
+
+      /* ---------- 设置：系统设置，顶上是宝宝的主页卡，放在 settings/ ---------- */
+      var settingsRoom = null;
+      window.addEventListener('popstate', function () {
+        if (!settingsRoom || !settingsRoom.classList.contains('open')) return;
+        try { var sw = settingsRoom.querySelector('iframe').contentWindow; if (sw.settingsBack && sw.settingsBack()) { history.pushState({ st: 1 }, ''); return; } } catch (e) {}
+        settingsRoom.classList.remove('open');
+      });
+      function openSettings() {
+        if (!settingsRoom) {
+          settingsRoom = document.createElement('div');
+          settingsRoom.className = 'lt-room lk-room';
+          settingsRoom.innerHTML = '<iframe src="settings/index.html" title="设置"></iframe>';
+          document.body.appendChild(settingsRoom);
+          var sf = settingsRoom.querySelector('iframe');
+          sf.addEventListener('load', function () { try { ltSwipe(sf.contentDocument); } catch (e) {} });
+          ltSwipe(settingsRoom);
+        }
+        history.pushState({ st: 1 }, '');
+        requestAnimationFrame(function () { settingsRoom.classList.add('open'); });
+      }
+      /* 使用时长：桌面开着就慢慢累计，设置页里看 */
+      setInterval(function () {
+        if (document.hidden) return;
+        try { localStorage.setItem('maomao.usageMs', String((+localStorage.getItem('maomao.usageMs') || 0) + 30000)); } catch (e) {}
+      }, 30000);
 
       /* ---------- 小组件库 ---------- */
       var wgRoom = null;
