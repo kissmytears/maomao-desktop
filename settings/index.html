@@ -383,18 +383,20 @@
       <label class="ed-row"><span class="ed-k">用户ID<i class="en">User ID</i></span><span class="at">@</span><input id="eName" maxlength="24" placeholder="念念有词"></label>
       <label class="ed-row"><span class="ed-k">想被叫作<i class="en">Call me</i></span><input id="acCall" maxlength="40" placeholder="小宝、宝宝"></label>
     </div>
-    <p class="ac-note">名字和想被叫作会告诉 AI，用户ID 是聊天页显示的，像微信号。想被叫作可以写好几个，用顿号隔开。</p>
+    <p class="ac-note">名字和想被叫作会告诉 AI，用户ID 是聊天页显示的。想被叫作可以写好几个，用顿号隔开。</p>
 
     <div class="api-card">
-      <label class="ed-row"><span class="ed-k">性别<i class="en">Gender</i></span><input id="acGender" maxlength="8" placeholder="不填也行"></label>
       <label class="ed-row"><span class="ed-k">生日<i class="en">Birthday</i></span><input id="acBirth" type="date"></label>
-      <label class="ed-row"><span class="ed-k">所在城市<i class="en">City</i></span><input id="acCity" maxlength="20" placeholder="天气和时间跟着它"></label>
       <label class="ed-row"><span class="ed-k">MBTI<i class="en">Type</i></span><input id="acMbti" maxlength="6" autocapitalize="characters" placeholder="比如 INFP"></label>
-      <label class="ed-row"><span class="ed-k">一句话<i class="en">Bio</i></span><input id="eSub" maxlength="40" placeholder="一句话介绍自己"></label>
+      <label class="ed-row"><span class="ed-k">所在城市<i class="en">City</i></span><input id="acCity" maxlength="20" placeholder="天气和时间跟着它"></label>
+      <label class="ed-row"><span class="ed-k">个人签名<i class="en">Signature</i></span><input id="eSub" maxlength="40" placeholder="写点什么"></label>
     </div>
 
     <div class="ac-label">关于我<i class="en">About me</i></div>
-    <div class="api-card ac-notes"><textarea id="acNotes" rows="5" placeholder="喜欢什么、讨厌什么、最近在忙什么……角色会记着"></textarea></div>
+    <div class="api-card ac-notes"><textarea id="acNotes" rows="5" placeholder="你是谁、在做什么、喜欢和讨厌什么、最近在忙什么……"></textarea></div>
+    <div class="ac-label">希望 AI 怎么对你<i class="en">How to treat me</i></div>
+    <div class="api-card ac-notes"><textarea id="acTreat" rows="5" placeholder="说话的语气、要不要撒娇、回复长短、哪些话题别提……"></textarea></div>
+    <p class="ac-note">这两段和名字、想被叫作会一起发给 AI，每次聊天都带着。签名、生日这些只在小猫屋里显示。</p>
 
     <button class="ed-del" id="resetProfile" type="button">恢复默认头像和资料</button>
   </div>
@@ -614,7 +616,7 @@
   /* 我的账号：存 maomao.profile（name 是昵称，别的 App 读它） */
   var profile = lsGet('maomao.profile', {}) || {};
   function paintAvatar(el, url) { el.innerHTML = url ? '<img src="' + url + '" alt="">' : CAT; }
-  var AC = { acReal: 'real', eName: 'name', acCall: 'call', acGender: 'gender', acBirth: 'birthday', acCity: 'city', acMbti: 'mbti', eSub: 'sub', acNotes: 'notes' };
+  var AC = { acReal: 'real', eName: 'name', acCall: 'call', acBirth: 'birthday', acCity: 'city', acMbti: 'mbti', eSub: 'sub', acNotes: 'notes', acTreat: 'treat' };
   function paintProfile() {
     paintAvatar($('pAvatar'), profile.avatar); paintAvatar($('eAvatar'), profile.avatar);
     var title = profile.real || (profile.name ? '@' + profile.name : '还没填名字');
@@ -624,7 +626,8 @@
     if (profile.real) L.push('用户名字：' + profile.real);
     if (profile.name) L.push('用户ID：@' + profile.name);
     if (profile.call) L.push('想被叫作：' + profile.call);
-    [['gender', '性别'], ['birthday', '生日'], ['city', '所在城市'], ['mbti', 'MBTI'], ['sub', '一句话'], ['notes', '关于用户']].forEach(function (x) { if (profile[x[0]]) L.push(x[1] + '：' + profile[x[0]]); });
+    if (profile.notes) L.push('关于用户：\n' + profile.notes);
+    if (profile.treat) L.push('用户希望你这样对待用户：\n' + profile.treat);
     profile.aiText = L.join('\n');
     var miss = ['avatar', 'name', 'call', 'birthday', 'city'].filter(function (k) { return !profile[k]; }).length;
     $('acctTipText').textContent = miss ? '资料还差 ' + miss + ' 项没填' : '资料都填好啦';
