@@ -754,7 +754,12 @@ textarea{min-height:280px;padding:22px;line-height:1.7}
     reading: 'novel', xiaohongshu: 'moments', story: 'door', checkphone: 'phone', worldbuilder: 'globe', resource_hub: 'box',
     appmarket: 'widgets', game: 'paw', interview_magazine: 'letter', shopping: 'usage', cocreate: 'photo', mapmode: 'windows',
     vnmode: 'ferry', dwelling: 'heart' };
-  function urlToData(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(readFile); }
+  function urlToData(u, tries) {
+    return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(readFile).catch(function (e) {
+      if ((tries || 0) >= 2) throw e;
+      return new Promise(function (res) { setTimeout(res, 600); }).then(function () { return urlToData(u, (tries || 0) + 1); });
+    });
+  }
   function applyTheme(t) {
     toast('正在换' + t.name + '…');
     return fetch(t.dir + 'manifest.json').then(function (r) { return r.json(); }).then(function (m) {
@@ -765,20 +770,25 @@ textarea{min-height:280px;padding:22px;line-height:1.7}
       var ids = Object.keys(want).map(function (k) { return want[k]; });
       if (tp.wallpaperAssetId && path[tp.wallpaperAssetId]) ids.push(tp.wallpaperAssetId);
       if (tp.dockSkinAssetId && path[tp.dockSkinAssetId]) ids.push(tp.dockSkinAssetId);
-      var local = {};
+      var local = {}, failed = 0;
       return Promise.all(ids.filter(function (v, i) { return ids.indexOf(v) === i; }).map(function (id) {
         var nid = 'th-' + t.id + '-' + id.slice(-8);
-        return urlToData(t.dir + path[id]).then(function (d) { return S.put(nid, d); }).then(function () { local[id] = nid; });
+        return urlToData(t.dir + path[id]).then(function (d) { return S.put(nid, d); }).then(function () { local[id] = nid; })
+          .catch(function () { failed++; });
       })).then(function () {
+        if (!Object.keys(local).length) throw new Error('no-assets');
         var p = PRESETS.filter(function (x) { return x.id === t.preset; })[0];
         if (p) { cfg.preset = p.id; cfg.palette = p.p ? S.clone(p.p) : null; }
-        cfg.icons = {}; Object.keys(want).forEach(function (k) { cfg.icons[k] = local[want[k]]; });
+        var next = {};
+        Object.keys(want).forEach(function (k) { next[k] = local[want[k]] || cfg.icons[k]; if (!next[k]) delete next[k]; });
+        cfg.icons = next;
         var w = local[tp.wallpaperAssetId];
         if (w) { if (cfg.wallLib.indexOf(w) < 0) cfg.wallLib.push(w); cfg.wallNames = cfg.wallNames || {}; cfg.wallNames[w] = t.name; cfg.wall = { id: w, blur: tp.wallpaperBlur || 0, dim: 0, opacity: tp.wallpaperOpacity == null ? 1 : tp.wallpaperOpacity }; }
         cfg.dock.id = local[tp.dockSkinAssetId] || null;
         cfg.colors = {};
         cfg.theme = t.id;
-        save(); renderMain(); toast(t.name + ' 换好啦');
+        save(); renderMain();
+        toast(failed ? t.name + ' 换好啦，有 ' + failed + ' 张没下下来，再点一次补齐' : t.name + ' 换好啦');
       });
     }).catch(function () { toast('没换成，网络不太好，再点一次'); });
   }
