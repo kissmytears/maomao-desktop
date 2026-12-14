@@ -335,7 +335,7 @@
   .cur-st i { width: 7px; height: 7px; border-radius: 50%; background: #34c759; box-shadow: 0 0 0 3px rgba(52,199,89,.15); }
   .cur-st em { font-style: normal; font-weight: 400; font-size: 11px; color: #a8a8ac; }
   .cur-st.off { color: #a2a2a6; } .cur-st.off i { background: #c7c7cc; box-shadow: none; }
-  .pv-h { font-size: 12.5px; color: #a2a2a6; font-weight: 500; padding: 14px 0 2px; border-top: 1px solid #eeeeef; letter-spacing: .04em; }
+  .pv-h { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: #a2a2a6; font-weight: 500; padding: 14px 0 2px; border-top: 1px solid #eeeeef; letter-spacing: .04em; }
   .pv-h i.en { font-style: normal; margin-left: 6px; font-size: 11px; }
   .m-row .ed-k { flex: 1; min-width: 0; font-weight: 500; font-size: 15px; overflow-wrap: anywhere; }
   .m-row .m-x { flex: none; border: 0; background: none; color: #b4b4b8; font-size: 18px; padding: 0 2px; cursor: pointer; }
@@ -436,12 +436,7 @@
       <div class="api-card-t">用途<i class="en">Usage</i></div>
       <button class="api-row" data-use="main" type="button"><span class="api-name">主API<span class="rsub">聊天、角色回复都用它</span></span><span class="val" data-use-val="main">默认</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button><button class="api-row" data-use="sub" type="button"><span class="api-name">副API<span class="rsub">朋友圈、论坛、外卖这类后台小任务</span></span><span class="val" data-use-val="sub">跟随主API</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button><button class="api-row" data-use="memory" type="button"><span class="api-name">记忆<span class="rsub">传统记忆用它总结聊天</span></span><span class="val" data-use-val="memory">跟随主API</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button><button class="api-row" data-use="meet" type="button"><span class="api-name">见面<span class="rsub">见面模式的长文描写用</span></span><span class="val" data-use-val="meet">跟随主API</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button><button class="api-row" data-use="vision" type="button"><span class="api-name">识图<span class="rsub">看你发的图片</span></span><span class="val" data-use-val="vision">跟随主API</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button><button class="api-row" data-use="image" type="button"><span class="api-name">生图<span class="rsub">朋友圈配图、角色自拍</span></span><span class="val" data-use-val="image">未设置</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button><button class="api-row" data-use="voice" type="button"><span class="api-name">语音<span class="rsub">角色发语音</span></span><span class="val" data-use-val="voice">未设置</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button>
     </div>
-    <div class="api-card">
-      <div class="api-card-t">服务商<i class="en">Providers</i></div>
-      <div id="provList"></div>
-      <button class="api-row" id="provAdd" type="button"><span class="api-name" style="text-align:center;color:#555">＋ 添加服务商<i class="en" style="display:inline;margin-left:6px">Add</i></span></button>
-    </div>
-    <p class="api-note">先添加服务商、拉取模型，再给每个用途选一个模型。没选的用途跟着主API走，生图和语音要单独选。</p>
+    <p class="api-note">点进每个用途选套装里的模型、新建或编辑套装。没选的跟着主API走，生图和语音要单独选。</p>
   </div>
 
   <div class="page" id="pg-use">
@@ -462,18 +457,18 @@
       <div class="api-card-t">用哪个模型<i class="en">Model</i></div>
       <button class="api-row" id="useFollowRow" type="button">
         <span class="radio" id="useFollowRadio"></span>
-        <span class="api-name">跟随主API<span class="rsub">服务商、模型、参数都用主API的</span></span>
+        <span class="api-name">跟随主API<span class="rsub">套装、模型、参数都用主API的</span></span>
       </button>
       <div id="usePresets"></div>
       <div class="use-actions">
         <button id="useTest" type="button">测试连接</button>
-        <button id="useNew" type="button">＋ 添加服务商</button>
+        <button id="useNew" type="button">＋ 新建套装</button>
       </div>
     </div>
     <div class="api-card" id="useParams">
       <div class="api-card-t">参数<i class="en">Params</i></div>
       <div class="ed-row ed-col"><div class="ed-line"><span class="ed-k">温度<i class="en">Temperature</i></span><b id="vTemp"></b></div><input type="range" id="edTemp" min="0" max="2" step="0.05"><span class="ed-tip">越高越放飞，越低越稳。聊天常用 0.8 到 1</span></div>
-      <div class="ed-row ed-col"><div class="ed-line"><span class="ed-k">核采样<i class="en">Top P</i></span><b id="vTopP"></b></div><input type="range" id="edTopP" min="0" max="1" step="0.01"><span class="ed-tip">一般不动，留 1 就好</span></div>
+      <div class="ed-row ed-col"><div class="ed-line"><span class="ed-k">取词范围<i class="en">Top P</i></span><b id="vTopP"></b></div><input type="range" id="edTopP" min="0" max="1" step="0.01"><span class="ed-tip">一般不动，留 1 就好</span></div>
       <label class="ed-row"><span class="ed-k">最大输出<i class="en">Max Tokens</i></span><input id="edMax" type="number" inputmode="numeric" placeholder="不限"><span class="ed-u">tokens</span></label>
       <label class="ed-row"><span class="ed-k">上下文<i class="en">Context</i></span><input id="edCtx" type="number" inputmode="numeric" placeholder="不限"><span class="ed-u">条消息</span></label>
       <button class="ed-row" id="edStreamRow" type="button"><span class="ed-k" style="flex:1">流式输出<i class="en">Stream</i><span class="rsub">一个字一个字蹦出来</span></span><span class="switch" id="edStream"></span></button>
@@ -481,21 +476,21 @@
   </div>
 
   <div class="page" id="pg-edit">
-    <div class="top"><button class="back" id="editBack" type="button"><svg viewBox="0 0 11 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 1.5 2 9.5l7.5 8"/></svg></button><h1 id="editTitle">添加服务商</h1></div>
-    <div class="stamp-sh"><div class="stamp"><div class="stamp-in"><div class="stamp-no"><span id="editNo">No.001</span><span>PROVIDER</span></div>
+    <div class="top"><button class="back" id="editBack" type="button"><svg viewBox="0 0 11 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 1.5 2 9.5l7.5 8"/></svg></button><h1 id="editTitle">新建套装</h1></div>
+    <div class="stamp-sh"><div class="stamp"><div class="stamp-in"><div class="stamp-no"><span id="editNo">No.001</span><span>PRESET</span></div>
       <svg class="stamp-cat" viewBox="5 2 60 60" fill="none" stroke="#7d7d82" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 25.5C19.6 22.4 19.2 18.2 20.4 13.6L21.6 8.2C24 10.4 25.6 11.9 26.8 13C28.6 12.2 30.8 11.9 32.6 12.3L36.2 8.9C37 12.4 37.2 15.6 36.8 18.6C36.4 22.6 34.6 25.6 32.2 27.3C37.6 29.4 42.6 34.4 43.9 41.2C45 47 42.4 52.6 37.4 54.6C34.6 55.6 30 55.8 26.2 55.6C22.8 55.4 21.4 54 21.6 51.4C22 46.6 23.6 41.8 24.8 37.6C25.4 35.2 25 32.8 23.8 30.6C23 29 22.2 27.4 21.5 25.5Z"/>
 <path d="M30.4 55.4C30.2 50.6 29.8 46.8 28.6 43.6"/>
 <path d="M42.6 50.6C47.4 51.6 51.8 50 53.4 46.4C54.6 43.6 53.4 40.8 50.8 40.6"/>
 <path d="M25.4 19.6C26 20.2 26.8 20.2 27.4 19.6"/>
 <path d="M31.2 19.4C31.8 20 32.6 20 33.2 19.4"/>
 <path d="M28.8 22.6L29.4 23.2L30 22.6"/></svg>
-      <div class="stamp-title" id="editStampTitle">新服务商</div>
+      <div class="stamp-title" id="editStampTitle">新套装</div>
       <div class="stamp-sub" id="editStampSub">还没拉取模型</div>
     </div></div></div>
 
     <div class="api-card">
       <div class="api-card-t">连接<i class="en">Basic</i></div>
-      <label class="ed-row"><span class="ed-k">名字<i class="en">Name</i></span><input id="edName" maxlength="24" placeholder="比如 DeepSeek"></label>
+      <label class="ed-row"><span class="ed-k">名字<i class="en">Name</i></span><input id="edName" maxlength="24" placeholder="比如 主线路"></label>
       <div class="ed-row ed-col"><span class="ed-k">服务商<i class="en">Provider</i></span>
         <div class="chips" id="edProv"></div></div>
       <label class="ed-row"><span class="ed-k">地址<i class="en">Base URL</i></span><input id="edBase" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://api.deepseek.com"></label>
@@ -516,7 +511,7 @@
       <button class="ed-btn ghost" id="edTest" type="button">测试连接</button>
       <button class="ed-btn dark" id="edSave" type="button">保存</button>
     </div>
-    <button class="ed-del" id="edDel" type="button">删除这个服务商</button>
+    <button class="ed-del" id="edDel" type="button">删除这个套装</button>
   </div>
   <div class="page" id="pg-data">
     <div class="top"><button class="back" data-back type="button"><svg viewBox="0 0 11 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 1.5 2 9.5l7.5 8"/></svg>设置</button><h1>数据管理</h1></div>
@@ -972,25 +967,22 @@
   }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var CH = '<span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span>';
-  function renderProvList() {
+  function renderProvList() { if (!$('provList')) return;
     $('provList').innerHTML = provs.map(function (pv) {
       return '<button class="api-row" type="button" data-pv="' + pv.id + '"><span class="api-name">' + esc(pv.name || '未命名') +
         '<span class="rsub">' + (pv.models.length ? pv.models.length + ' 个模型' : '还没有模型') + (pv.key ? '' : ' · 还没填 Key') + '</span></span>' + CH + '</button>';
     }).join('');
   }
-  renderProvList();
-  $('provList').addEventListener('click', function (e) { var r = e.target.closest('[data-pv]'); if (r) { editFrom = 'api'; openEditor(r.dataset.pv); } });
-  $('provAdd').addEventListener('click', function () { editFrom = 'api'; openEditor(null); });
 
   function renderPresets() {
     var cur = apiCfg[curUse]; var box = $('usePresets');
-    var list = provs.filter(function (pv) { return pv.models.length; });
-    if (!list.length) { box.innerHTML = '<div class="api-row" style="cursor:default"><span class="api-name" style="text-align:center;font-weight:400;color:#a3a09b;font-size:14.5px">还没有模型，先添加一个服务商</span></div>'; }
+    var list = provs;
+    if (!list.length) { box.innerHTML = '<div class="api-row" style="cursor:default"><span class="api-name" style="text-align:center;font-weight:400;color:#a3a09b;font-size:14.5px">还没有套装，点下面新建一个</span></div>'; }
     else box.innerHTML = list.map(function (pv) {
-      return '<div class="pv-h">' + esc(pv.name || '未命名') + (pv.key ? '' : '<i class="en">还没填 Key</i>') + '</div>' + pv.models.map(function (m) {
+      return '<div class="pv-h"><span>' + esc(pv.name || '未命名') + (pv.key ? '' : '<i class="en">还没填 Key</i>') + '</span><button class="pr-edit" type="button" data-edit="' + pv.id + '">编辑</button></div>' + pv.models.map(function (m) {
         var on = cur && cur.pid === pv.id && cur.model === m;
         return '<div class="api-row pr-row" data-pid="' + pv.id + '" data-m="' + esc(m) + '"><span class="radio' + (on ? ' on' : '') + '"></span><span class="api-name">' + esc(m) + '</span></div>';
-      }).join('');
+      }).join('') + (pv.models.length ? '' : '<div class="api-row" style="cursor:default"><span class="api-name" style="font-weight:400;color:#a3a09b;font-size:14px">还没开模型，点编辑去拉取</span></div>');
     }).join('');
     var p = apiCfg[curUse];
     $('useParams').classList.toggle('hide', !p);
@@ -1001,6 +993,7 @@
     }
   }
   $('usePresets').addEventListener('click', function (e) {
+    var ed = e.target.closest('[data-edit]'); if (ed) { editFrom = 'use'; openEditor(ed.dataset.edit); return; }
     var row = e.target.closest('[data-pid]'); if (!row) return;
     var pv = pvById(row.dataset.pid); if (!pv) return;
     var prev = apiCfg[curUse] || apiCfg.main || {};
@@ -1036,7 +1029,7 @@
     }).join('');
   }
   function paintEditStamp() {
-    $('editStampTitle').textContent = $('edName').value.trim() || '新服务商';
+    $('editStampTitle').textContent = $('edName').value.trim() || '新套装';
     $('editStampSub').textContent = (edOn.length ? '开了 ' + edOn.length + ' 个模型' : '还没拉取模型') + ($('edKey').value.trim() ? ' · Key 已填' : '');
   }
   function paintModels() {
@@ -1051,7 +1044,7 @@
   function openEditor(id) {
     editId = id || null;
     var pv = id ? pvById(id) : null;
-    $('editTitle').textContent = pv ? '编辑服务商' : '添加服务商';
+    $('editTitle').textContent = pv ? '编辑套装' : '新建套装';
     $('editNo').textContent = 'No.' + String(pv ? provs.indexOf(pv) + 1 : provs.length + 1).padStart(3, '0');
     $('edName').value = pv ? pv.name : ''; $('edBase').value = pv ? pv.base : ''; $('edKey').value = pv ? pv.key : '';
     $('edKey').type = 'password'; $('edEye').textContent = '显示'; $('edModel').value = ''; $('edFind').value = '';
@@ -1114,7 +1107,7 @@
     renderProvList(); paintApi(); leaveEditor(); toast('保存好啦');
   });
   $('edDel').addEventListener('click', function () {
-    if (!editId || !confirm('删掉这个服务商？用它的用途会改回跟随主API')) return;
+    if (!editId || !confirm('删掉这个套装？用它的用途会改回跟随主API')) return;
     provs = provs.filter(function (x) { return x.id !== editId; }); saveProvs();
     Object.keys(apiCfg).forEach(function (k) { if (apiCfg[k] && apiCfg[k].pid === editId) delete apiCfg[k]; });
     lsSet('maomao.api', apiCfg); renderProvList(); paintApi(); leaveEditor(); toast('删掉啦');
