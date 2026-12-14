@@ -151,7 +151,7 @@
       /* 图标不再歪着放，排整齐 */
       .app:active .tile { transform: scale(0.9) rotate(0); }
       .app .label {
-        font-size: max(11px, calc(var(--icon) * 0.19));
+        font-size: max(9.5px, calc(var(--icon) * 0.165));
         line-height: 1.2;
         letter-spacing: 0.02em;
         color: var(--ink-soft);
@@ -161,8 +161,8 @@
       }
       /* 整理桌面：抖动、减号、拖起来的影子 */
       @keyframes jig { 0% { transform: rotate(-1.8deg); } 50% { transform: rotate(1.8deg); } 100% { transform: rotate(-1.8deg); } }
-      .editing #track .app .tile, .editing #track .dw .wg { animation: jig 0.3s ease-in-out infinite; }
-      .editing #track .app:nth-child(2n) .tile, .editing #track .dw:nth-child(2n) .wg { animation-delay: -0.15s; }
+      .editing #track .app .tile, .editing #track .dw .wg, .editing #dock .app .tile { animation: jig 0.3s ease-in-out infinite; }
+      .editing #track .app:nth-child(2n) .tile, .editing #track .dw:nth-child(2n) .wg, .editing #dock .app:nth-child(2n) .tile { animation-delay: -0.15s; }
       .dw { position: relative; }
       .dw-del { display: none; position: absolute; top: 0; left: 0; z-index: 3; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%;
         background: rgba(110, 96, 102, 0.88); color: #fff; font: 600 18px/24px var(--sans); cursor: pointer; }
@@ -170,7 +170,7 @@
       .drag-src { opacity: 0.25; }
       .drag-ghost { position: fixed; z-index: 60; pointer-events: none; margin: 0; transform: scale(1.08); opacity: 0.95; }
       .drag-ghost .tile, .drag-ghost .wg { animation: none !important; }
-      .editing #track, #track .app, #track .dw { touch-action: none; -webkit-touch-callout: none; }
+      .editing #track, #track .app, #track .dw, #dock .app { touch-action: none; -webkit-touch-callout: none; }
       /* ---------- 小组件库：点「小组件」打开，五个小组件排在里面 ---------- */
       .lt-room.mm-room { background: #fbeff3; }
       .lt-room.ft-room { background: #1b2233; }
@@ -402,7 +402,7 @@
         box-shadow: 0 4px 10px rgba(196, 145, 160, 0.16), inset 0 2px 8px rgba(255,255,255,.9);
       }
       .dock .app:active .tile { transform: scale(0.9); }
-      .dock .app .label { font-size: max(10.5px, calc(var(--icon) * 0.165)); line-height: 1.2; letter-spacing: 0.12em; }
+      .dock .app .label { font-size: max(9px, calc(var(--icon) * 0.15)); line-height: 1.2; letter-spacing: 0.06em; }
 
       /* ---------- 点开的小房间 ---------- */
       .scrim {
@@ -763,11 +763,30 @@
         if (def && okSpot(def[0], def[1], def[2], sz[0], sz[1])) return putAt(el, def[0], def[1], def[2]);
         var f = findSpot(sz[0], sz[1]); putAt(el, f[0], f[1], f[2]);
       }
+      /* Dock 里的应用也能挪：长按进整理后，Dock 内换序、拖上桌面、桌面拖下来都行，存 maomao.dockApps */
+      var DOCK_DEFAULT = [['聊天', 'chat'], ['记忆', 'moon'], ['日记', 'diary'], ['设置', 'gear']];
+      var APP_ICON = {};
+      PAGES_DATA.forEach(function (items) { items.forEach(function (it) { APP_ICON[it[0]] = it[1]; }); });
+      DOCK_DEFAULT.forEach(function (it) { APP_ICON[it[0]] = it[1]; });
+      var dockNames = DOCK_DEFAULT.map(function (it) { return it[0]; });
+      try {
+        var savedDock = JSON.parse(localStorage.getItem('maomao.dockApps') || 'null');
+        if (Array.isArray(savedDock)) {
+          dockNames = savedDock.filter(function (n, i) { return APP_ICON[n] && savedDock.indexOf(n) === i; }).slice(0, 4);
+        }
+      } catch (e) {}
+      var appEls = {};
+      function appEl(name) { if (!appEls[name]) appEls[name] = app(name, APP_ICON[name]); return appEls[name]; }
       pageOcc(PAGES_DATA.length - 1);
-      /* 存过位置的先放，免得被默认位置占掉 */
+      /* 存过位置的先放，免得被默认位置占掉；在 Dock 里的不放桌面 */
       var queue = [];
       PAGES_DATA.forEach(function (items, pi) {
-        items.forEach(function (it, i) { queue.push([app(it[0], it[1]), [pi, Math.floor(i / 4), i % 4]]); });
+        items.forEach(function (it, i) {
+          if (dockNames.indexOf(it[0]) < 0) queue.push([appEl(it[0]), [pi, Math.floor(i / 4), i % 4]]);
+        });
+      });
+      DOCK_DEFAULT.forEach(function (it) {
+        if (dockNames.indexOf(it[0]) < 0) queue.push([appEl(it[0]), null]);
       });
       deskW.forEach(function (k) { var el = document.createElement('div'); el.className = 'dw'; el.dataset.w = k; queue.push([el, null]); });
       lookW.forEach(function (w) {
@@ -781,9 +800,15 @@
 
       /* Dock：Mio 弯弯机那种宽白圆角条，四个小图均分，图标下面带小字名字 */
       var dock = document.getElementById('dock');
-      [['聊天', 'chat'], ['记忆', 'moon'], ['日记', 'diary'], ['设置', 'gear']].forEach(function (it) {
-        dock.appendChild(app(it[0], it[1]));
-      });
+      function renderDock() {
+        dockNames.forEach(function (name) {
+          var el = appEl(name);
+          el.style.gridColumn = ''; el.style.gridRow = '';
+          delete el.dataset.p; delete el.dataset.r; delete el.dataset.c;
+          dock.appendChild(el);
+        });
+      }
+      renderDock();
 
       /* ---------- 整页滑动翻页 ---------- */
       var viewport = document.getElementById('viewport');
@@ -1298,6 +1323,7 @@
         Array.prototype.forEach.call(track.querySelectorAll('.app, .dw'), function (el) { L[keyOf(el)] = [+el.dataset.p, +el.dataset.r, +el.dataset.c]; });
         LAYOUT = L;
         localStorage.setItem('maomao.layout', JSON.stringify(L));
+        try { localStorage.setItem('maomao.dockApps', JSON.stringify(dockNames)); } catch (e) {}
         try {
           var lc = readLookCfg(), changed = false;
           (lc.widgets || []).forEach(function (w) {
@@ -1349,7 +1375,7 @@
       function moveItemDrag(x, y) {
         var d = itemDrag; if (!d) return;
         d.ghost.style.left = (x - d.ox) + 'px'; d.ghost.style.top = (y - d.oy) + 'px';
-        var vr = viewport.getBoundingClientRect(), side = x < vr.left + 26 ? -1 : x > vr.right - 26 ? 1 : 0;
+        var vr = viewport.getBoundingClientRect(), side = y > dock.getBoundingClientRect().top - 18 ? 0 : x < vr.left + 26 ? -1 : x > vr.right - 26 ? 1 : 0;
         if (side !== d.edge) { d.edge = side; clearTimeout(d.edgeT); d.edgeT = 0; }
         if (side && !d.edgeT) d.edgeT = setTimeout(function () {
           d.edgeT = 0;
@@ -1363,6 +1389,48 @@
         d.ghost.remove(); d.el.classList.remove('drag-src');
         var el = d.el, sz = sizeOf(el), cell = cellAt(x, y);
         var p = page, c = Math.max(0, Math.min(GRID_COLS - sz[0], cell[0] - d.gx)), r = Math.max(0, Math.min(GRID_ROWS - sz[1], cell[1] - d.gy));
+        /* Dock 拖放：Dock 内换序 / 桌面拖进 Dock（满了就和那格换）/ Dock 拖上桌面（占着就换下来） */
+        if (el.classList.contains('app')) {
+          var name = el.dataset.app, dockIdx = dockNames.indexOf(name), fromDock = dockIdx >= 0;
+          var dr = dock.getBoundingClientRect();
+          var overDock = x >= dr.left - 8 && x <= dr.right + 8 && y >= dr.top - 18 && y <= dr.bottom + 18;
+          if (overDock) {
+            var idx = Math.max(0, Math.min(3, Math.floor((x - dr.left) / dr.width * 4)));
+            if (fromDock) {
+              if (idx !== dockIdx) { dockNames.splice(dockIdx, 1); dockNames.splice(Math.min(idx, dockNames.length), 0, name); renderDock(); saveLayout(); }
+              return;
+            }
+            var op0 = +el.dataset.p, or0 = +el.dataset.r, oc0 = +el.dataset.c;
+            mark(op0, or0, oc0, 1, 1, false);
+            if (dockNames.length < 4) {
+              dockNames.splice(Math.min(idx, dockNames.length), 0, name);
+              renderDock(); saveLayout(); return;
+            }
+            var swapName = dockNames[idx]; dockNames[idx] = name;
+            renderDock(); putAt(appEl(swapName), op0, or0, oc0); saveLayout(); return;
+          }
+          if (fromDock) {
+            var occEls = Array.prototype.filter.call(track.children[p].querySelectorAll('.app, .dw'), function (a) {
+              var as = sizeOf(a);
+              return +a.dataset.r <= r && +a.dataset.r + as[1] > r && +a.dataset.c <= c && +a.dataset.c + as[0] > c;
+            });
+            dockNames.splice(dockIdx, 1);
+            if (!occEls.length) { renderDock(); putAt(el, p, r, c); }
+            else if (occEls.length === 1 && occEls[0].classList.contains('app')) {
+              var occEl = occEls[0];
+              mark(p, +occEl.dataset.r, +occEl.dataset.c, 1, 1, false);
+              dockNames.splice(dockIdx, 0, occEl.dataset.app);
+              renderDock(); putAt(el, p, r, c);
+            } else {
+              renderDock();
+              var f = findSpot(1, 1); putAt(el, f[0], f[1], f[2]);
+              pageEls = Array.prototype.slice.call(track.children);
+              while (dots.length < track.children.length) addDot(dots.length);
+              PAGES = track.children.length; paintDots();
+            }
+            saveLayout(); return;
+          }
+        }
         var op = +el.dataset.p, or = +el.dataset.r, oc = +el.dataset.c;
         if (p === op && r === or && c === oc) return;
         mark(op, or, oc, sz[0], sz[1], false);
@@ -1389,7 +1457,8 @@
       }
       (function () {
         var t = null, sx = 0, sy = 0, target = null, pid = null;
-        track.addEventListener('pointerdown', function (e) {
+        [track, dock].forEach(function (root) {
+        root.addEventListener('pointerdown', function (e) {
           if (e.target.closest('.dw-del')) return;
           var el = e.target.closest('.app, .dw'); if (!el) return;
           target = el; sx = e.clientX; sy = e.clientY; pid = e.pointerId;
@@ -1397,6 +1466,8 @@
           if (editing) { holdPending = true; return; }
           holdPending = true;
           t = setTimeout(function () { t = null; enterEdit(); lpFired = true; suppressClick = true; setTimeout(function () { suppressClick = false; }, 600); }, 450);
+        });
+        root.addEventListener('contextmenu', function (e) { if (e.target.closest('.app, .dw')) e.preventDefault(); });
         });
         window.addEventListener('pointermove', function (e) {
           if (e.pointerId !== pid) return;
@@ -1416,13 +1487,12 @@
         }
         window.addEventListener('pointerup', up);
         window.addEventListener('pointercancel', up);
-        track.addEventListener('contextmenu', function (e) { if (e.target.closest('.app, .dw')) e.preventDefault(); });
       })();
       /* 点空白处停止抖动 */
       viewport.addEventListener('click', function (e) {
         if (editing && !suppressClick && !e.target.closest('.app, .dw')) { if (document.body.classList.contains('cust-open')) custClosePanel(); else exitEdit(); }
       });
-      document.getElementById('dock').addEventListener('click', function () { if (editing) exitEdit(); }, true);
+      dock.addEventListener('click', function (e) { if (editing && !e.target.closest('.app')) exitEdit(); });
       track.addEventListener('click', function (e) {
         var del = e.target.closest('.dw-del');
         if (del) {
