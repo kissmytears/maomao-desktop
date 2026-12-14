@@ -209,6 +209,12 @@
   .stamp-no { position: absolute; top: 10px; left: 14px; right: 14px; display: flex; justify-content: space-between;
     font-size: 11px; letter-spacing: .16em; color: #a8a8ac; font-family: "Helvetica Neue", Arial, sans-serif; }
   .tiny-world { text-align: center; margin: 30px 0 10px; font-family: Georgia, "Times New Roman", serif; font-size: 12px; letter-spacing: .22em; color: #bdbdc0; }
+
+  /* 卡片加一点柔和阴影 */
+  .profile, #pg-main .group, .page:not(#pg-main) .group, #pg-api .api-card, #pg-use .api-card {
+    box-shadow: 0 6px 20px rgba(0,0,0,.07), 0 1px 4px rgba(0,0,0,.04); }
+  #pg-api .stamp, #pg-use .stamp { filter: none; }
+  .stamp-sh { filter: drop-shadow(0 4px 10px rgba(0,0,0,.10)) drop-shadow(0 1px 2px rgba(0,0,0,.05)); }
 </style>
 </head>
 <body>
@@ -248,7 +254,7 @@
 
   <div class="page" id="pg-api">
     <div class="top"><button class="back" data-back type="button"><svg viewBox="0 0 11 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 1.5 2 9.5l7.5 8"/></svg>设置</button><h1>API设置</h1></div>
-    <div class="stamp">
+    <div class="stamp-sh"><div class="stamp">
       <div class="stamp-in"><div class="stamp-no"><span>No.000</span><span>API</span></div>
         <svg class="stamp-cat" viewBox="5 2 60 60" fill="none" stroke="#7d7d82" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 25.5C19.6 22.4 19.2 18.2 20.4 13.6L21.6 8.2C24 10.4 25.6 11.9 26.8 13C28.6 12.2 30.8 11.9 32.6 12.3L36.2 8.9C37 12.4 37.2 15.6 36.8 18.6C36.4 22.6 34.6 25.6 32.2 27.3C37.6 29.4 42.6 34.4 43.9 41.2C45 47 42.4 52.6 37.4 54.6C34.6 55.6 30 55.8 26.2 55.6C22.8 55.4 21.4 54 21.6 51.4C22 46.6 23.6 41.8 24.8 37.6C25.4 35.2 25 32.8 23.8 30.6C23 29 22.2 27.4 21.5 25.5Z"/>
 <path d="M30.4 55.4C30.2 50.6 29.8 46.8 28.6 43.6"/>
@@ -260,7 +266,7 @@
         <div class="stamp-sub" id="apiStampSub">默认 · 还没设置</div>
         <span class="stamp-pill" id="apiStampPill"><i></i>还没填 Key</span>
       </div>
-    </div>
+    </div></div>
     <div class="api-card">
       <div class="api-card-t"><span class="en-cap">USAGE</span>用途</div>
       <button class="api-row" data-use="main" type="button"><span class="api-name">主API<span class="rsub">聊天、角色回复都用它</span></span><span class="val" data-use-val="main">默认</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button><button class="api-row" data-use="sub" type="button"><span class="api-name">副API<span class="rsub">朋友圈、论坛、外卖这类后台小任务</span></span><span class="val" data-use-val="sub">跟随主API</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button><button class="api-row" data-use="memory" type="button"><span class="api-name">记忆<span class="rsub">传统记忆用它总结聊天</span></span><span class="val" data-use-val="memory">跟随主API</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button><button class="api-row" data-use="meet" type="button"><span class="api-name">见面<span class="rsub">见面模式的长文描写用</span></span><span class="val" data-use-val="meet">跟随主API</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button><button class="api-row" data-use="vision" type="button"><span class="api-name">识图<span class="rsub">看你发的图片</span></span><span class="val" data-use-val="vision">跟随主API</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button><button class="api-row" data-use="image" type="button"><span class="api-name">生图<span class="rsub">朋友圈配图、角色自拍</span></span><span class="val" data-use-val="image">未设置</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button><button class="api-row" data-use="voice" type="button"><span class="api-name">语音<span class="rsub">角色发语音</span></span><span class="val" data-use-val="voice">未设置</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button>
@@ -271,7 +277,7 @@
 
   <div class="page" id="pg-use">
     <div class="top"><button class="back" id="useBack" type="button"><svg viewBox="0 0 11 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 1.5 2 9.5l7.5 8"/></svg></button><h1 id="useTitle">主API</h1></div>
-    <div class="stamp"><div class="stamp-in"><div class="stamp-no"><span id="useNo">No.001</span><span id="useEn">MAIN</span></div>
+    <div class="stamp-sh"><div class="stamp"><div class="stamp-in"><div class="stamp-no"><span id="useNo">No.001</span><span id="useEn">MAIN</span></div>
       <svg class="stamp-cat" viewBox="5 2 60 60" fill="none" stroke="#7d7d82" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 25.5C19.6 22.4 19.2 18.2 20.4 13.6L21.6 8.2C24 10.4 25.6 11.9 26.8 13C28.6 12.2 30.8 11.9 32.6 12.3L36.2 8.9C37 12.4 37.2 15.6 36.8 18.6C36.4 22.6 34.6 25.6 32.2 27.3C37.6 29.4 42.6 34.4 43.9 41.2C45 47 42.4 52.6 37.4 54.6C34.6 55.6 30 55.8 26.2 55.6C22.8 55.4 21.4 54 21.6 51.4C22 46.6 23.6 41.8 24.8 37.6C25.4 35.2 25 32.8 23.8 30.6C23 29 22.2 27.4 21.5 25.5Z"/>
 <path d="M30.4 55.4C30.2 50.6 29.8 46.8 28.6 43.6"/>
 <path d="M42.6 50.6C47.4 51.6 51.8 50 53.4 46.4C54.6 43.6 53.4 40.8 50.8 40.6"/>
@@ -280,7 +286,7 @@
 <path d="M28.8 22.6L29.4 23.2L30 22.6"/></svg>
       <div class="stamp-title" id="useStampTitle">主API</div>
       <div class="stamp-sub" id="useStampSub">还没选套装</div>
-    </div></div>
+    </div></div></div>
     <p class="api-note" id="useDesc" style="margin:0 14px 18px"></p>
     <div class="use-tabs" id="useTabs" style="display:none"></div>
     <div class="api-card">
