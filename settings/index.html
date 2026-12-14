@@ -612,20 +612,20 @@
 <path d="M31.2 19.4C31.8 20 32.6 20 33.2 19.4"/>
 <path d="M28.8 22.6L29.4 23.2L30 22.6"/></svg>
       <div class="stamp-title">环境感知</div>
-      <div class="stamp-sub" id="envStampSub">让 AI 知道你的时间和天气</div>
+      <div class="stamp-sub" id="envStampSub">让他知道你的时间和天气</div>
     </div></div></div>
-    <p class="api-note" style="margin:0 14px 22px">打开以后，AI 回话前会知道现在几点、你在哪个城市、外面冷不冷，聊起来更自然。</p>
+    <p class="api-note" style="margin:0 14px 22px">打开以后，他回话前会知道现在几点、你在哪个城市、外面冷不冷，聊起来更自然。</p>
 
     <div class="kc">
       <div class="kc-h"><span class="kc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span class="kc-t">时间感知<i class="en">Time</i></span><span class="pill" id="envTimePill">ON</span></div>
-      <p class="kc-d">告诉 AI 现在的日期、星期和时段（凌晨、上午、下午、深夜）。</p>
+      <p class="kc-d">告诉他现在的日期、星期和时段（凌晨、上午、下午、深夜）。</p>
       <button class="kc-row" id="envTimeRow" type="button"><span class="kc-k">启用时间感知</span><span class="switch" id="envTimeSw"></span></button>
       <div class="kc-now" id="envNow"></div>
     </div>
 
     <div class="kc">
       <div class="kc-h"><span class="kc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span><span class="kc-t">地点与天气<i class="en">Place</i></span><span class="pill" id="envPlacePill">OFF</span></div>
-      <p class="kc-d">按城市拿实时天气，AI 会顺口关心你冷不冷、要不要带伞。只到城市，不用精确位置。</p>
+      <p class="kc-d">按城市拿实时天气，他会顺口关心你冷不冷、要不要带伞。只到城市，不用精确位置。</p>
       <button class="kc-row" id="envPlaceRow" type="button"><span class="kc-k">启用地点感知</span><span class="switch" id="envPlaceSw"></span></button>
       <div class="kc-fields">
         <label class="kc-f"><span class="kc-l">城市<i class="en">Region</i></span><input id="envCity" placeholder="比如 广州" maxlength="20"></label>
@@ -645,7 +645,7 @@
     </div>
 
     <div class="kc">
-      <div class="kc-h"><span class="kc-t kc-t0">AI 会看到<i class="en">Preview</i></span></div>
+      <div class="kc-h"><span class="kc-t kc-t0">他会看到<i class="en">Preview</i></span></div>
       <div class="kc-pre" id="envPreview"></div>
     </div>
   </div>
@@ -1193,7 +1193,9 @@
     function nowText() { var d = new Date(); return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + WD[d.getDay()] + ' ' + part(d.getHours()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
     var WC = { 0:'晴',1:'大致晴',2:'多云',3:'阴',45:'雾',48:'雾凇',51:'毛毛雨',53:'毛毛雨',55:'毛毛雨',56:'冻雨',57:'冻雨',61:'小雨',63:'中雨',65:'大雨',66:'冻雨',67:'冻雨',71:'小雪',73:'中雪',75:'大雪',77:'雪粒',80:'阵雨',81:'阵雨',82:'强阵雨',85:'阵雪',86:'阵雪',95:'雷雨',96:'雷雨冰雹',99:'雷雨冰雹' };
     function ago(t) { var m = Math.round((Date.now() - t) / 60000); return m < 1 ? '刚刚更新' : m < 60 ? m + '分钟前更新' : Math.round(m / 60) + '小时前更新'; }
+    function who() { var pf = lsGet('maomao.profile', {}) || {}; return pf.call || pf.real || pf.name || '你'; }
     function paint() {
+      if (!E.city) { var pf0 = lsGet('maomao.profile', {}) || {}; if (pf0.city) E.city = String(pf0.city).replace(/市$/, ''); }
       $('envTimeSw').classList.toggle('on', E.time); $('envTimePill').classList.toggle('on', E.time); $('envTimePill').textContent = E.time ? 'ON' : 'OFF';
       $('envPlaceSw').classList.toggle('on', E.place); $('envPlacePill').classList.toggle('on', E.place); $('envPlacePill').textContent = E.place ? 'ON' : 'OFF';
       $('envNow').textContent = '现在是 ' + nowText();
@@ -1208,12 +1210,13 @@
       f.innerHTML = '<i></i>' + (w ? esc(w.city) + ' · ' + (WC[w.code] || '') + ' · 体感' + Math.round(w.feel) + '°C · ' + ago(w.at) : (E.city ? '点右上角刷新拿天气' : '先填城市再刷新'));
       var lines = [];
       if (E.time) lines.push('现在是' + nowText() + '。');
-      if (E.place && E.city) lines.push('用户在' + E.city + (E.detail ? '（' + E.detail + '）' : '') + (w && w.city === E.city ? '，' + (WC[w.code] || '') + '，' + Math.round(w.temp) + '°C，体感' + Math.round(w.feel) + '°C。' : '。'));
+      if (E.place && E.city) lines.push(who() + '在' + E.city + (E.detail ? '（' + E.detail + '）' : '') + (w && w.city === E.city ? '，' + (WC[w.code] || '') + '，' + Math.round(w.temp) + '°C，体感' + Math.round(w.feel) + '°C。' : '。'));
       var pre = $('envPreview'); pre.classList.toggle('off', !lines.length);
-      pre.textContent = lines.length ? lines.join('\n') : '两个都关着，AI 什么也看不到';
+      pre.textContent = lines.length ? lines.join('\n') : '两个都关着，他什么也看不到';
       E.prompt = lines.join('\n'); sv();
       var mv = $('mEnvVal'); if (mv) mv.textContent = E.time || E.place ? '已开启' : '';
-      $('envStampSub').textContent = w && E.place ? w.city + ' · ' + (WC[w.code] || '') + ' ' + Math.round(w.temp) + '°' : '让 AI 知道你的时间和天气';
+      var d0 = new Date(), tm = WD[d0.getDay()] + ' ' + pad(d0.getHours()) + ':' + pad(d0.getMinutes());
+      $('envStampSub').textContent = w && E.place ? tm + ' · ' + w.city + ' ' + (WC[w.code] || '') + ' ' + Math.round(w.temp) + '°' : tm;
     }
     function refresh() {
       var c = (E.city || '').trim(); if (!c) { toast('先填城市'); return; }
@@ -1249,6 +1252,7 @@
       }, function () { toast('没拿到定位权限'); }, { timeout: 10000, maximumAge: 600000 });
     });
     paint(); setInterval(paint, 30000);
+    window.envPaint = paint;
     if (E.place && E.city && (!E.w || Date.now() - E.w.at > 30 * 60000)) refresh();
   })();
 
@@ -1256,6 +1260,7 @@
   var curPage = 'main';
   function goPage(name) {
     curPage = name;
+    if (name === 'env' && window.envPaint) window.envPaint();
     Array.prototype.forEach.call(document.querySelectorAll('.page'), function (p) {
       p.classList.toggle('in', p.id === 'pg-' + name);
     });
