@@ -486,10 +486,8 @@
       <div class="api-card-t">参数<i class="en">Params</i></div>
       <div class="ed-row ed-col"><div class="ed-line"><span class="ed-k">温度<i class="en">Temperature</i></span><b id="vTemp"></b></div><input type="range" id="edTemp" min="0" max="2" step="0.05"><span class="ed-tip">越高越放飞，越低越稳。聊天常用 0.8 到 1</span></div>
       <div class="ed-row ed-col"><div class="ed-line"><span class="ed-k">核采样<i class="en">Top P</i></span><b id="vTopP"></b></div><input type="range" id="edTopP" min="0" max="1" step="0.01"><span class="ed-tip">一般不动，留 1 就好</span></div>
-      <div class="ed-row ed-col"><div class="ed-line"><span class="ed-k">频率惩罚<i class="en">Frequency</i></span><b id="vFreq"></b></div><input type="range" id="edFreq" min="-2" max="2" step="0.1"><span class="ed-tip">调高一点能少说车轱辘话</span></div>
-      <div class="ed-row ed-col"><div class="ed-line"><span class="ed-k">存在惩罚<i class="en">Presence</i></span><b id="vPres"></b></div><input type="range" id="edPres" min="-2" max="2" step="0.1"><span class="ed-tip">调高一点更爱换新话题</span></div>
       <label class="ed-row"><span class="ed-k">最大输出<i class="en">Max Tokens</i></span><input id="edMax" type="number" inputmode="numeric" placeholder="不限"><span class="ed-u">tokens</span></label>
-      <label class="ed-row"><span class="ed-k">上下文<i class="en">Context</i></span><input id="edCtx" type="number" inputmode="numeric" placeholder="30"><span class="ed-u">条消息</span></label>
+      <label class="ed-row"><span class="ed-k">上下文<i class="en">Context</i></span><input id="edCtx" type="number" inputmode="numeric" placeholder="不限"><span class="ed-u">条消息</span></label>
       <button class="ed-row" id="edStreamRow" type="button"><span class="ed-k" style="flex:1">流式输出<i class="en">Stream</i><span class="rsub">一个字一个字蹦出来</span></span><span class="switch" id="edStream"></span></button>
     </div>
 
@@ -932,7 +930,7 @@
     });
     lsSet('maomao.apiPresets', presets); lsSet('maomao.api', apiCfg);
   }
-  var DEF = { temp: 0.9, topP: 1, freq: 0, pres: 0, max: '', ctx: 30, stream: true };
+  var DEF = { temp: 0.9, topP: 1, freq: 0, pres: 0, max: '', ctx: '', stream: true };
   var PROV = [
     ['DeepSeek', 'https://api.deepseek.com/v1'], ['OpenAI', 'https://api.openai.com/v1'],
     ['Gemini', 'https://generativelanguage.googleapis.com/v1beta/openai'], ['硅基流动', 'https://api.siliconflow.cn/v1'],
@@ -968,8 +966,7 @@
   function fmt(v, d) { return (+v).toFixed(d); }
   function paintSliders() {
     $('vTemp').textContent = fmt($('edTemp').value, 2); $('vTopP').textContent = fmt($('edTopP').value, 2);
-    $('vFreq').textContent = fmt($('edFreq').value, 1); $('vPres').textContent = fmt($('edPres').value, 1);
-    ['edTemp', 'edTopP', 'edFreq', 'edPres'].forEach(function (id) {
+    ['edTemp', 'edTopP'].forEach(function (id) {
       var r = $(id); r.style.setProperty('--fill', ((r.value - r.min) / (r.max - r.min) * 100) + '%');
     });
   }
@@ -992,14 +989,14 @@
     $('editNo').textContent = 'No.' + String(pr ? presets.indexOf(pr) + 1 : presets.length + 1).padStart(3, '0');
     $('edName').value = v.name || ''; $('edBase').value = v.base || ''; $('edKey').value = v.key || ''; $('edModel').value = v.model || '';
     $('edKey').type = 'password'; $('edEye').textContent = '显示';
-    $('edTemp').value = v.temp; $('edTopP').value = v.topP; $('edFreq').value = v.freq; $('edPres').value = v.pres;
+    $('edTemp').value = v.temp; $('edTopP').value = v.topP;
     $('edMax').value = v.max || ''; $('edCtx').value = v.ctx || '';
     $('edStream').classList.toggle('on', !!v.stream);
     $('edModels').innerHTML = ''; $('edDel').style.display = pr ? '' : 'none';
     paintSliders(); paintProv(); paintEditStamp();
     goPage('edit');
   }
-  ['edTemp', 'edTopP', 'edFreq', 'edPres'].forEach(function (id) { $(id).addEventListener('input', paintSliders); });
+  ['edTemp', 'edTopP'].forEach(function (id) { $(id).addEventListener('input', paintSliders); });
   ['edName', 'edModel', 'edKey'].forEach(function (id) { $(id).addEventListener('input', paintEditStamp); });
   $('edBase').addEventListener('input', paintProv);
   $('edProv').addEventListener('click', function (e) {
@@ -1045,7 +1042,7 @@
     if (isNew) { pr = { id: 'p' + Date.now().toString(36) }; presets.push(pr); }
     Object.assign(pr, {
       name: $('edName').value.trim() || '未命名', base: base(), key: $('edKey').value.trim(), model: $('edModel').value.trim(),
-      temp: +$('edTemp').value, topP: +$('edTopP').value, freq: +$('edFreq').value, pres: +$('edPres').value,
+      temp: +$('edTemp').value, topP: +$('edTopP').value,
       max: num('edMax'), ctx: num('edCtx'), stream: $('edStream').classList.contains('on')
     });
     savePresets(); syncUses(pr);
