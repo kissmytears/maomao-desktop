@@ -14,9 +14,9 @@
   html, body { margin: 0; padding: 0; }
   body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-weight: 400; }
   .wrap { max-width: 640px; margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 54px) 16px calc(env(safe-area-inset-bottom, 0px) + 36px); }
-  .top { display: flex; flex-direction: column; align-items: flex-start; padding: 2px 2px 16px; }
-  .back { order: 1; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #efeff1; display: grid; place-items: center; color: var(--ink); cursor: pointer; font-size: 0; padding: 0; }
-  h1 { order: 2; margin-top: 18px; font-size: 34px; font-weight: 700; letter-spacing: .01em; margin: 0; line-height: 1.15; }
+  .top { position: relative; display: flex; align-items: center; justify-content: center; padding: 2px 2px 16px; min-height: 44px; }
+  .back { position: absolute; left: 0; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #efeff1; display: grid; place-items: center; color: var(--ink); cursor: pointer; font-size: 0; padding: 0; }
+  h1 { font-size: 19px; font-weight: 600; letter-spacing: .04em; margin: 0; line-height: 1.15; }
   .page { display: none; } .page.in { display: block; }
   .foot { text-align: center; color: var(--sub); font-size: 13.5px; font-weight: 300; margin-top: 26px; line-height: 1.9; }
   .foot button { border: 0; background: none; font: inherit; color: inherit; cursor: pointer; padding: 0; }
@@ -155,6 +155,7 @@
   .use-actions button { font: inherit; cursor: pointer; }
   #useTest { border: 0; background: none; color: #a49c90; font-size: 14.5px; padding: 6px 2px; }
   #useNew { border: 1px solid #ddd6cb; background: #fdfcfa; color: #33302b; border-radius: 99px; padding: 10px 20px; font-size: 14.5px; }
+  .stamp-cat { width: 54px; height: 54px; display: block; margin: 0 auto 10px; }
   .toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 34px); transform: translate(-50%, 16px);
            background: rgba(43,46,53,.88); color: #fff; font-size: 13.5px; font-weight: 300; padding: 9px 16px; border-radius: 99px;
            opacity: 0; pointer-events: none; transition: .25s; z-index: 20; white-space: nowrap; }
@@ -200,6 +201,7 @@
     <div class="top"><button class="back" data-back type="button"><svg viewBox="0 0 11 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 1.5 2 9.5l7.5 8"/></svg>设置</button><h1>API设置</h1></div>
     <div class="stamp">
       <div class="stamp-in">
+        <svg class="stamp-cat" viewBox="0 0 64 64" fill="none" stroke="#8a8172" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 26 17 12l11 7"/><path d="M44 26l3-14-11 7"/><path d="M20 26c-2 8 2 15 12 15s14-7 12-15c-1-5-6-8-12-8s-11 3-12 8z"/><circle cx="26" cy="29" r="1.1" fill="#8a8172" stroke="none"/><circle cx="38" cy="29" r="1.1" fill="#8a8172" stroke="none"/><path d="M30 34c1 1 3 1 4 0"/><path d="M14 32H6M15 37l-7 3M50 32h8M49 37l7 3"/><path d="M24 44c-3 4-2 8 3 8h10c5 0 6-4 3-8"/><path d="M40 50c6 1 9-2 8-7"/></svg>
         <div class="stamp-title">API</div>
         <div class="stamp-sub" id="apiStampSub">默认 · 还没设置</div>
         <span class="stamp-pill" id="apiStampPill"><i></i>还没填 Key</span>
@@ -215,6 +217,7 @@
   <div class="page" id="pg-use">
     <div class="top"><button class="back" id="useBack" type="button"><svg viewBox="0 0 11 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 1.5 2 9.5l7.5 8"/></svg></button><h1 id="useTitle">主API</h1></div>
     <div class="stamp"><div class="stamp-in">
+      <svg class="stamp-cat" viewBox="0 0 64 64" fill="none" stroke="#8a8172" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 26 17 12l11 7"/><path d="M44 26l3-14-11 7"/><path d="M20 26c-2 8 2 15 12 15s14-7 12-15c-1-5-6-8-12-8s-11 3-12 8z"/><circle cx="26" cy="29" r="1.1" fill="#8a8172" stroke="none"/><circle cx="38" cy="29" r="1.1" fill="#8a8172" stroke="none"/><path d="M30 34c1 1 3 1 4 0"/><path d="M14 32H6M15 37l-7 3M50 32h8M49 37l7 3"/><path d="M24 44c-3 4-2 8 3 8h10c5 0 6-4 3-8"/><path d="M40 50c6 1 9-2 8-7"/></svg>
       <div class="stamp-title" id="useStampTitle">主API</div>
       <div class="stamp-sub" id="useStampSub">还没选套装</div>
     </div></div>
