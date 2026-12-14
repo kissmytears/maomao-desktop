@@ -331,6 +331,10 @@
   /* 卡片窄一点：两边留多些 */
   .wrap { padding-left: 32px; padding-right: 32px; }
   .top { margin-left: -32px !important; margin-right: -32px !important; }
+  .cur-st { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: #222; flex: none; }
+  .cur-st i { width: 7px; height: 7px; border-radius: 50%; background: #34c759; box-shadow: 0 0 0 3px rgba(52,199,89,.15); }
+  .cur-st em { font-style: normal; font-weight: 400; font-size: 11px; color: #a8a8ac; }
+  .cur-st.off { color: #a2a2a6; } .cur-st.off i { background: #c7c7cc; box-shadow: none; }
 </style>
 </head>
 <body>
@@ -420,7 +424,7 @@
       </div>
     </div></div>
     <div class="api-card cur-card">
-      <button class="cur-row" data-use="main" type="button"><span class="tick" id="curTick">✓</span><span class="cur-name" id="curName">还没选套装</span><span class="cur-ic" id="curLock"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7.5a5 5 0 0 1 10 0V10h.5A1.5 1.5 0 0 1 19 11.5v8a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-8A1.5 1.5 0 0 1 6.5 10zm2 0h6V7.5a3 3 0 0 0-6 0z"/></svg></span><span class="cur-ic" id="curWifi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 9.5a13 13 0 0 1 18 0"/><path d="M6.5 13a8 8 0 0 1 11 0"/><path d="M10 16.5a3 3 0 0 1 4 0"/></svg></span><span class="cur-ic info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/></svg></span></button>
+      <button class="cur-row" data-use="main" type="button"><span class="tick" id="curTick">✓</span><span class="cur-name" id="curName">还没选套装</span><span class="cur-st" id="curLock"><i></i>在线<em>Online</em></span></button>
     </div>
     <div class="api-card">
       <div class="api-card-t">用途<i class="en">Usage</i></div>
@@ -875,7 +879,7 @@
     $('apiStampSub').textContent = (m.name || '默认') + ' · ' + (m.model || '还没设置');
     $('curName').textContent = m.name ? m.name + (m.model ? ' · ' + m.model : '') : '还没选套装';
     $('curTick').style.visibility = m.key ? 'visible' : 'hidden';
-    $('curLock').style.opacity = m.key ? 1 : .25; $('curWifi').style.opacity = m.base ? 1 : .25;
+    var on = !!(m.key && m.base); $('curLock').classList.toggle('off', !on); $('curLock').innerHTML = on ? '<i></i>在线<em>Online</em>' : '<i></i>离线<em>Offline</em>';
     $('mApiVal').textContent = m.model || (m.name ? m.name : '未设置');
   }
   paintApi();
