@@ -7,16 +7,16 @@
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   :root {
-    --bg: #f4f4f6; --card: #ffffff; --ink: #2b2e35; --sub: #9a9da6;
+    --bg: #f7f7f8; --card: #ffffff; --ink: #2b2e35; --sub: #9a9da6;
     --line: rgba(60,64,72,.07);
     --sans: "PingFang TC", "PingFang SC", -apple-system, "Microsoft YaHei", sans-serif;
   }
   html, body { margin: 0; padding: 0; }
   body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-weight: 400; }
   .wrap { max-width: 640px; margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 54px) 16px calc(env(safe-area-inset-bottom, 0px) + 36px); }
-  .top { position: relative; display: flex; align-items: center; justify-content: center; padding: 6px 2px 14px; min-height: 40px; }
-  .back { position: absolute; left: 0; display: flex; align-items: center; gap: 2px; border: 0; background: none; font-size: 16px; line-height: 1; color: var(--ink); padding: 6px 8px 6px 0; cursor: pointer; font-weight: 400; font-family: inherit; }
-  h1 { font-size: 19px; font-weight: 600; letter-spacing: .04em; margin: 0; }
+  .top { display: flex; flex-direction: column; align-items: flex-start; padding: 2px 2px 16px; }
+  .back { order: 1; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #efeff1; display: grid; place-items: center; color: var(--ink); cursor: pointer; font-size: 0; padding: 0; }
+  h1 { order: 2; margin-top: 18px; font-size: 34px; font-weight: 700; letter-spacing: .01em; margin: 0; line-height: 1.15; }
   .page { display: none; } .page.in { display: block; }
   .foot { text-align: center; color: var(--sub); font-size: 13.5px; font-weight: 300; margin-top: 26px; line-height: 1.9; }
   .foot button { border: 0; background: none; font: inherit; color: inherit; cursor: pointer; padding: 0; }
@@ -30,7 +30,7 @@
   .ic svg { width: 20px; height: 20px; }
   .name { flex: 1; font-size: 16.5px; font-weight: 500; }
   .val { font-size: 14px; color: var(--sub); font-weight: 300; }
-  .chev { color: #c6c8ce; display: flex; } .chev svg { width: 8px; height: 14px; } .back svg { width: 11px; height: 19px; }
+  .chev { color: #c6c8ce; display: flex; } .chev svg { width: 8px; height: 14px; } .back svg { width: 9px; height: 16px; }
   /* 主页卡 */
   .profile { display: flex; flex-direction: column; align-items: center; width: 100%; border: 0; text-align: center; cursor: pointer;
              background: var(--card); border-radius: 24px; padding: 20px 18px 18px; font: inherit; color: inherit;
@@ -85,6 +85,54 @@
   .ic.sq { color: #fff; border-radius: 9px; }
   .ic.sq svg { width: 19px; height: 19px; }
   .name.red { color: #e5484d; }
+  .search { display: flex; align-items: center; gap: 9px; background: #efeff1; border-radius: 99px; padding: 13px 18px; margin-bottom: 18px; color: var(--sub); }
+  .search svg { width: 17px; height: 17px; flex: none; }
+  .search input { flex: 1; border: 0; background: none; outline: none; font: inherit; font-size: 15px; color: var(--ink); min-width: 0; }
+  .search input::placeholder { color: var(--sub); font-weight: 300; }
+  #pg-main .group { background: none; box-shadow: none; overflow: visible; }
+  #pg-main .row { background: #ececee; border-radius: 20px; margin-bottom: 10px; padding: 19px 20px; }
+  #pg-main .row + .row::before { display: none; }
+  #pg-main .ic { background: none; width: 26px; height: 26px; color: #55585f; }
+  #pg-main .row.hide { display: none; }
+  .profile { flex-direction: row; align-items: center; text-align: left; gap: 13px; padding: 13px 16px; border-radius: 20px; margin-bottom: 14px; }
+  .profile .avatar { width: 50px; height: 50px; }
+  .profile .avatar svg { width: 36px; height: 36px; }
+  .p-text { flex: 1; min-width: 0; }
+  .p-name { font-size: 17px; font-weight: 600; margin-top: 0; }
+  .p-sub { margin-top: 3px; font-size: 13px; color: #a3a6ad; }
+  /* 子页面也照图三：分开的灰白长条 */
+  .page:not(#pg-main) .group { background: none; box-shadow: none; overflow: visible; margin-bottom: 8px; }
+  .page:not(#pg-main) .row { background: #ececee; border-radius: 20px; margin-bottom: 10px; padding: 17px 20px; }
+  .page:not(#pg-main) .row + .row::before { display: none; }
+  .page:not(#pg-main) .ic.sq { background: #dcdce0 !important; color: #55585f; }
+  .page:not(#pg-main) .desc, .page:not(#pg-main) .state { background: #f0f0f2; border-radius: 16px; margin: -4px 0 10px; padding: 13px 18px; border-top: 0; }
+  .page:not(#pg-main) .group:has(.total) { background: #fff; border-radius: 22px; padding-bottom: 8px; margin-bottom: 16px; }
+  .group-label { font-size: 12px; letter-spacing: .18em; margin: 22px 4px 10px; }
+  /* 子页面照世界书那张：粗分组标题、圆图标、名字带小注释 */
+  .page:not(#pg-main) .group-label { font-size: 16px; font-weight: 700; color: var(--ink); letter-spacing: .02em; margin: 24px 2px 12px; }
+  .page:not(#pg-main) .row { background: #f0f0f2; border-radius: 22px; }
+  .page:not(#pg-main) .ic.sq { border-radius: 50%; background: #e2e2e6 !important; }
+  .rsub { display: block; font-size: 12.5px; color: var(--sub); font-weight: 300; margin-top: 3px; }
+  /* API页：邮票票根风，暖米白，不要兔子图 */
+  #pg-api .stamp { background: #fff; padding: 10px; margin-bottom: 18px;
+    -webkit-mask: radial-gradient(circle 5px at 5px 5px, transparent 5px, #000 5.5px) -5px -5px/16px 16px;
+            mask: radial-gradient(circle 5px at 5px 5px, transparent 5px, #000 5.5px) -5px -5px/16px 16px; }
+  #pg-api .stamp-in { border: 1px solid #e7e2da; padding: 30px 18px 26px; text-align: center; }
+  #pg-api .stamp-title { font-size: 30px; font-weight: 600; letter-spacing: .14em; color: #33302b; }
+  #pg-api .stamp-sub { font-size: 13.5px; color: #a49c90; margin-top: 9px; letter-spacing: .06em; font-weight: 300; }
+  #pg-api .stamp-pill { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; border: 1px solid #ddd6cb;
+    border-radius: 99px; padding: 8px 18px; font-size: 13.5px; color: #6d675d; background: #fdfcfa; }
+  #pg-api .stamp-pill i { width: 6px; height: 6px; border-radius: 50%; background: #c98a9c; }
+  #pg-api .stamp-pill.ok i { background: #7fae8d; }
+  #pg-api .api-card { background: #fff; border-radius: 28px; padding: 8px 22px 14px; box-shadow: 0 1px 4px rgba(80,70,55,.05); }
+  #pg-api .api-card-t { text-align: center; font-size: 17px; font-weight: 600; letter-spacing: .3em; text-indent: .3em;
+    color: #33302b; padding: 18px 0 6px; }
+  #pg-api .api-row { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: none; text-align: left;
+    font: inherit; color: inherit; cursor: pointer; padding: 15px 2px; border-top: 1px solid #f0ece5; }
+  #pg-api .api-name { flex: 1; font-size: 16px; font-weight: 600; color: #33302b; }
+  #pg-api .rsub { color: #a49c90; }
+  #pg-api .val { color: #a49c90; }
+  #pg-api .api-note { text-align: center; font-size: 13px; color: #a49c90; line-height: 1.8; font-weight: 300; margin: 18px 14px 0; }
   .toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 34px); transform: translate(-50%, 16px);
            background: rgba(43,46,53,.88); color: #fff; font-size: 13.5px; font-weight: 300; padding: 9px 16px; border-radius: 99px;
            opacity: 0; pointer-events: none; transition: .25s; z-index: 20; white-space: nowrap; }
@@ -96,26 +144,28 @@
   <div class="page in" id="pg-main">
     <div class="top"><button class="back" id="back" type="button"><svg viewBox="0 0 11 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 1.5 2 9.5l7.5 8"/></svg>返回</button><h1>设置</h1></div>
 
+    <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="setSearch" type="search" placeholder="搜索设置" autocomplete="off"></div>
+
     <button class="profile" id="profileCard" type="button">
       <span class="avatar" id="pAvatar"></span>
-      <span class="p-name" id="pName">未设置昵称</span>
-      <span class="p-sub" id="pSub">昵称 · 头像</span>
+      <span class="p-text"><span class="p-name" id="pName">未设置昵称</span><span class="p-sub" id="pSub" style="display:block">昵称 · 头像</span></span>
+      <span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span>
     </button>
 
     <div class="group">
-      <button class="row" data-go="api" type="button">
+      <button class="row" data-keys="api 语音 图像 模型" data-go="api" type="button">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>
         <span class="name">API设置</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span>
       </button>
-      <button class="row" data-go="data" type="button">
+      <button class="row" data-keys="数据 备份 导入 导出 清除 布局" data-go="data" type="button">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13"/><path d="M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg></span>
         <span class="name">数据管理</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span>
       </button>
-      <button class="row" data-go="float" type="button">
+      <button class="row" data-keys="悬浮 保活 辅助球" data-go="float" type="button">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>
         <span class="name">悬浮设置</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span>
       </button>
-      <button class="row" data-go="notify" type="button">
+      <button class="row" data-keys="通知 铃声 声音 使用时长" data-go="notify" type="button">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15zM10 21a2.2 2.2 0 0 0 4 0"/></svg></span>
         <span class="name">通知设置</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span>
       </button>
@@ -126,20 +176,18 @@
 
   <div class="page" id="pg-api">
     <div class="top"><button class="back" data-back type="button"><svg viewBox="0 0 11 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 1.5 2 9.5l7.5 8"/></svg>设置</button><h1>API设置</h1></div>
-    <div class="group">
-      <button class="row" data-soon="API 配置" type="button">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>
-        <span class="name">API 配置</span><span class="val">未配置</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span>
-      </button>
-      <button class="row" data-soon="语音配置" type="button">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
-        <span class="name">语音配置</span><span class="val">未配置</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span>
-      </button>
-      <button class="row" data-soon="图像配置" type="button">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m5 17 5-4 3 2 3-3 3 3"/></svg></span>
-        <span class="name">图像配置</span><span class="val">未配置</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span>
-      </button>
+    <div class="stamp">
+      <div class="stamp-in">
+        <div class="stamp-title">API</div>
+        <div class="stamp-sub" id="apiStampSub">默认 · 还没设置</div>
+        <span class="stamp-pill" id="apiStampPill"><i></i>还没填 Key</span>
+      </div>
     </div>
+    <div class="api-card">
+      <div class="api-card-t">用途</div>
+      <button class="api-row" data-use="main" type="button"><span class="api-name">主API<span class="rsub">聊天、角色回复都用它</span></span><span class="val" data-use-val="main">默认</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button><button class="api-row" data-use="sub" type="button"><span class="api-name">副API<span class="rsub">朋友圈、论坛、外卖这类后台小任务</span></span><span class="val" data-use-val="sub">跟随主API</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button><button class="api-row" data-use="memory" type="button"><span class="api-name">记忆<span class="rsub">传统记忆用它总结聊天</span></span><span class="val" data-use-val="memory">跟随主API</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button><button class="api-row" data-use="meet" type="button"><span class="api-name">见面<span class="rsub">见面模式的长文描写用</span></span><span class="val" data-use-val="meet">跟随主API</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button><button class="api-row" data-use="vision" type="button"><span class="api-name">识图<span class="rsub">看你发的图片</span></span><span class="val" data-use-val="vision">跟随主API</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button><button class="api-row" data-use="image" type="button"><span class="api-name">生图<span class="rsub">朋友圈配图、角色自拍</span></span><span class="val" data-use-val="image">未设置</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button><button class="api-row" data-use="voice" type="button"><span class="api-name">语音<span class="rsub">角色发语音</span></span><span class="val" data-use-val="voice">未设置</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button>
+    </div>
+    <p class="api-note">点进每个用途选套装、新建或删除。没选套装的跟着主API走，生图、语音和向量记忆要单独选。</p>
   </div>
 
   <div class="page" id="pg-data">
@@ -153,23 +201,23 @@
     <div class="group">
       <button class="row" id="importBtn" type="button">
         <span class="ic sq" style="background:#34c759"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 20h14"/></svg></span>
-        <span class="name">导入数据</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span>
+        <span class="name">导入数据<span class="rsub">从备份文件恢复</span></span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span>
       </button>
       <button class="row" id="exportBtn" type="button">
         <span class="ic sq" style="background:#2f7de1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V4m0 0 4 4m-4-4L8 8M5 20h14"/></svg></span>
-        <span class="name">导出全部数据</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span>
+        <span class="name">导出全部数据<span class="rsub">主题、布局和设置一起</span></span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span>
       </button>
       <button class="row" id="exportPartBtn" type="button">
         <span class="ic sq" style="background:#5ac8fa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V4m0 0 4 4m-4-4L8 8M5 20h14"/></svg></span>
-        <span class="name">导出部分数据</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span>
+        <span class="name">导出部分数据<span class="rsub">只导出主页和系统设置</span></span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span>
       </button>
       <button class="row" id="resetLayout" type="button">
         <span class="ic sq" style="background:#a8abb3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10a8 8 0 1 1 2 6M4 16v-6h6"/></svg></span>
-        <span class="name">恢复桌面布局</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span>
+        <span class="name">恢复桌面布局<span class="rsub">图标和鸭子栏回到默认</span></span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span>
       </button>
       <button class="row" id="clearAllBtn" type="button">
         <span class="ic sq" style="background:#e5484d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V5h6v2m-8 0 1 13h8l1-13"/></svg></span>
-        <span class="name red">清除全部数据</span>
+        <span class="name red">清除全部数据<span class="rsub">头像、主题、布局都会没掉</span></span>
       </button>
     </div>
   </div>
@@ -213,11 +261,11 @@
       </button>
       <button class="row" data-soon="设置接收铃声" type="button">
         <span class="ic sq" style="background:#34c759"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></span>
-        <span class="name">设置接收铃声</span><span class="val">未设置</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span>
+        <span class="name">设置接收铃声<span class="rsub">收到消息时响的</span></span><span class="val">未设置</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span>
       </button>
       <button class="row" id="tryRing" type="button">
         <span class="ic sq" style="background:#f59e0b"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-        <span class="name">试听铃声</span>
+        <span class="name">试听铃声<span class="rsub">点一下听听看</span></span>
       </button>
     </div>
     <div class="group-label">消息发送铃声</div>
@@ -256,6 +304,19 @@
 </div>
 <input type="file" id="avatarFile" accept="image/*" hidden>
 <input type="file" id="importFile" accept="application/json,.json" hidden>
+<div class="scrim" id="apiScrim"></div>
+<div class="sheet" id="apiSheet" role="dialog" aria-label="API套装">
+  <h2 id="apiSheetTitle">主API</h2>
+  <div class="field"><label>套装名字</label><input id="apiName" maxlength="24" placeholder="比如 默认"></div>
+  <div class="field"><label>地址</label><input id="apiBase" placeholder="https://api.deepseek.com"></div>
+  <div class="field"><label>Key（只存在这台手机里）</label><input id="apiKey" type="password" placeholder="还没填"></div>
+  <div class="field"><label>模型</label><input id="apiModel" placeholder="deepseek-chat"></div>
+  <div class="actions">
+    <button class="btn plain" id="apiCancel" type="button">取消</button>
+    <button class="btn main" id="apiSave" type="button">保存</button>
+  </div>
+  <button class="btn danger" id="apiFollow" type="button">跟随主API</button>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -352,17 +413,48 @@
   $('usageVal').textContent = mins < 60 ? mins + ' 分钟' : Math.floor(mins / 60) + ' 小时 ' + (mins % 60) + ' 分';
 
   /* 数据：导出 / 导入 / 恢复布局 */
+  function idbAll() {
+    return new Promise(function (res) {
+      var r = indexedDB.open('maomao-look', 1);
+      r.onupgradeneeded = function () { r.result.createObjectStore('assets'); };
+      r.onerror = function () { res({}); };
+      r.onsuccess = function () {
+        var s = r.result.transaction('assets', 'readonly').objectStore('assets');
+        var keys = s.getAllKeys(), vals = s.getAll();
+        vals.onsuccess = function () {
+          var out = {};
+          (keys.result || []).forEach(function (k, i) { out[k] = vals.result[i]; });
+          res(out);
+        };
+        vals.onerror = function () { res({}); };
+      };
+    });
+  }
+  function idbPutAll(obj) {
+    return new Promise(function (res) {
+      var r = indexedDB.open('maomao-look', 1);
+      r.onupgradeneeded = function () { r.result.createObjectStore('assets'); };
+      r.onerror = function () { res(); };
+      r.onsuccess = function () {
+        var t = r.result.transaction('assets', 'readwrite'), s = t.objectStore('assets');
+        Object.keys(obj || {}).forEach(function (k) { if (typeof obj[k] === 'string') s.put(obj[k], k); });
+        t.oncomplete = res; t.onerror = res;
+      };
+    });
+  }
   function doExport(onlyKeys) {
     var data = {};
     for (var i = 0; i < localStorage.length; i++) {
       var k = localStorage.key(i);
       if (k && k.indexOf('maomao.') === 0 && (!onlyKeys || onlyKeys.indexOf(k) >= 0)) data[k] = localStorage.getItem(k);
     }
-    var blob = new Blob([JSON.stringify({ app: 'maomao-desktop', exportedAt: new Date().toISOString(), data: data }, null, 2)], { type: 'application/json' });
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = '小猫屋备份.json'; a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
-    toast('备份导出好啦');
+    (onlyKeys ? Promise.resolve({}) : idbAll()).then(function (assets) {
+      var blob = new Blob([JSON.stringify({ app: 'maomao-desktop', exportedAt: new Date().toISOString(), data: data, assets: assets }, null, 2)], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = '小猫屋备份.json'; a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      toast('备份导出好啦');
+    });
   }
   $('exportBtn').addEventListener('click', function () { doExport(null); });
   $('exportPartBtn').addEventListener('click', function () { doExport(['maomao.profile', 'maomao.sys']); });
@@ -376,9 +468,11 @@
       Object.keys(data).forEach(function (k) {
         if (k.indexOf('maomao.') === 0 && typeof data[k] === 'string') localStorage.setItem(k, data[k]);
       });
+      return idbPutAll(obj.assets || {}).then(function () {
       profile = lsGet('maomao.profile', {}) || {}; paintProfile();
       sys = lsGet('maomao.sys', {}) || {}; paintSys();
       toast('备份导入好啦，回到桌面刷新一下');
+      });
     }).catch(function () { toast('这个备份文件读不出来'); });
   });
   $('resetLayout').addEventListener('click', function () {
@@ -414,6 +508,15 @@
       if (hit >= 0) sizes[hit] += n; else other += n;
     }
     $('dataTotal').textContent = fmtSize(total);
+    idbAll().then(function (assets) {
+      var n = 0;
+      Object.keys(assets).forEach(function (k) { n += new Blob([String(assets[k])]).size; });
+      if (!n) return;
+      sizes[3] += n; total += n;
+      $('dataTotal').textContent = fmtSize(total);
+      paintRows();
+    });
+    function paintRows() {
     var rows = cats.map(function (c, j) { return [c[0], c[1], sizes[j]]; });
     rows.push(['其他未归类数据', '#8a8f98', other]);
     $('dataRows').innerHTML = rows.map(function (r) {
@@ -422,6 +525,8 @@
         '<span class="sz">' + fmtSize(r[2]) + '</span></div>' +
         '<div class="bar"><i style="width:' + pct + '%;background:' + r[1] + '"></i></div></div>';
     }).join('');
+    }
+    paintRows();
   }
   paintData();
   $('clearAllBtn').addEventListener('click', function () {
@@ -430,6 +535,7 @@
     var keys = [];
     for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf('maomao.') === 0) keys.push(k); }
     keys.forEach(function (k) { localStorage.removeItem(k); });
+    try { indexedDB.deleteDatabase('maomao-look'); } catch (e) {}
     profile = {}; sys = {}; paintProfile(); paintSys(); paintData();
     toast('全部数据清好啦，回到桌面刷新一下');
   });
@@ -446,6 +552,59 @@
         o.start(ac.currentTime + i * 0.18); o.stop(ac.currentTime + i * 0.18 + 0.45);
       });
     } catch (e) { toast('这个浏览器放不出声音'); }
+  });
+
+  $('setSearch').addEventListener('input', function () {
+    var q = this.value.trim().toLowerCase();
+    document.querySelectorAll('#pg-main .row[data-go]').forEach(function (r) {
+      var hay = (r.textContent + ' ' + (r.dataset.keys || '')).toLowerCase();
+      r.classList.toggle('hide', !!q && hay.indexOf(q) < 0);
+    });
+  });
+
+  /* API 用途套装：存在 maomao.api，key 只在这台手机 */
+  var apiCfg = lsGet('maomao.api', {}) || {};
+  var USE_LABEL = { main: '主API', sub: '副API', memory: '记忆', meet: '见面', vision: '识图', image: '生图', voice: '语音' };
+  function paintApi() {
+    Object.keys(USE_LABEL).forEach(function (k) {
+      var el = document.querySelector('[data-use-val="' + k + '"]');
+      if (!el) return;
+      var p = apiCfg[k];
+      el.textContent = p && p.name ? p.name : (k === 'main' ? '默认' : (k === 'image' || k === 'voice' ? '未设置' : '跟随主API'));
+    });
+    var m = apiCfg.main || {};
+    $('apiStampSub').textContent = (m.name || '默认') + ' · ' + (m.model || '还没设置');
+    var pill = $('apiStampPill');
+    pill.classList.toggle('ok', !!m.key);
+    pill.innerHTML = '<i></i>' + (m.key ? 'Key 已填' : '还没填 Key');
+  }
+  paintApi();
+  var curUse = 'main';
+  document.querySelectorAll('[data-use]').forEach(function (r) {
+    r.addEventListener('click', function () {
+      curUse = r.dataset.use;
+      var p = apiCfg[curUse] || {};
+      $('apiSheetTitle').textContent = USE_LABEL[curUse];
+      $('apiName').value = p.name || '';
+      $('apiBase').value = p.base || '';
+      $('apiKey').value = p.key || '';
+      $('apiModel').value = p.model || '';
+      $('apiFollow').style.display = curUse === 'main' ? 'none' : '';
+      $('apiScrim').classList.add('open'); $('apiSheet').classList.add('open');
+    });
+  });
+  function closeApiSheet() { $('apiScrim').classList.remove('open'); $('apiSheet').classList.remove('open'); }
+  $('apiScrim').addEventListener('click', closeApiSheet);
+  $('apiCancel').addEventListener('click', closeApiSheet);
+  $('apiSave').addEventListener('click', function () {
+    apiCfg[curUse] = { name: $('apiName').value.trim(), base: $('apiBase').value.trim(), key: $('apiKey').value.trim(), model: $('apiModel').value.trim() };
+    localStorage.setItem('maomao.api', JSON.stringify(apiCfg));
+    paintApi(); closeApiSheet(); toast('保存好啦');
+  });
+  $('apiFollow').addEventListener('click', function () {
+    delete apiCfg[curUse];
+    localStorage.setItem('maomao.api', JSON.stringify(apiCfg));
+    paintApi(); closeApiSheet(); toast('跟随主API啦');
   });
 
   /* 主页四行进子页，子页返回回主页 */
