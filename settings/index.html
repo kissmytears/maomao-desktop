@@ -173,6 +173,35 @@
            background: rgba(43,46,53,.88); color: #fff; font-size: 13.5px; font-weight: 300; padding: 9px 16px; border-radius: 99px;
            opacity: 0; pointer-events: none; transition: .25s; z-index: 20; white-space: nowrap; }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* 照宝宝参考图：灰白不发黄、白色顶栏、邮票圆齿边、整体约80% */
+  body { background: #f4f4f5; }
+  .wrap { zoom: .8; padding-top: 0; }
+  .top { position: sticky; top: 0; z-index: 5; background: #fff; margin: 0 -16px 18px; min-height: 0;
+         padding: calc(max(env(safe-area-inset-top, 0px), 34px) + 10px) 16px 14px; box-shadow: 0 1px 0 rgba(0,0,0,.04); }
+  .top .back { left: 10px; bottom: 6px; color: #2b2b2b; }
+  h1 { font-size: 18px; font-weight: 500; letter-spacing: .02em; color: #222; }
+  .search { background: #ebebec; }
+  .profile, #pg-main .group, .page:not(#pg-main) .group, #pg-api .api-card, #pg-use .api-card {
+    box-shadow: 0 1px 6px rgba(0,0,0,.05); }
+  .name, #pg-api .api-name, #pg-use .api-name { font-weight: 500; color: #222; }
+  .p-name { font-weight: 500; }
+  .rsub, #pg-api .rsub, #pg-use .rsub, #pg-api .val, .val, #pg-api .stamp-sub, #pg-use .stamp-sub, #pg-api .api-note, #pg-use .api-note { color: #a2a2a6; }
+  #pg-main .row, .page:not(#pg-main) .row, #pg-api .api-row, #pg-use .api-row, .use-actions { border-top-color: #eeeeef; }
+  /* 邮票：白底圆齿边 + 内细框 */
+  #pg-api .stamp, #pg-use .stamp { border: 0; border-radius: 0; padding: 14px; margin: 0 6px 22px; background: #fff;
+    -webkit-mask: radial-gradient(circle 5px at 50% 50%, #0000 98%, #000) -6px -6px / 12px 12px round, linear-gradient(#000 0 0) 6px 6px / calc(100% - 12px) calc(100% - 12px) no-repeat;
+    -webkit-mask-composite: source-over; filter: drop-shadow(0 2px 5px rgba(0,0,0,.07)); box-shadow: none; }
+  #pg-api .stamp-in, #pg-use .stamp-in { border: 1px solid #dedee0; }
+  #pg-api .stamp-title, #pg-use .stamp-title { font-weight: 500; color: #222; }
+  #pg-api .stamp-pill { border-color: #dedee0; background: #fff; color: #555; font-weight: 500; }
+  #pg-api .api-card-t, #pg-use .api-card-t { font-weight: 500; color: #222; }
+  .stamp-cat { opacity: .75; filter: grayscale(1); }
+  .use-tabs button { color: #a2a2a6; } .use-tabs button.on { color: #222; font-weight: 500; border-bottom-width: 1.5px; }
+  .radio { border-color: #bdbdc0; } .radio.on::after { background: #222; }
+  #useNew { border-color: #d6d6d8; background: #fff; color: #222; font-weight: 500; }
+  #useTest { color: #a2a2a6; }
+  .switch.on { background: #8e8e93; }
 </style>
 </head>
 <body>
