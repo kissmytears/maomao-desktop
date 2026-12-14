@@ -156,6 +156,23 @@
   #useTest { border: 0; background: none; color: #a49c90; font-size: 14.5px; padding: 6px 2px; }
   #useNew { border: 1px solid #ddd6cb; background: #fdfcfa; color: #33302b; border-radius: 99px; padding: 10px 20px; font-size: 14.5px; }
   .stamp-cat { width: 54px; height: 54px; display: block; margin: 0 auto 10px; }
+  /* 全页照邮票风：暖米白、白卡、细线、光箭头 */
+  body { background: #faf8f5; }
+  .back { background: none; width: 40px; height: 40px; }
+  .back svg { width: 11px; height: 19px; }
+  .search { background: #f1ede6; }
+  .profile { background: #fff; border-radius: 28px; box-shadow: 0 1px 4px rgba(80,70,55,.05); }
+  #pg-main .group, .page:not(#pg-main) .group { background: #fff; border-radius: 28px; overflow: hidden;
+    box-shadow: 0 1px 4px rgba(80,70,55,.05); padding: 6px 22px 12px; margin-bottom: 16px; }
+  #pg-main .row, .page:not(#pg-main) .row { background: none; border-radius: 0; margin-bottom: 0; padding: 16px 2px; border-top: 1px solid #f0ece5; }
+  #pg-main .group .row:first-child, .page:not(#pg-main) .group .row:first-child { border-top: 0; }
+  .row .ic { display: none; }
+  .name { color: #33302b; font-weight: 600; }
+  .rsub { color: #a49c90; }
+  .group-label { font-size: 15px; font-weight: 600; color: #33302b; letter-spacing: .06em; margin: 22px 4px 10px; }
+  .page:not(#pg-main) .desc, .page:not(#pg-main) .state { background: none; margin: 0; padding: 4px 2px 14px; color: #a49c90; }
+  .page:not(#pg-main) .group:has(.total) { padding: 6px 22px 14px; }
+  .switch.on { background: #7fae8d; }
   .toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 34px); transform: translate(-50%, 16px);
            background: rgba(43,46,53,.88); color: #fff; font-size: 13.5px; font-weight: 300; padding: 9px 16px; border-radius: 99px;
            opacity: 0; pointer-events: none; transition: .25s; z-index: 20; white-space: nowrap; }
