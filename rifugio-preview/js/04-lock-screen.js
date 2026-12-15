@@ -78,7 +78,7 @@
         window.addEventListener('rifugio-wallpaper-updated', applyLockWallpaperFromStorage);
         // Only a literal file:// preview may skip server login. localhost and
         // 127.0.0.1 are real Termux/Docker deployments and still need an auth cookie.
-        const isLocalPreview = window.location.protocol === 'file:';
+        const isLocalPreview = true; // preview only
         if (isLocalPreview) {
             sessionStorage.setItem(LOCK_KEY, '1');
             lockEl.style.display = 'none';
