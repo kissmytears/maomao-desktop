@@ -131,17 +131,17 @@
   #pg-api .rsub { color: #a3a09b; }
   #pg-api .val { color: #a3a09b; }
   #pg-api .api-note { text-align: center; font-size: 13px; color: #a3a09b; line-height: 1.8; font-weight: 300; margin: 18px 14px 0; }
-  #pg-use .stamp, #pg-edit .stamp, #pg-account .stamp, #pg-env .stamp { background: #fff; padding: 8px; margin: 0 8px 18px; border: 1.5px dashed #dcd8d2; border-radius: 6px; box-shadow: 0 6px 18px rgba(80,70,55,.08), 0 1px 3px rgba(80,70,55,.05); }
-  #pg-use .stamp-in, #pg-edit .stamp-in, #pg-account .stamp-in, #pg-env .stamp-in { border: 1px solid #e6e3df; padding: 24px 18px 22px; text-align: center; }
-  #pg-use .stamp-title, #pg-edit .stamp-title, #pg-account .stamp-title, #pg-env .stamp-title { font-size: 25px; font-weight: 600; letter-spacing: .1em; color: #2e2d2b; }
-  #pg-use .stamp-sub, #pg-edit .stamp-sub, #pg-account .stamp-sub, #pg-env .stamp-sub { font-size: 13.5px; color: #a3a09b; margin-top: 10px; letter-spacing: .06em; font-weight: 300; }
-  #pg-use .api-card, #pg-edit .api-card, #pg-account .api-card, #pg-env .api-card { background: #fff; border-radius: 28px; padding: 8px 22px 18px; box-shadow: 0 6px 18px rgba(80,70,55,.07), 0 1px 3px rgba(80,70,55,.04); }
-  #pg-use .api-card-t, #pg-edit .api-card-t, #pg-account .api-card-t, #pg-env .api-card-t { text-align: center; font-size: 17px; font-weight: 600; letter-spacing: .3em; text-indent: .3em; color: #2e2d2b; padding: 18px 0 6px; }
-  #pg-use .api-row, #pg-edit .api-row, #pg-account .api-row, #pg-env .api-row { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: none; text-align: left;
+  #pg-use .stamp, #pg-provider .stamp, #pg-edit .stamp, #pg-account .stamp, #pg-env .stamp { background: #fff; padding: 8px; margin: 0 8px 18px; border: 1.5px dashed #dcd8d2; border-radius: 6px; box-shadow: 0 6px 18px rgba(80,70,55,.08), 0 1px 3px rgba(80,70,55,.05); }
+  #pg-use .stamp-in, #pg-provider .stamp-in, #pg-edit .stamp-in, #pg-account .stamp-in, #pg-env .stamp-in { border: 1px solid #e6e3df; padding: 24px 18px 22px; text-align: center; }
+  #pg-use .stamp-title, #pg-provider .stamp-title, #pg-edit .stamp-title, #pg-account .stamp-title, #pg-env .stamp-title { font-size: 25px; font-weight: 600; letter-spacing: .1em; color: #2e2d2b; }
+  #pg-use .stamp-sub, #pg-provider .stamp-sub, #pg-edit .stamp-sub, #pg-account .stamp-sub, #pg-env .stamp-sub { font-size: 13.5px; color: #a3a09b; margin-top: 10px; letter-spacing: .06em; font-weight: 300; }
+  #pg-use .api-card, #pg-provider .api-card, #pg-edit .api-card, #pg-account .api-card, #pg-env .api-card { background: #fff; border-radius: 28px; padding: 8px 22px 18px; box-shadow: 0 6px 18px rgba(80,70,55,.07), 0 1px 3px rgba(80,70,55,.04); }
+  #pg-use .api-card-t, #pg-provider .api-card-t, #pg-edit .api-card-t, #pg-account .api-card-t, #pg-env .api-card-t { text-align: center; font-size: 17px; font-weight: 600; letter-spacing: .3em; text-indent: .3em; color: #2e2d2b; padding: 18px 0 6px; }
+  #pg-use .api-row, #pg-provider .api-row, #pg-edit .api-row, #pg-account .api-row, #pg-env .api-row { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: none; text-align: left;
     font: inherit; color: inherit; cursor: pointer; padding: 15px 2px; border-top: 1px solid #efedeb; }
-  #pg-use .api-name, #pg-edit .api-name, #pg-account .api-name, #pg-env .api-name { flex: 1; font-size: 16px; font-weight: 600; color: #2e2d2b; }
-  #pg-use .rsub, #pg-edit .rsub, #pg-account .rsub, #pg-env .rsub { color: #a3a09b; }
-  #pg-use .api-note, #pg-edit .api-note, #pg-account .api-note, #pg-env .api-note { text-align: center; font-size: 13.5px; color: #a3a09b; line-height: 1.8; font-weight: 300; }
+  #pg-use .api-name, #pg-provider .api-name, #pg-edit .api-name, #pg-account .api-name, #pg-env .api-name { flex: 1; font-size: 16px; font-weight: 600; color: #2e2d2b; }
+  #pg-use .rsub, #pg-provider .rsub, #pg-edit .rsub, #pg-account .rsub, #pg-env .rsub { color: #a3a09b; }
+  #pg-use .api-note, #pg-provider .api-note, #pg-edit .api-note, #pg-account .api-note, #pg-env .api-note { text-align: center; font-size: 13.5px; color: #a3a09b; line-height: 1.8; font-weight: 300; }
   .radio { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #cfc8bc; position: relative; }
   .radio.on::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: #2e2d2b; }
   .use-tabs { display: flex; justify-content: center; gap: 34px; margin-bottom: 16px; }
@@ -182,20 +182,20 @@
   .top .back { left: 10px; bottom: 6px; color: #2b2b2b; }
   h1 { font-size: 18px; font-weight: 500; letter-spacing: .02em; color: #222; }
   .search { background: #ebebec; }
-  .profile, #pg-main .group, .page:not(#pg-main) .group, #pg-api .api-card, #pg-use .api-card, #pg-edit .api-card, #pg-account .api-card, #pg-env .api-card {
+  .profile, #pg-main .group, .page:not(#pg-main) .group, #pg-api .api-card, #pg-use .api-card, #pg-provider .api-card, #pg-edit .api-card, #pg-account .api-card, #pg-env .api-card {
     box-shadow: 0 1px 6px rgba(0,0,0,.05); }
-  .name, #pg-api .api-name, #pg-use .api-name, #pg-edit .api-name, #pg-account .api-name, #pg-env .api-name { font-weight: 500; color: #222; }
+  .name, #pg-api .api-name, #pg-use .api-name, #pg-provider .api-name, #pg-edit .api-name, #pg-account .api-name, #pg-env .api-name { font-weight: 500; color: #222; }
   .p-name { font-weight: 500; }
-  .rsub, #pg-api .rsub, #pg-use .rsub, #pg-api .val, .val, #pg-api .stamp-sub, #pg-use .stamp-sub, #pg-api .api-note, #pg-use .api-note, #pg-edit .rsub, #pg-edit .stamp-sub, #pg-edit .api-note, #pg-account .rsub, #pg-account .stamp-sub, #pg-account .api-note, #pg-env .rsub, #pg-env .stamp-sub, #pg-env .api-note { color: #a2a2a6; }
-  #pg-main .row, .page:not(#pg-main) .row, #pg-api .api-row, #pg-use .api-row, .use-actions, #pg-edit .api-row, #pg-account .api-row, #pg-env .api-row { border-top-color: #eeeeef; }
+  .rsub, #pg-api .rsub, #pg-use .rsub, #pg-provider .rsub, #pg-api .val, .val, #pg-api .stamp-sub, #pg-use .stamp-sub, #pg-provider .stamp-sub, #pg-api .api-note, #pg-use .api-note, #pg-provider .api-note, #pg-edit .rsub, #pg-edit .stamp-sub, #pg-edit .api-note, #pg-account .rsub, #pg-account .stamp-sub, #pg-account .api-note, #pg-env .rsub, #pg-env .stamp-sub, #pg-env .api-note { color: #a2a2a6; }
+  #pg-main .row, .page:not(#pg-main) .row, #pg-api .api-row, #pg-use .api-row, #pg-provider .api-row, .use-actions, #pg-edit .api-row, #pg-account .api-row, #pg-env .api-row { border-top-color: #eeeeef; }
   /* 邮票：白底圆齿边 + 内细框 */
-  #pg-api .stamp, #pg-use .stamp, #pg-edit .stamp, #pg-account .stamp, #pg-env .stamp { border: 0; border-radius: 0; padding: 14px; margin: 0 6px 22px; background: #fff;
+  #pg-api .stamp, #pg-use .stamp, #pg-provider .stamp, #pg-edit .stamp, #pg-account .stamp, #pg-env .stamp { border: 0; border-radius: 0; padding: 14px; margin: 0 6px 22px; background: #fff;
     -webkit-mask: radial-gradient(circle 5px at 50% 50%, #0000 98%, #000) -6px -6px / 12px 12px round, linear-gradient(#000 0 0) 6px 6px / calc(100% - 12px) calc(100% - 12px) no-repeat;
     -webkit-mask-composite: source-over; filter: drop-shadow(0 2px 5px rgba(0,0,0,.07)); box-shadow: none; }
-  #pg-api .stamp-in, #pg-use .stamp-in, #pg-edit .stamp-in, #pg-account .stamp-in, #pg-env .stamp-in { border: 1px solid #dedee0; }
-  #pg-api .stamp-title, #pg-use .stamp-title, #pg-edit .stamp-title, #pg-account .stamp-title, #pg-env .stamp-title { font-weight: 500; color: #222; }
+  #pg-api .stamp-in, #pg-use .stamp-in, #pg-provider .stamp-in, #pg-edit .stamp-in, #pg-account .stamp-in, #pg-env .stamp-in { border: 1px solid #dedee0; }
+  #pg-api .stamp-title, #pg-use .stamp-title, #pg-provider .stamp-title, #pg-edit .stamp-title, #pg-account .stamp-title, #pg-env .stamp-title { font-weight: 500; color: #222; }
   #pg-api .stamp-pill { border-color: #dedee0; background: #fff; color: #555; font-weight: 500; }
-  #pg-api .api-card-t, #pg-use .api-card-t, #pg-edit .api-card-t, #pg-account .api-card-t, #pg-env .api-card-t { font-weight: 500; color: #222; }
+  #pg-api .api-card-t, #pg-use .api-card-t, #pg-provider .api-card-t, #pg-edit .api-card-t, #pg-account .api-card-t, #pg-env .api-card-t { font-weight: 500; color: #222; }
   .stamp-cat { width: 50px; height: 50px; margin-bottom: 8px; }
   .use-tabs button { color: #a2a2a6; } .use-tabs button.on { color: #222; font-weight: 500; border-bottom-width: 1.5px; }
   .radio { border-color: #bdbdc0; } .radio.on::after { background: #222; }
@@ -211,9 +211,9 @@
   .tiny-world { text-align: center; margin: 30px 0 10px; font-family: Georgia, "Times New Roman", serif; font-size: 12px; letter-spacing: .22em; color: #bdbdc0; }
 
   /* 卡片加一点柔和阴影 */
-  .profile, #pg-main .group, .page:not(#pg-main) .group, #pg-api .api-card, #pg-use .api-card, #pg-edit .api-card, #pg-account .api-card, #pg-env .api-card {
+  .profile, #pg-main .group, .page:not(#pg-main) .group, #pg-api .api-card, #pg-use .api-card, #pg-provider .api-card, #pg-edit .api-card, #pg-account .api-card, #pg-env .api-card {
     box-shadow: 0 6px 20px rgba(0,0,0,.07), 0 1px 4px rgba(0,0,0,.04); }
-  #pg-api .stamp, #pg-use .stamp, #pg-edit .stamp, #pg-account .stamp, #pg-env .stamp { filter: none; }
+  #pg-api .stamp, #pg-use .stamp, #pg-provider .stamp, #pg-edit .stamp, #pg-account .stamp, #pg-env .stamp { filter: none; }
   .stamp-sh { filter: drop-shadow(0 4px 10px rgba(0,0,0,.10)) drop-shadow(0 1px 2px rgba(0,0,0,.05)); }
 
   /* 顶栏：和下面同色、不要线；返回箭头和标题对齐；标题加粗放大 */
@@ -235,9 +235,9 @@
   /* ===== 字重跟外观页一样：粗一点的黑体 ===== */
   :root { --sans: "PingFang SC","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","Heiti SC",sans-serif; }
   .foot, .val, .p-sub, .desc, .total .cap, .search input::placeholder, .rsub,
-  #pg-api .stamp-sub, #pg-api .api-note, #pg-use .stamp-sub, #pg-use .api-note, .toast, #pg-edit .stamp-sub, #pg-edit .api-note, #pg-account .stamp-sub, #pg-account .api-note, #pg-env .stamp-sub, #pg-env .api-note { font-weight: 400; }
-  .name, #pg-api .api-name, #pg-use .api-name, .p-name, .sheet h2, #pg-edit .api-name, #pg-account .api-name, #pg-env .api-name { font-weight: 600; }
-  h1, #pg-api .stamp-title, #pg-use .stamp-title, #pg-api .api-card-t, #pg-use .api-card-t,
+  #pg-api .stamp-sub, #pg-api .api-note, #pg-use .stamp-sub, #pg-provider .stamp-sub, #pg-use .api-note, #pg-provider .api-note, .toast, #pg-edit .stamp-sub, #pg-edit .api-note, #pg-account .stamp-sub, #pg-account .api-note, #pg-env .stamp-sub, #pg-env .api-note { font-weight: 400; }
+  .name, #pg-api .api-name, #pg-use .api-name, #pg-provider .api-name, .p-name, .sheet h2, #pg-edit .api-name, #pg-account .api-name, #pg-env .api-name { font-weight: 600; }
+  h1, #pg-api .stamp-title, #pg-use .stamp-title, #pg-provider .stamp-title, #pg-api .api-card-t, #pg-use .api-card-t, #pg-provider .api-card-t,
   .use-tabs button.on, #useNew, #pg-api .stamp-pill, .drow .dt .sz, .state b, #pg-edit .stamp-title, #pg-edit .api-card-t, #pg-account .stamp-title, #pg-account .api-card-t, #pg-env .stamp-title, #pg-env .api-card-t { font-weight: 600; }
   .page:not(#pg-main) .group-label, .group-label { font-weight: 700; }
   /* ===== 套装编辑页：跟邮票页一套 ===== */
@@ -404,7 +404,7 @@
       </div>
     </div></div>
     <div class="api-card cur-card">
-      <button class="cur-row" data-use="main" type="button"><span class="tick" id="curTick">✓</span><span class="cur-name" id="curName">还没选套装</span><span class="cur-st" id="curLock"><i></i>在线<em>Online</em></span></button>
+      <button class="cur-row" id="curRow" type="button"><span class="tick" id="curTick">✓</span><span class="cur-name" id="curName">还没选套装</span><span class="cur-st" id="curLock"><i></i>在线<em>Online</em></span></button>
     </div>
     <div class="api-card">
       <div class="api-card-t">用途<i class="en">Usage</i></div>
@@ -439,6 +439,29 @@
         <button id="useNew" type="button">＋ 新建套装</button>
       </div>
     </div>
+  </div>
+
+  <div class="page" id="pg-provider">
+    <div class="top"><button class="back" id="provBack" type="button"><svg viewBox="0 0 11 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 1.5 2 9.5l7.5 8"/></svg></button><h1>提供商</h1></div>
+    <div class="stamp-sh"><div class="stamp"><div class="stamp-in"><div class="stamp-no"><span>No.000</span><span>PROVIDER</span></div>
+      <svg class="stamp-cat" viewBox="5 2 60 60" fill="none" stroke="#7d7d82" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 25.5C19.6 22.4 19.2 18.2 20.4 13.6L21.6 8.2C24 10.4 25.6 11.9 26.8 13C28.6 12.2 30.8 11.9 32.6 12.3L36.2 8.9C37 12.4 37.2 15.6 36.8 18.6C36.4 22.6 34.6 25.6 32.2 27.3C37.6 29.4 42.6 34.4 43.9 41.2C45 47 42.4 52.6 37.4 54.6C34.6 55.6 30 55.8 26.2 55.6C22.8 55.4 21.4 54 21.6 51.4C22 46.6 23.6 41.8 24.8 37.6C25.4 35.2 25 32.8 23.8 30.6C23 29 22.2 27.4 21.5 25.5Z"/>
+<path d="M30.4 55.4C30.2 50.6 29.8 46.8 28.6 43.6"/>
+<path d="M42.6 50.6C47.4 51.6 51.8 50 53.4 46.4C54.6 43.6 53.4 40.8 50.8 40.6"/>
+<path d="M25.4 19.6C26 20.2 26.8 20.2 27.4 19.6"/>
+<path d="M31.2 19.4C31.8 20 32.6 20 33.2 19.4"/>
+<path d="M28.8 22.6L29.4 23.2L30 22.6"/></svg>
+      <div class="stamp-title">提供商</div>
+      <div class="stamp-sub" id="provStampSub">还没选套装</div>
+    </div></div></div>
+    <div class="api-card">
+      <div class="api-card-t">选择哪一家<i class="en">Provider</i></div>
+      <div id="provPresets"></div>
+      <div class="use-actions">
+        <button id="provTest" type="button">测试连接</button>
+        <button id="provNew" type="button">＋ 新建套装</button>
+      </div>
+    </div>
+    <p class="api-note">这里选当前提供商，各用途用哪个套装仍在用途里单独选。</p>
   </div>
 
   <div class="page" id="pg-edit">
@@ -512,6 +535,7 @@
 
   /* API 用途套装：存在 maomao.api，key 只在这台手机 */
   var apiCfg = lsGet('maomao.api', {}) || {};
+  var providerId = lsGet('maomao.apiProvider', null);
   var USE_LABEL = { main: '主API', sub: '副API', memory: '记忆', meet: '见面', vision: '识图', image: '生图', voice: '语音' };
   function paintApi() {
     Object.keys(USE_LABEL).forEach(function (k) {
@@ -522,9 +546,10 @@
     });
     var m = apiCfg.main || {};
     $('apiStampSub').textContent = (m.name || '默认') + ' · ' + (m.model || '还没设置');
-    $('curName').textContent = m.name ? m.name + (m.model ? ' · ' + m.model : '') : '还没选套装';
-    $('curTick').style.visibility = m.key ? 'visible' : 'hidden';
-    var on = !!(m.key && m.base); $('curLock').classList.toggle('off', !on); $('curLock').innerHTML = on ? '<i></i>在线<em>Online</em>' : '<i></i>离线<em>Offline</em>';
+    var pv = (typeof presets !== 'undefined' && Array.isArray(presets)) ? presets.filter(function (x) { return x.id === providerId; })[0] : null;
+    $('curName').textContent = pv ? (pv.name || '未命名') + (pv.model ? ' · ' + pv.model : '') : '还没选套装';
+    $('curTick').style.visibility = pv && pv.key ? 'visible' : 'hidden';
+    var on = !!(pv && pv.key && pv.base); $('curLock').classList.toggle('off', !on); $('curLock').innerHTML = on ? '<i></i>在线<em>Online</em>' : '<i></i>离线<em>Offline</em>';
   }
   paintApi();
   var curUse = 'main';
@@ -581,6 +606,9 @@
     });
     lsSet('maomao.apiPresets', presets); lsSet('maomao.api', apiCfg);
   }
+  if (!providerId && apiCfg.main && apiCfg.main.id) { providerId = apiCfg.main.id; lsSet('maomao.apiProvider', providerId); }
+  if (providerId && !presets.some(function (x) { return x.id === providerId; })) { providerId = null; lsSet('maomao.apiProvider', null); }
+  paintApi();
   var DEF = { temp: 0.9, topP: 1, freq: 0, pres: 0, max: '', ctx: '', stream: true };
   var PROV = [
     ['DeepSeek', 'https://api.deepseek.com'], ['OpenAI', 'https://api.openai.com/v1'],
@@ -606,12 +634,45 @@
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   $('usePresets').addEventListener('click', function (e) {
     var ed = e.target.closest('[data-edit]');
-    if (ed) { openEditor(ed.dataset.edit); return; }
+    if (ed) { editFrom = 'use'; openEditor(ed.dataset.edit); return; }
     var row = e.target.closest('[data-pid]'); if (!row) return;
     var pr = presets.filter(function (x) { return x.id === row.dataset.pid; })[0]; if (!pr) return;
     apiCfg[curUse] = Object.assign({}, pr); lsSet('maomao.api', apiCfg);
     paintApi(); openUsePage(curUse); toast(USE_LABEL[curUse] + '用「' + (pr.name || '未命名') + '」啦');
   });
+
+  function openProviderPage() {
+    var pv = presets.filter(function (x) { return x.id === providerId; })[0];
+    $('provStampSub').textContent = pv ? ((pv.name || '未命名') + ' · ' + (pv.model || '还没填模型')) : '还没选套装';
+    var box = $('provPresets');
+    if (!presets.length) { box.innerHTML = '<div class="api-row" style="cursor:default"><span class="api-name" style="text-align:center;font-weight:400;color:#a3a09b;font-size:14.5px">还没有套装，点下面新建一个</span></div>'; }
+    else box.innerHTML = presets.map(function (pr) {
+      var on = pr.id === providerId;
+      return '<div class="api-row pr-row" data-ppid="' + pr.id + '"><span class="radio' + (on ? ' on' : '') + '"></span>' +
+        '<span class="api-name">' + esc(pr.name || '未命名') + '<span class="rsub">' + esc(pr.model || '还没填模型') + (pr.key ? ' · Key 已填' : ' · 还没填 Key') + '</span></span>' +
+        '<button class="pr-edit" type="button" data-pedit="' + pr.id + '">编辑</button></div>';
+    }).join('');
+    goPage('provider');
+  }
+  $('curRow').addEventListener('click', openProviderPage);
+  $('provPresets').addEventListener('click', function (e) {
+    var ed = e.target.closest('[data-pedit]');
+    if (ed) { editFrom = 'provider'; openEditor(ed.dataset.pedit); return; }
+    var row = e.target.closest('[data-ppid]'); if (!row) return;
+    var pr = presets.filter(function (x) { return x.id === row.dataset.ppid; })[0]; if (!pr) return;
+    providerId = pr.id; lsSet('maomao.apiProvider', providerId);
+    paintApi(); openProviderPage(); toast('提供商选「' + (pr.name || '未命名') + '」啦');
+  });
+  $('provNew').addEventListener('click', function () { editFrom = 'provider'; openEditor(null); });
+  $('provTest').addEventListener('click', function () {
+    var p = presets.filter(function (x) { return x.id === providerId; })[0];
+    if (!p || !p.base || !p.key) { toast('先选一家填好 Key 的套装'); return; }
+    toast('正在测试连接…');
+    fetch(p.base.replace(/\/$/, '') + '/models', { headers: { Authorization: 'Bearer ' + p.key } })
+      .then(function (r) { toast(r.ok ? '连接好啦' : '连上了，但对方回了 ' + r.status); })
+      .catch(function () { toast('连不上，检查一下地址'); });
+  });
+  $('provBack').addEventListener('click', function () { goPage('api'); });
 
   var editId = null, editFrom = 'use';
   function fmt(v, d) { return (+v).toFixed(d); }
@@ -707,17 +768,20 @@
       max: num('edMax'), ctx: num('edCtx'), stream: $('edStream').classList.contains('on')
     });
     savePresets(); syncUses(pr);
-    if (isNew && !apiCfg[curUse]) { apiCfg[curUse] = Object.assign({}, pr); lsSet('maomao.api', apiCfg); }
-    paintApi(); openUsePage(curUse); toast('保存好啦');
+    if (editFrom === 'provider') { if (isNew) { providerId = pr.id; lsSet('maomao.apiProvider', providerId); } paintApi(); openProviderPage(); }
+    else { if (isNew && !apiCfg[curUse]) { apiCfg[curUse] = Object.assign({}, pr); lsSet('maomao.api', apiCfg); } paintApi(); openUsePage(curUse); }
+    toast('保存好啦');
   });
   $('edDel').addEventListener('click', function () {
     if (!editId || !confirm('删掉这个套装？用它的用途会改回跟随主API')) return;
     presets = presets.filter(function (x) { return x.id !== editId; }); savePresets();
     Object.keys(apiCfg).forEach(function (k) { if (apiCfg[k] && apiCfg[k].id === editId) delete apiCfg[k]; });
-    lsSet('maomao.api', apiCfg); paintApi(); openUsePage(curUse); toast('删掉啦');
+    lsSet('maomao.api', apiCfg);
+    if (providerId === editId) { providerId = null; lsSet('maomao.apiProvider', null); }
+    paintApi(); if (editFrom === 'provider') openProviderPage(); else openUsePage(curUse); toast('删掉啦');
   });
-  $('editBack').addEventListener('click', function () { goPage('use'); });
-  $('useNew').addEventListener('click', function () { openEditor(null); });
+  $('editBack').addEventListener('click', function () { goPage(editFrom); });
+  $('useNew').addEventListener('click', function () { editFrom = 'use'; openEditor(null); });
   $('useFollowRow').addEventListener('click', function () {
     delete apiCfg[curUse];
     lsSet('maomao.api', apiCfg);
@@ -739,8 +803,8 @@
     else location.href = '../';
   });
   window.apiBack = function () {
-    if (curPage === 'edit') { goPage('use'); return true; }
-    if (curPage === 'use') { goPage('api'); return true; }
+    if (curPage === 'edit') { goPage(editFrom); return true; }
+    if (curPage === 'use' || curPage === 'provider') { goPage('api'); return true; }
     return false;
   };
 })();
