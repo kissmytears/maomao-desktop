@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>API</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  :root {
+    --bg: #f7f7f8; --card: #ffffff; --ink: #2b2e35; --sub: #9a9da6;
+    --line: rgba(60,64,72,.07);
+    --sans: "PingFang TC", "PingFang SC", -apple-system, "Microsoft YaHei", sans-serif;
+  }
+  html, body { margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-weight: 400; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 54px) 16px calc(env(safe-area-inset-bottom, 0px) + 36px); }
+  .top { position: relative; display: flex; align-items: center; justify-content: center; padding: 2px 2px 16px; min-height: 44px; }
+  .back { position: absolute; left: 0; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #efeff1; display: grid; place-items: center; color: var(--ink); cursor: pointer; font-size: 0; padding: 0; }
+  h1 { font-size: 19px; font-weight: 600; letter-spacing: .04em; margin: 0; line-height: 1.15; }
+  .page { display: none; } .page.in { display: block; }
+  .foot { text-align: center; color: var(--sub); font-size: 13.5px; font-weight: 300; margin-top: 26px; line-height: 1.9; }
+  .foot button { border: 0; background: none; font: inherit; color: inherit; cursor: pointer; padding: 0; }
+  .group { background: var(--card); border-radius: 18px; overflow: hidden; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(60,64,72,.04); }
+  .group-label { font-size: 12.5px; color: var(--sub); margin: 18px 6px 8px; letter-spacing: .08em; }
+  .row { display: flex; align-items: center; gap: 13px; width: 100%; border: 0; background: none; text-align: left;
+         padding: 17px 18px; font: inherit; color: inherit; cursor: pointer; position: relative; }
+  .row + .row::before { content: ""; position: absolute; left: 68px; right: 0; top: 0; height: 1px; background: var(--line); }
+  .row:active { background: rgba(60,64,72,.035); }
+  .ic { flex: none; width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; color: #3a3d44; background: #f0f0f2; }
+  .ic svg { width: 20px; height: 20px; }
+  .name { flex: 1; font-size: 16.5px; font-weight: 500; }
+  .val { font-size: 14px; color: var(--sub); font-weight: 300; }
+  .chev { color: #c6c8ce; display: flex; } .chev svg { width: 8px; height: 14px; } .back svg { width: 9px; height: 16px; }
+  /* 主页卡 */
+  .profile { display: flex; flex-direction: column; align-items: center; width: 100%; border: 0; text-align: center; cursor: pointer;
+             background: var(--card); border-radius: 24px; padding: 20px 18px 18px; font: inherit; color: inherit;
+             box-shadow: 0 1px 3px rgba(60,64,72,.04); margin-bottom: 20px; }
+  .profile:active { background: #fbfbfc; }
+  .avatar { flex: none; width: 72px; height: 72px; border-radius: 50%; overflow: hidden; background: #f2e7eb;
+            display: grid; place-items: center; color: #c98a9c; }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .avatar svg { width: 52px; height: 52px; }
+  .p-name { display: block; font-size: 20px; font-weight: 700; letter-spacing: .01em; margin-top: 12px; }
+  .p-sub { font-size: 14px; color: var(--sub); margin-top: 7px; font-weight: 300; }
+  /* 开关 */
+  .switch { flex: none; width: 51px; height: 31px; border-radius: 99px; background: #e3e4e8; position: relative; transition: background .2s; }
+  .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%;
+                   background: #fff; box-shadow: 0 1px 4px rgba(60,64,72,.22); transition: left .2s; }
+  .switch.on { background: #34c759; }
+  .switch.on::after { left: 22px; }
+  /* 编辑主页弹窗 */
+  .scrim { position: fixed; inset: 0; background: rgba(60,64,72,.28); opacity: 0; pointer-events: none; transition: opacity .22s; z-index: 9; }
+  .scrim.open { opacity: 1; pointer-events: auto; }
+  .sheet { position: fixed; left: 50%; bottom: 0; transform: translate(-50%, 105%); width: min(100%, 640px); z-index: 10;
+           background: #fff; border-radius: 24px 24px 0 0; padding: 20px 20px calc(env(safe-area-inset-bottom, 0px) + 22px);
+           transition: transform .26s ease; }
+  .sheet.open { transform: translate(-50%, 0); }
+  .sheet h2 { font-size: 16px; font-weight: 500; margin: 0 0 16px; text-align: center; }
+  .edit-ava { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 16px; }
+  .edit-ava .avatar { width: 76px; height: 76px; }
+  .edit-ava button { border: 0; background: none; color: #c98a9c; font: inherit; font-size: 13.5px; cursor: pointer; padding: 2px 6px; }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 12.5px; color: var(--sub); margin: 0 4px 6px; letter-spacing: .06em; }
+  .field input { width: 100%; border: 0; background: #f4f4f6; border-radius: 12px; padding: 12px 14px;
+                 font: inherit; font-size: 15.5px; color: var(--ink); outline: none; }
+  .sheet .actions { display: flex; gap: 10px; margin-top: 18px; }
+  .btn { flex: 1; border: 0; border-radius: 14px; padding: 13px; font: inherit; font-size: 15px; cursor: pointer; }
+  .btn.main { background: #2b2e35; color: #fff; }
+  .btn.plain { background: #f0f0f3; color: var(--ink); }
+  .btn.danger { background: none; color: #c46a7a; flex: none; width: 100%; margin-top: 6px; font-size: 13.5px; padding: 8px; }
+  .desc { font-size: 13.5px; color: var(--sub); font-weight: 300; padding: 0 18px 15px; line-height: 1.55; }
+  .state { font-size: 15px; padding: 13px 18px 16px; border-top: 1px solid var(--line); }
+  .state b { color: #34c759; font-weight: 500; } .state b.off { color: var(--sub); }
+  .total { text-align: center; padding: 24px 18px 6px; }
+  .total .num { font-size: 34px; font-weight: 700; letter-spacing: .01em; }
+  .total .cap { font-size: 13.5px; color: var(--sub); font-weight: 300; margin-top: 5px; }
+  .drow { padding: 13px 18px 11px; }
+  .drow + .drow { border-top: 1px solid var(--line); }
+  .drow .dt { display: flex; align-items: center; gap: 9px; font-size: 15.5px; }
+  .drow .dt .sz { margin-left: auto; color: var(--sub); font-weight: 500; font-size: 14.5px; }
+  .drow .bar { height: 4px; border-radius: 99px; background: #eeeef0; margin-top: 10px; overflow: hidden; }
+  .drow .bar i { display: block; height: 100%; border-radius: 99px; }
+  .dic { flex: none; width: 20px; height: 20px; display: grid; place-items: center; }
+  .dic svg { width: 18px; height: 18px; }
+  .ic.sq { color: #fff; border-radius: 9px; }
+  .ic.sq svg { width: 19px; height: 19px; }
+  .name.red { color: #e5484d; }
+  .search { display: flex; align-items: center; gap: 9px; background: #efeff1; border-radius: 99px; padding: 13px 18px; margin-bottom: 18px; color: var(--sub); }
+  .search svg { width: 17px; height: 17px; flex: none; }
+  .search input { flex: 1; border: 0; background: none; outline: none; font: inherit; font-size: 15px; color: var(--ink); min-width: 0; }
+  .search input::placeholder { color: var(--sub); font-weight: 300; }
+  #pg-main .group { background: none; box-shadow: none; overflow: visible; }
+  #pg-main .row { background: #ececee; border-radius: 20px; margin-bottom: 10px; padding: 19px 20px; }
+  #pg-main .row + .row::before { display: none; }
+  #pg-main .ic { background: none; width: 26px; height: 26px; color: #55585f; }
+  #pg-main .row.hide { display: none; }
+  .profile { flex-direction: row; align-items: center; text-align: left; gap: 13px; padding: 13px 16px; border-radius: 20px; margin-bottom: 14px; }
+  .profile .avatar { width: 50px; height: 50px; }
+  .profile .avatar svg { width: 36px; height: 36px; }
+  .p-text { flex: 1; min-width: 0; }
+  .p-name { font-size: 17px; font-weight: 600; margin-top: 0; }
+  .p-sub { margin-top: 3px; font-size: 13px; color: #a3a6ad; }
+  /* 子页面也照图三：分开的灰白长条 */
+  .page:not(#pg-main) .group { background: none; box-shadow: none; overflow: visible; margin-bottom: 8px; }
+  .page:not(#pg-main) .row { background: #ececee; border-radius: 20px; margin-bottom: 10px; padding: 17px 20px; }
+  .page:not(#pg-main) .row + .row::before { display: none; }
+  .page:not(#pg-main) .ic.sq { background: #dcdce0 !important; color: #55585f; }
+  .page:not(#pg-main) .desc, .page:not(#pg-main) .state { background: #f0f0f2; border-radius: 16px; margin: -4px 0 10px; padding: 13px 18px; border-top: 0; }
+  .page:not(#pg-main) .group:has(.total) { background: #fff; border-radius: 22px; padding-bottom: 8px; margin-bottom: 16px; }
+  .group-label { font-size: 12px; letter-spacing: .18em; margin: 22px 4px 10px; }
+  /* 子页面照世界书那张：粗分组标题、圆图标、名字带小注释 */
+  .page:not(#pg-main) .group-label { font-size: 16px; font-weight: 700; color: var(--ink); letter-spacing: .02em; margin: 24px 2px 12px; }
+  .page:not(#pg-main) .row { background: #f0f0f2; border-radius: 22px; }
+  .page:not(#pg-main) .ic.sq { border-radius: 50%; background: #e2e2e6 !important; }
+  .rsub { display: block; font-size: 12.5px; color: var(--sub); font-weight: 300; margin-top: 3px; }
+  /* API页：邮票票根风，暖米白，不要兔子图 */
+  #pg-api .stamp { background: #fff; padding: 8px; margin: 0 8px 18px; border: 1.5px dashed #dcd8d2; border-radius: 6px; box-shadow: 0 6px 18px rgba(80,70,55,.08), 0 1px 3px rgba(80,70,55,.05); }
+  #pg-api .stamp-in { border: 1px solid #e6e3df; padding: 22px 18px 20px; text-align: center; }
+  #pg-api .stamp-title { font-size: 26px; font-weight: 600; letter-spacing: .14em; color: #2e2d2b; }
+  #pg-api .stamp-sub { font-size: 13.5px; color: #a3a09b; margin-top: 9px; letter-spacing: .06em; font-weight: 300; }
+  #pg-api .stamp-pill { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; border: 1px solid #dcd8d2;
+    border-radius: 99px; padding: 8px 18px; font-size: 13.5px; color: #6d675d; background: #fdfcfa; }
+  #pg-api .stamp-pill i { width: 6px; height: 6px; border-radius: 50%; background: #c98a9c; }
+  #pg-api .stamp-pill.ok i { background: #7fae8d; }
+  #pg-api .api-card { background: #fff; border-radius: 28px; padding: 8px 22px 14px; box-shadow: 0 6px 18px rgba(80,70,55,.07), 0 1px 3px rgba(80,70,55,.04); }
+  #pg-api .api-card-t { text-align: center; font-size: 17px; font-weight: 600; letter-spacing: .3em; text-indent: .3em;
+    color: #2e2d2b; padding: 18px 0 6px; }
+  #pg-api .api-row { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: none; text-align: left;
+    font: inherit; color: inherit; cursor: pointer; padding: 15px 2px; border-top: 1px solid #efedeb; }
+  #pg-api .api-name { flex: 1; font-size: 16px; font-weight: 600; color: #2e2d2b; }
+  #pg-api .rsub { color: #a3a09b; }
+  #pg-api .val { color: #a3a09b; }
+  #pg-api .api-note { text-align: center; font-size: 13px; color: #a3a09b; line-height: 1.8; font-weight: 300; margin: 18px 14px 0; }
+  #pg-use .stamp, #pg-edit .stamp, #pg-account .stamp, #pg-env .stamp { background: #fff; padding: 8px; margin: 0 8px 18px; border: 1.5px dashed #dcd8d2; border-radius: 6px; box-shadow: 0 6px 18px rgba(80,70,55,.08), 0 1px 3px rgba(80,70,55,.05); }
+  #pg-use .stamp-in, #pg-edit .stamp-in, #pg-account .stamp-in, #pg-env .stamp-in { border: 1px solid #e6e3df; padding: 24px 18px 22px; text-align: center; }
+  #pg-use .stamp-title, #pg-edit .stamp-title, #pg-account .stamp-title, #pg-env .stamp-title { font-size: 25px; font-weight: 600; letter-spacing: .1em; color: #2e2d2b; }
+  #pg-use .stamp-sub, #pg-edit .stamp-sub, #pg-account .stamp-sub, #pg-env .stamp-sub { font-size: 13.5px; color: #a3a09b; margin-top: 10px; letter-spacing: .06em; font-weight: 300; }
+  #pg-use .api-card, #pg-edit .api-card, #pg-account .api-card, #pg-env .api-card { background: #fff; border-radius: 28px; padding: 8px 22px 18px; box-shadow: 0 6px 18px rgba(80,70,55,.07), 0 1px 3px rgba(80,70,55,.04); }
+  #pg-use .api-card-t, #pg-edit .api-card-t, #pg-account .api-card-t, #pg-env .api-card-t { text-align: center; font-size: 17px; font-weight: 600; letter-spacing: .3em; text-indent: .3em; color: #2e2d2b; padding: 18px 0 6px; }
+  #pg-use .api-row, #pg-edit .api-row, #pg-account .api-row, #pg-env .api-row { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: none; text-align: left;
+    font: inherit; color: inherit; cursor: pointer; padding: 15px 2px; border-top: 1px solid #efedeb; }
+  #pg-use .api-name, #pg-edit .api-name, #pg-account .api-name, #pg-env .api-name { flex: 1; font-size: 16px; font-weight: 600; color: #2e2d2b; }
+  #pg-use .rsub, #pg-edit .rsub, #pg-account .rsub, #pg-env .rsub { color: #a3a09b; }
+  #pg-use .api-note, #pg-edit .api-note, #pg-account .api-note, #pg-env .api-note { text-align: center; font-size: 13.5px; color: #a3a09b; line-height: 1.8; font-weight: 300; }
+  .radio { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #cfc8bc; position: relative; }
+  .radio.on::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: #2e2d2b; }
+  .use-tabs { display: flex; justify-content: center; gap: 34px; margin-bottom: 16px; }
+  .use-tabs button { border: 0; background: none; font: inherit; font-size: 16px; color: #b3aa9c; cursor: pointer; padding: 4px 2px 8px; }
+  .use-tabs button.on { color: #2e2d2b; font-weight: 600; border-bottom: 2px solid #2e2d2b; }
+  .use-actions { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #efedeb; padding-top: 16px; margin-top: 2px; }
+  .use-actions button { font: inherit; cursor: pointer; }
+  #useTest { border: 0; background: none; color: #a3a09b; font-size: 14.5px; padding: 6px 2px; }
+  #useNew { border: 1px solid #dcd8d2; background: #fdfcfa; color: #2e2d2b; border-radius: 99px; padding: 10px 20px; font-size: 14.5px; }
+  .stamp-cat { width: 44px; height: 44px; display: block; margin: 0 auto 10px; }
+  /* 全页照邮票风：暖米白、白卡、细线、光箭头 */
+  body { background: #f5f4f3; }
+  .back { background: none; width: 40px; height: 40px; }
+  .back svg { width: 11px; height: 19px; }
+  .search { background: #efedeb; }
+  .profile { background: #fff; border-radius: 28px; box-shadow: 0 6px 18px rgba(80,70,55,.07), 0 1px 3px rgba(80,70,55,.04); }
+  #pg-main .group, .page:not(#pg-main) .group { background: #fff; border-radius: 28px; overflow: hidden;
+    box-shadow: 0 1px 4px rgba(80,70,55,.05); padding: 6px 22px 12px; margin-bottom: 16px; }
+  #pg-main .row, .page:not(#pg-main) .row { background: none; border-radius: 0; margin-bottom: 0; padding: 16px 2px; border-top: 1px solid #efedeb; }
+  #pg-main .group .row:first-child, .page:not(#pg-main) .group .row:first-child { border-top: 0; }
+  .row .ic { display: none; }
+  .name { color: #2e2d2b; font-weight: 600; }
+  .rsub { color: #a3a09b; }
+  .group-label { font-size: 15px; font-weight: 600; color: #2e2d2b; letter-spacing: .06em; margin: 22px 4px 10px; }
+  .page:not(#pg-main) .desc, .page:not(#pg-main) .state { background: none; margin: 0; padding: 4px 2px 14px; color: #a3a09b; }
+  .page:not(#pg-main) .group:has(.total) { padding: 6px 22px 14px; }
+  .switch.on { background: #7fae8d; }
+  .toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 34px); transform: translate(-50%, 16px);
+           background: rgba(43,46,53,.88); color: #fff; font-size: 13.5px; font-weight: 300; padding: 9px 16px; border-radius: 99px;
+           opacity: 0; pointer-events: none; transition: .25s; z-index: 20; white-space: nowrap; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* 照宝宝参考图：灰白不发黄、白色顶栏、邮票圆齿边、整体约80% */
+  body { background: #f4f4f5; }
+  .wrap { zoom: .8; padding-top: 0; }
+  .top { position: sticky; top: 0; z-index: 5; background: #fff; margin: 0 -16px 18px; min-height: 0;
+         padding: calc(max(env(safe-area-inset-top, 0px), 34px) + 10px) 16px 14px; box-shadow: 0 1px 0 rgba(0,0,0,.04); }
+  .top .back { left: 10px; bottom: 6px; color: #2b2b2b; }
+  h1 { font-size: 18px; font-weight: 500; letter-spacing: .02em; color: #222; }
+  .search { background: #ebebec; }
+  .profile, #pg-main .group, .page:not(#pg-main) .group, #pg-api .api-card, #pg-use .api-card, #pg-edit .api-card, #pg-account .api-card, #pg-env .api-card {
+    box-shadow: 0 1px 6px rgba(0,0,0,.05); }
+  .name, #pg-api .api-name, #pg-use .api-name, #pg-edit .api-name, #pg-account .api-name, #pg-env .api-name { font-weight: 500; color: #222; }
+  .p-name { font-weight: 500; }
+  .rsub, #pg-api .rsub, #pg-use .rsub, #pg-api .val, .val, #pg-api .stamp-sub, #pg-use .stamp-sub, #pg-api .api-note, #pg-use .api-note, #pg-edit .rsub, #pg-edit .stamp-sub, #pg-edit .api-note, #pg-account .rsub, #pg-account .stamp-sub, #pg-account .api-note, #pg-env .rsub, #pg-env .stamp-sub, #pg-env .api-note { color: #a2a2a6; }
+  #pg-main .row, .page:not(#pg-main) .row, #pg-api .api-row, #pg-use .api-row, .use-actions, #pg-edit .api-row, #pg-account .api-row, #pg-env .api-row { border-top-color: #eeeeef; }
+  /* 邮票：白底圆齿边 + 内细框 */
+  #pg-api .stamp, #pg-use .stamp, #pg-edit .stamp, #pg-account .stamp, #pg-env .stamp { border: 0; border-radius: 0; padding: 14px; margin: 0 6px 22px; background: #fff;
+    -webkit-mask: radial-gradient(circle 5px at 50% 50%, #0000 98%, #000) -6px -6px / 12px 12px round, linear-gradient(#000 0 0) 6px 6px / calc(100% - 12px) calc(100% - 12px) no-repeat;
+    -webkit-mask-composite: source-over; filter: drop-shadow(0 2px 5px rgba(0,0,0,.07)); box-shadow: none; }
+  #pg-api .stamp-in, #pg-use .stamp-in, #pg-edit .stamp-in, #pg-account .stamp-in, #pg-env .stamp-in { border: 1px solid #dedee0; }
+  #pg-api .stamp-title, #pg-use .stamp-title, #pg-edit .stamp-title, #pg-account .stamp-title, #pg-env .stamp-title { font-weight: 500; color: #222; }
+  #pg-api .stamp-pill { border-color: #dedee0; background: #fff; color: #555; font-weight: 500; }
+  #pg-api .api-card-t, #pg-use .api-card-t, #pg-edit .api-card-t, #pg-account .api-card-t, #pg-env .api-card-t { font-weight: 500; color: #222; }
+  .stamp-cat { width: 50px; height: 50px; margin-bottom: 8px; }
+  .use-tabs button { color: #a2a2a6; } .use-tabs button.on { color: #222; font-weight: 500; border-bottom-width: 1.5px; }
+  .radio { border-color: #bdbdc0; } .radio.on::after { background: #222; }
+  #useNew { border-color: #d6d6d8; background: #fff; color: #222; font-weight: 500; }
+  #useTest { color: #a2a2a6; }
+  .switch.on { background: #8e8e93; }
+
+  /* 英文小装饰 */
+  .en-cap { display: block; font-size: 10px; letter-spacing: .32em; text-indent: .32em; color: #b4b4b8; font-weight: 400; margin-bottom: 4px; font-family: "Helvetica Neue", Arial, sans-serif; }
+  .stamp-in { position: relative; }
+  .stamp-no { position: absolute; top: 10px; left: 14px; right: 14px; display: flex; justify-content: space-between;
+    font-size: 11px; letter-spacing: .16em; color: #a8a8ac; font-family: "Helvetica Neue", Arial, sans-serif; }
+  .tiny-world { text-align: center; margin: 30px 0 10px; font-family: Georgia, "Times New Roman", serif; font-size: 12px; letter-spacing: .22em; color: #bdbdc0; }
+
+  /* 卡片加一点柔和阴影 */
+  .profile, #pg-main .group, .page:not(#pg-main) .group, #pg-api .api-card, #pg-use .api-card, #pg-edit .api-card, #pg-account .api-card, #pg-env .api-card {
+    box-shadow: 0 6px 20px rgba(0,0,0,.07), 0 1px 4px rgba(0,0,0,.04); }
+  #pg-api .stamp, #pg-use .stamp, #pg-edit .stamp, #pg-account .stamp, #pg-env .stamp { filter: none; }
+  .stamp-sh { filter: drop-shadow(0 4px 10px rgba(0,0,0,.10)) drop-shadow(0 1px 2px rgba(0,0,0,.05)); }
+
+  /* 顶栏：和下面同色、不要线；返回箭头和标题对齐；标题加粗放大 */
+  .top { background: #f4f4f5; box-shadow: none; padding-bottom: 12px; }
+  .top h1 { font-size: 20px; font-weight: 600; line-height: 30px; }
+  .top .back { top: auto; bottom: 12px; height: 30px; width: 36px; display: flex; align-items: center; justify-content: flex-start; padding-left: 6px; }
+
+  /* 顶栏照「外观」页：同底色、无线、44px 一行，箭头+返回两字和标题居中对齐（不跟着80%缩小） */
+  body { background: #f4f4f6; }
+  .top { zoom: 1.25; position: sticky; top: 0; background: #f4f4f6; box-shadow: none; display: flex; align-items: center;
+         height: auto; min-height: 0; margin: 0 -13px 20px; padding: calc(env(safe-area-inset-top, 0px) + 54px) 13px 0; }
+  .top::after { content: ""; display: block; height: 44px; }
+  .top .back { position: absolute; left: 13px; top: auto; bottom: 0; height: 44px; width: auto; border-radius: 0; background: none;
+               display: flex; align-items: center; gap: 3px; padding: 0 12px 0 2px; font-size: 16px; color: #2b2b2e; }
+  .top .back svg { width: 10px; height: 17px; }
+  .top h1 { position: absolute; left: 0; right: 0; bottom: 0; line-height: 44px; font-size: 17px; font-weight: 600; color: #2b2b2e; text-align: center; letter-spacing: 0; }
+  .top .back { font-size: 0; gap: 0; padding: 0 14px 0 2px; }
+  .top h1 { pointer-events: none; } .top .back { z-index: 2; }
+  /* ===== 字重跟外观页一样：粗一点的黑体 ===== */
+  :root { --sans: "PingFang SC","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","Heiti SC",sans-serif; }
+  .foot, .val, .p-sub, .desc, .total .cap, .search input::placeholder, .rsub,
+  #pg-api .stamp-sub, #pg-api .api-note, #pg-use .stamp-sub, #pg-use .api-note, .toast, #pg-edit .stamp-sub, #pg-edit .api-note, #pg-account .stamp-sub, #pg-account .api-note, #pg-env .stamp-sub, #pg-env .api-note { font-weight: 400; }
+  .name, #pg-api .api-name, #pg-use .api-name, .p-name, .sheet h2, #pg-edit .api-name, #pg-account .api-name, #pg-env .api-name { font-weight: 600; }
+  h1, #pg-api .stamp-title, #pg-use .stamp-title, #pg-api .api-card-t, #pg-use .api-card-t,
+  .use-tabs button.on, #useNew, #pg-api .stamp-pill, .drow .dt .sz, .state b, #pg-edit .stamp-title, #pg-edit .api-card-t, #pg-account .stamp-title, #pg-account .api-card-t, #pg-env .stamp-title, #pg-env .api-card-t { font-weight: 600; }
+  .page:not(#pg-main) .group-label, .group-label { font-weight: 700; }
+  /* ===== 套装编辑页：跟邮票页一套 ===== */
+  .ed-row { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: none; text-align: left; font: inherit; color: inherit;
+            padding: 14px 2px; border-top: 1px solid #eeeeef; cursor: default; }
+  button.ed-row { cursor: pointer; }
+  .ed-col { flex-direction: column; align-items: stretch; gap: 10px; }
+  .ed-line { display: flex; align-items: center; justify-content: space-between; }
+  .ed-line b { font-size: 15px; font-weight: 600; color: #222; font-variant-numeric: tabular-nums; }
+  .ed-k { flex: none; min-width: 64px; font-size: 16px; font-weight: 600; color: #222; }
+  .ed-row input:not([type=range]) { flex: 1; min-width: 0; border: 0; background: none; outline: none; font: inherit; font-size: 15.5px; color: #222; text-align: right; padding: 4px 0; }
+  .ed-row input::placeholder { color: #b4b4b8; }
+  .ed-u { flex: none; font-size: 13.5px; color: #a8a8ac; }
+  .ed-tip { font-size: 12.5px; color: #a8a8ac; margin-top: -2px; }
+  .eye { flex: none; border: 1px solid #dedee0; background: #fff; color: #555; border-radius: 99px; padding: 5px 13px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border: 1px solid #e4e4e6; background: #fafafb; color: #555; border-radius: 99px; padding: 7px 14px; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+  .chip.on { background: #222; border-color: #222; color: #fff; }
+  .mlist { max-height: 210px; overflow: auto; padding: 0 0 6px; }
+  .mlist:empty { display: none; }
+  #pg-edit .api-card { margin-bottom: 16px; }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 4px; border-radius: 99px; outline: none; margin: 4px 0;
+    background: linear-gradient(#222, #222) 0 / var(--fill, 50%) 100% no-repeat, #e6e6e8; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 5px rgba(0,0,0,.22); }
+  input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 1px 5px rgba(0,0,0,.22); }
+  .ed-acts { display: flex; gap: 12px; margin: 22px 6px 6px; }
+  .ed-btn { flex: 1; height: 50px; border-radius: 25px; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
+  .ed-btn.ghost { border: 1px solid #dedee0; background: #fff; color: #222; }
+  .ed-btn.dark { border: 0; background: #222; color: #fff; }
+  .ed-del { display: block; margin: 10px auto 30px; border: 0; background: none; font: inherit; font-size: 14px; color: #c46a7a; padding: 8px 14px; cursor: pointer; }
+  .pr-row { cursor: pointer; }
+  .pr-edit { flex: none; border: 1px solid #dedee0; background: #fff; color: #555; border-radius: 99px; padding: 5px 13px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+  /* ===== 目录照 iOS 设置：小图标分组 + 中文后面带英文注释 ===== */
+  i.en { font-style: normal; font-weight: 400; font-size: .72em; color: #a8a8ac; margin-left: .45em; letter-spacing: .02em; }
+  .api-card-t i.en { display: block; margin: 3px 0 0; font-size: 11px; letter-spacing: .2em; text-indent: .2em; }
+  .stamp-sub i.en { font-size: 11px; }
+  .ed-k i.en { display: block; margin: 2px 0 0; font-size: 11px; }
+  .tile { flex: none; width: 30px; height: 30px; border-radius: 9px; background: #e9e9ec; color: #5c5c62; display: grid; place-items: center; }
+  .tile svg { width: 18px; height: 18px; }
+  #pg-main .group { background: #fff; border-radius: 28px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,.07), 0 1px 4px rgba(0,0,0,.04); margin-bottom: 16px; }
+  #pg-main .row { background: none; border-radius: 0; margin: 0; padding: 14px 18px; gap: 14px; position: relative; }
+  #pg-main .row + .row::before { content: ""; position: absolute; left: 62px; right: 0; top: 0; height: 1px; background: #eeeeef; }
+  #pg-main .row .name { font-size: 16px; font-weight: 600; color: #222; }
+  #pg-main .val { font-size: 14px; color: #a8a8ac; max-width: 42%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .search { background: #fff; box-shadow: 0 1px 3px rgba(60,64,72,.04); }
+  .acct { background: #fff; border-radius: 28px; box-shadow: 0 6px 20px rgba(0,0,0,.07), 0 1px 4px rgba(0,0,0,.04); margin-bottom: 16px; overflow: hidden; }
+  .acct-main { display: flex; align-items: center; gap: 16px; width: 100%; border: 0; background: none; font: inherit; color: inherit; text-align: left; padding: 18px 18px 16px; cursor: pointer; }
+  .acct-stamp { flex: none; padding: 6px; filter: drop-shadow(0 2px 4px rgba(60,64,72,.14)); background: radial-gradient(circle at 4px 4px, transparent 2.4px, #fff 2.9px) -4px -4px / 8px 8px; }
+  .acct-stamp .avatar { width: 58px; height: 58px; border-radius: 3px; display: grid; place-items: center; background: #efeff1; color: #9a9aa0; overflow: hidden; }
+  .acct-stamp .avatar svg { width: 30px; height: 30px; } .acct-stamp .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .acct .p-text { flex: 1; min-width: 0; }
+  .acct .p-name { font-size: 19px; font-weight: 700; color: #222; margin: 0; }
+  .acct .p-sub { display: block; font-size: 13.5px; color: #8e8e93; margin-top: 5px; }
+  .acct-tip { display: flex; align-items: center; width: 100%; border: 0; border-top: 1px solid #eeeeef; background: none; font: inherit; text-align: left; padding: 14px 18px; cursor: pointer; color: #222; font-size: 15px; font-weight: 600; }
+  .acct-tip > span:first-child { flex: none; }
+  .acct-tip i.en { flex: 1; }
+  .acct-tip.done { color: #8e8e93; font-weight: 400; }
+  .seg { display: flex; background: #efeff1; border-radius: 99px; padding: 3px; margin-left: auto; }
+  .seg b { font-weight: 600; font-size: 13px; color: #8e8e93; padding: 5px 13px; border-radius: 99px; }
+  .seg b.on { background: #fff; color: #222; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+  #pg-main .row .name { flex: 1; }
+  /* 账号页 */
+  .ac-ava { display: block; margin: 4px auto 12px; border: 0; background: none; padding: 0; cursor: pointer; }
+  .ac-ava .avatar { width: 92px; height: 92px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: #efeff1; color: #8e8e93; }
+  .ac-ava .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .ac-ava .avatar svg { width: 46px; height: 46px; }
+  #pg-account .api-card, #pg-env .api-card { margin-bottom: 10px; padding-top: 2px; padding-bottom: 2px; }
+  #pg-account .api-card .ed-row:first-child, #pg-env .api-card .ed-row:first-child { border-top: 0; }
+  #pg-account .ed-k, #pg-env .ed-k { min-width: 92px; }
+  #pg-account .ed-row input, #pg-env .ed-row input { text-align: left; }
+  #pg-account .at, #pg-env .at { color: #8e8e93; font-weight: 600; margin-right: -6px; }
+  .ac-note { font-size: 12.5px; color: #a8a8ac; line-height: 1.6; margin: 0 14px 18px; }
+  .ac-label { font-size: 13.5px; font-weight: 600; color: #8e8e93; margin: 18px 14px 8px; }
+  .ac-notes textarea { width: 100%; border: 0; outline: none; resize: vertical; font: inherit; font-size: 15px; color: #222; background: none; padding: 16px 2px; line-height: 1.6; }
+  .ac-notes textarea::placeholder { color: #b4b4b8; }
+  /* API 邮票下：照 Wi-Fi 那行，打勾 + 锁 + 信号 + i */
+  .cur-card { margin-bottom: 18px; padding: 2px 20px !important; }
+  .cur-row { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: none; font: inherit; color: #222; padding: 15px 0; cursor: pointer; text-align: left; }
+  .tick { color: #222; font-size: 20px; font-weight: 700; width: 18px; }
+  .cur-name { flex: 1; font-size: 16px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cur-ic { display: grid; place-items: center; color: #222; } .cur-ic svg { width: 17px; height: 17px; }
+  .cur-ic.info { color: #8e8e93; } .cur-ic.info svg { width: 21px; height: 21px; }
+  /* ===== 材质：玻璃 ===== */
+  html.glass body { background: linear-gradient(160deg, #eef0f4, #e6e8ee 45%, #f1f1f4); background-attachment: fixed; }
+  html.glass .top { background: rgba(244,244,247,.55) !important; -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); }
+  html.glass #pg-main .group, html.glass .acct, html.glass .search, html.glass .api-card, html.glass .stamp, html.glass .group:has(.total) {
+    background: rgba(255,255,255,.55) !important; -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), 0 8px 24px rgba(60,64,72,.08) !important; }
+  html.glass .page:not(#pg-main) .row { background: rgba(255,255,255,.5); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+  html.glass .tile { background: rgba(255,255,255,.7); }
+  /* 卡片窄一点：两边留多些 */
+  .wrap { padding-left: 32px; padding-right: 32px; }
+  .top { margin-left: -32px !important; margin-right: -32px !important; }
+  .cur-st { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: #222; flex: none; }
+  .cur-st i { width: 7px; height: 7px; border-radius: 50%; background: #34c759; box-shadow: 0 0 0 3px rgba(52,199,89,.15); }
+  .cur-st em { font-style: normal; font-weight: 400; font-size: 11px; color: #a8a8ac; }
+  .cur-st.off { color: #a2a2a6; } .cur-st.off i { background: #c7c7cc; box-shadow: none; }
+  #edModels { max-height: 320px; }
+  #edModels .m-row { cursor: pointer; }
+  #edModels .m-row .ed-k { flex: 1; min-width: 0; font-weight: 500; font-size: 15px; overflow-wrap: anywhere; }
+
+  /* ── 新卡片套件 kc（环境感知起用）── */
+  .kc { background: #fff; border-radius: 28px; padding: 22px 22px 22px; margin-bottom: 18px; box-shadow: 0 6px 20px rgba(0,0,0,.07); }
+  .kc-h { display: flex; align-items: center; gap: 14px; }
+  .kc-ic { flex: none; width: 46px; height: 46px; border-radius: 15px; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.08); display: grid; place-items: center; color: #3a3a3d; }
+  .kc-ic svg { width: 24px; height: 24px; }
+  .kc-t { flex: 1; font-size: 17px; font-weight: 700; color: #222; }
+  .kc-t i.en, .kc-k i.en, .kc-l i.en, .kc-s span i.en { font-style: normal; font-weight: 400; font-size: 11px; color: #a2a2a6; margin-left: 6px; letter-spacing: .04em; }
+  .kc-t0 { font-size: 16px; }
+  .pill { flex: none; min-width: 52px; text-align: center; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 6px 12px; border-radius: 99px; background: #ececef; color: #a2a2a6; }
+  .pill.on { background: #2b2b2e; color: #fff; }
+  .kc-d { margin: 14px 0 4px; font-size: 14px; line-height: 1.7; color: #9a9a9f; font-weight: 400; }
+  .kc-row { display: flex; align-items: center; width: 100%; border: 0; background: none; font: inherit; color: inherit; padding: 14px 0 4px; cursor: pointer; text-align: left; }
+  .kc-k { flex: 1; font-size: 15.5px; font-weight: 600; color: #333; }
+  #pg-env .switch.on { background: #2b2b2e; }
+  .kc-now { margin-top: 14px; padding: 12px 16px; border-radius: 16px; background: #f5f5f7; font-size: 14px; color: #6e6e73; }
+  .kc-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+  .kc-f { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .kc-l { font-size: 13px; font-weight: 600; color: #8a8a8f; padding-left: 4px; }
+  .kc-f input { width: 100%; min-width: 0; border: 0; outline: 0; background: #f5f5f7; border-radius: 16px; padding: 14px 16px; font: inherit; font-size: 15.5px; color: #222; }
+  .kc-f input::placeholder { color: #b8b8bd; }
+  .kc-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; border: 0; background: none; padding: 4px; font: inherit; font-size: 13.5px; color: #8a8a8f; cursor: pointer; }
+  .kc-link svg { width: 16px; height: 16px; }
+  .kc-rf { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.09); display: grid; place-items: center; color: #3a3a3d; cursor: pointer; }
+  .kc-rf svg { width: 20px; height: 20px; } .kc-rf.spin svg { animation: kcspin .8s linear infinite; }
+  @keyframes kcspin { to { transform: rotate(360deg); } }
+  .kc-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+  .kc-s { background: #f5f5f7; border-radius: 20px; padding: 18px 6px 14px; display: flex; flex-direction: column; align-items: center; gap: 6px; color: #8a8a8f; }
+  .kc-s svg { width: 24px; height: 24px; }
+  .kc-s b { font-size: 22px; font-weight: 700; color: #222; }
+  .kc-s span { font-size: 12px; text-align: center; }
+  .kc-s span i.en { display: block; margin: 2px 0 0; }
+  .kc-foot { margin-top: 14px; font-size: 13px; color: #9a9a9f; display: flex; align-items: center; gap: 8px; }
+  .kc-foot i { width: 6px; height: 6px; border-radius: 50%; background: #c7c7cc; flex: none; } .kc-foot.ok i { background: #8e8e93; }
+  .kc-pre { margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: #f5f5f7; font-size: 14px; line-height: 1.75; color: #555; white-space: pre-wrap; }
+  .kc-pre.off { color: #b0b0b5; }
+  html.glass .kc { background: rgba(255,255,255,.62); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); }
+  /* 宽度锁死：只许上下滑。溢出源头是 .wrap zoom:.8 里 .top zoom:1.25（净1倍）
+     还用 -32px 负边距，实际撑出 32px 而 wrap 内边距只剩 25.6px，两边各多 6.4px */
+  html, body { width: 100%; max-width: 100vw; overflow-x: hidden; }
+  *, *::before, *::after { box-sizing: border-box; }
+  .wrap { width: 100%; max-width: min(640px, 100vw); }
+  .top { margin-left: -25.6px !important; margin-right: -25.6px !important; max-width: 100vw; }
+  .toast { max-width: calc(100vw - 32px); white-space: normal; text-align: center; }
+  .sheet { max-width: 100vw; }
+  img, input, textarea, select { max-width: 100%; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="page in" id="pg-api">
+    <div class="top"><button class="back" id="apiBack" type="button"><svg viewBox="0 0 11 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 1.5 2 9.5l7.5 8"/></svg></button><h1>API设置</h1></div>
+    <div class="stamp-sh"><div class="stamp">
+      <div class="stamp-in"><div class="stamp-no"><span>No.000</span><span>API</span></div>
+        <svg class="stamp-cat" viewBox="5 2 60 60" fill="none" stroke="#7d7d82" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 25.5C19.6 22.4 19.2 18.2 20.4 13.6L21.6 8.2C24 10.4 25.6 11.9 26.8 13C28.6 12.2 30.8 11.9 32.6 12.3L36.2 8.9C37 12.4 37.2 15.6 36.8 18.6C36.4 22.6 34.6 25.6 32.2 27.3C37.6 29.4 42.6 34.4 43.9 41.2C45 47 42.4 52.6 37.4 54.6C34.6 55.6 30 55.8 26.2 55.6C22.8 55.4 21.4 54 21.6 51.4C22 46.6 23.6 41.8 24.8 37.6C25.4 35.2 25 32.8 23.8 30.6C23 29 22.2 27.4 21.5 25.5Z"/>
+<path d="M30.4 55.4C30.2 50.6 29.8 46.8 28.6 43.6"/>
+<path d="M42.6 50.6C47.4 51.6 51.8 50 53.4 46.4C54.6 43.6 53.4 40.8 50.8 40.6"/>
+<path d="M25.4 19.6C26 20.2 26.8 20.2 27.4 19.6"/>
+<path d="M31.2 19.4C31.8 20 32.6 20 33.2 19.4"/>
+<path d="M28.8 22.6L29.4 23.2L30 22.6"/></svg>
+        <div class="stamp-title">API</div>
+        <div class="stamp-sub" id="apiStampSub">默认 · 还没设置</div>
+        
+      </div>
+    </div></div>
+    <div class="api-card cur-card">
+      <button class="cur-row" data-use="main" type="button"><span class="tick" id="curTick">✓</span><span class="cur-name" id="curName">还没选套装</span><span class="cur-st" id="curLock"><i></i>在线<em>Online</em></span></button>
+    </div>
+    <div class="api-card">
+      <div class="api-card-t">用途<i class="en">Usage</i></div>
+      <button class="api-row" data-use="main" type="button"><span class="api-name">主API<span class="rsub">聊天、角色回复都用它</span></span><span class="val" data-use-val="main">默认</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button><button class="api-row" data-use="sub" type="button"><span class="api-name">副API<span class="rsub">朋友圈、论坛、外卖这类后台小任务</span></span><span class="val" data-use-val="sub">跟随主API</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button><button class="api-row" data-use="memory" type="button"><span class="api-name">记忆<span class="rsub">传统记忆用它总结聊天</span></span><span class="val" data-use-val="memory">跟随主API</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button><button class="api-row" data-use="meet" type="button"><span class="api-name">见面<span class="rsub">见面模式的长文描写用</span></span><span class="val" data-use-val="meet">跟随主API</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button><button class="api-row" data-use="vision" type="button"><span class="api-name">识图<span class="rsub">看你发的图片</span></span><span class="val" data-use-val="vision">跟随主API</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button><button class="api-row" data-use="image" type="button"><span class="api-name">生图<span class="rsub">朋友圈配图、角色自拍</span></span><span class="val" data-use-val="image">未设置</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button><button class="api-row" data-use="voice" type="button"><span class="api-name">语音<span class="rsub">角色发语音</span></span><span class="val" data-use-val="voice">未设置</span><span class="chev"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 5 5.5-5 5.5"/></svg></span></button>
+    </div>
+    <p class="api-note">点进每个用途选套装、新建或删除。没选套装的跟着主API走，生图、语音和向量记忆要单独选。</p>
+  </div>
+
+  <div class="page" id="pg-use">
+    <div class="top"><button class="back" id="useBack" type="button"><svg viewBox="0 0 11 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 1.5 2 9.5l7.5 8"/></svg></button><h1 id="useTitle">主API</h1></div>
+    <div class="stamp-sh"><div class="stamp"><div class="stamp-in"><div class="stamp-no"><span id="useNo">No.001</span><span id="useEn">MAIN</span></div>
+      <svg class="stamp-cat" viewBox="5 2 60 60" fill="none" stroke="#7d7d82" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 25.5C19.6 22.4 19.2 18.2 20.4 13.6L21.6 8.2C24 10.4 25.6 11.9 26.8 13C28.6 12.2 30.8 11.9 32.6 12.3L36.2 8.9C37 12.4 37.2 15.6 36.8 18.6C36.4 22.6 34.6 25.6 32.2 27.3C37.6 29.4 42.6 34.4 43.9 41.2C45 47 42.4 52.6 37.4 54.6C34.6 55.6 30 55.8 26.2 55.6C22.8 55.4 21.4 54 21.6 51.4C22 46.6 23.6 41.8 24.8 37.6C25.4 35.2 25 32.8 23.8 30.6C23 29 22.2 27.4 21.5 25.5Z"/>
+<path d="M30.4 55.4C30.2 50.6 29.8 46.8 28.6 43.6"/>
+<path d="M42.6 50.6C47.4 51.6 51.8 50 53.4 46.4C54.6 43.6 53.4 40.8 50.8 40.6"/>
+<path d="M25.4 19.6C26 20.2 26.8 20.2 27.4 19.6"/>
+<path d="M31.2 19.4C31.8 20 32.6 20 33.2 19.4"/>
+<path d="M28.8 22.6L29.4 23.2L30 22.6"/></svg>
+      <div class="stamp-title" id="useStampTitle">主API</div>
+      <div class="stamp-sub" id="useStampSub">还没选套装</div>
+    </div></div></div>
+    <p class="api-note" id="useDesc" style="margin:0 14px 18px"></p>
+    <div class="use-tabs" id="useTabs" style="display:none"></div>
+    <div class="api-card">
+      <div class="api-card-t">用哪个套装<i class="en">Preset</i></div>
+      <button class="api-row" id="useFollowRow" type="button">
+        <span class="radio" id="useFollowRadio"></span>
+        <span class="api-name">跟随主API<span class="rsub">地址、Key、模型都用主API的</span></span>
+      </button>
+      <div id="usePresets"></div>
+      <div class="use-actions">
+        <button id="useTest" type="button">测试连接</button>
+        <button id="useNew" type="button">＋ 新建套装</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="page" id="pg-edit">
+    <div class="top"><button class="back" id="editBack" type="button"><svg viewBox="0 0 11 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 1.5 2 9.5l7.5 8"/></svg></button><h1 id="editTitle">新建套装</h1></div>
+    <div class="stamp-sh"><div class="stamp"><div class="stamp-in"><div class="stamp-no"><span id="editNo">No.001</span><span>PRESET</span></div>
+      <svg class="stamp-cat" viewBox="5 2 60 60" fill="none" stroke="#7d7d82" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 25.5C19.6 22.4 19.2 18.2 20.4 13.6L21.6 8.2C24 10.4 25.6 11.9 26.8 13C28.6 12.2 30.8 11.9 32.6 12.3L36.2 8.9C37 12.4 37.2 15.6 36.8 18.6C36.4 22.6 34.6 25.6 32.2 27.3C37.6 29.4 42.6 34.4 43.9 41.2C45 47 42.4 52.6 37.4 54.6C34.6 55.6 30 55.8 26.2 55.6C22.8 55.4 21.4 54 21.6 51.4C22 46.6 23.6 41.8 24.8 37.6C25.4 35.2 25 32.8 23.8 30.6C23 29 22.2 27.4 21.5 25.5Z"/>
+<path d="M30.4 55.4C30.2 50.6 29.8 46.8 28.6 43.6"/>
+<path d="M42.6 50.6C47.4 51.6 51.8 50 53.4 46.4C54.6 43.6 53.4 40.8 50.8 40.6"/>
+<path d="M25.4 19.6C26 20.2 26.8 20.2 27.4 19.6"/>
+<path d="M31.2 19.4C31.8 20 32.6 20 33.2 19.4"/>
+<path d="M28.8 22.6L29.4 23.2L30 22.6"/></svg>
+      <div class="stamp-title" id="editStampTitle">新套装</div>
+      <div class="stamp-sub" id="editStampSub">还没填模型</div>
+    </div></div></div>
+
+    <div class="api-card">
+      <div class="api-card-t">连接<i class="en">Basic</i></div>
+      <label class="ed-row"><span class="ed-k">名字<i class="en">Name</i></span><input id="edName" maxlength="24" placeholder="比如 默认"></label>
+      <div class="ed-row ed-col"><span class="ed-k">服务商<i class="en">Provider</i></span>
+        <div class="chips" id="edProv"></div></div>
+      <label class="ed-row"><span class="ed-k">地址<i class="en">Base URL</i></span><input id="edBase" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://api.deepseek.com"></label>
+      <div class="ed-row"><span class="ed-k">密钥<i class="en">API Key</i></span><input id="edKey" type="password" autocapitalize="off" spellcheck="false" placeholder="只存在这台手机里"><button class="eye" id="edEye" type="button" aria-label="显示Key">显示</button></div>
+    </div>
+
+    <div class="api-card">
+      <div class="api-card-t">模型<i class="en">Model</i></div>
+      <div class="ed-row"><span class="ed-k">模型<i class="en">Model</i></span><input id="edModel" autocapitalize="off" spellcheck="false" placeholder="deepseek-flash"><button class="eye" id="edFetch" type="button">拉取</button></div>
+      <div class="ed-row" id="edFindRow" style="display:none"><input id="edFind" autocapitalize="off" spellcheck="false" placeholder="搜索模型" style="text-align:left"></div>
+      <div class="mlist" id="edModels"></div>
+    </div>
+
+    <div class="api-card">
+      <div class="api-card-t">参数<i class="en">Params</i></div>
+      <div class="ed-row ed-col"><div class="ed-line"><span class="ed-k">温度<i class="en">Temperature</i></span><b id="vTemp"></b></div><input type="range" id="edTemp" min="0" max="2" step="0.05"><span class="ed-tip">越高越放飞，越低越稳。聊天常用 0.8 到 1</span></div>
+      <div class="ed-row ed-col"><div class="ed-line"><span class="ed-k">Top P</span><b id="vTopP"></b></div><input type="range" id="edTopP" min="0" max="1" step="0.01"><span class="ed-tip">一般不动，留 1 就好</span></div>
+      <label class="ed-row"><span class="ed-k">最大输出<i class="en">Max Tokens</i></span><input id="edMax" type="number" inputmode="numeric" placeholder="不限"><span class="ed-u">tokens</span></label>
+      <label class="ed-row"><span class="ed-k">上下文<i class="en">Context</i></span><input id="edCtx" type="number" inputmode="numeric" placeholder="不限"><span class="ed-u">条消息</span></label>
+      <button class="ed-row" id="edStreamRow" type="button"><span class="ed-k" style="flex:1">流式输出<i class="en">Stream</i><span class="rsub">一个字一个字蹦出来</span></span><span class="switch" id="edStream"></span></button>
+    </div>
+
+    <div class="ed-acts">
+      <button class="ed-btn ghost" id="edTest" type="button">测试连接</button>
+      <button class="ed-btn dark" id="edSave" type="button">保存</button>
+    </div>
+    <button class="ed-del" id="edDel" type="button">删除这个套装</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var toastT = null;
+  function toast(msg) {
+    var t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+  function lsGet(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { toast('存不下啦'); return false; } }
+  /* 材质跟设置页同一个开关（maomao.sys.material） */
+  var sys = lsGet('maomao.sys', {}) || {};
+  document.documentElement.classList.toggle('glass', sys.material === 'glass');
+
+  var curPage = 'api';
+  function goPage(name) {
+    curPage = name;
+    Array.prototype.forEach.call(document.querySelectorAll('.page'), function (p) {
+      p.classList.toggle('in', p.id === 'pg-' + name);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  /* API 用途套装：存在 maomao.api，key 只在这台手机 */
+  var apiCfg = lsGet('maomao.api', {}) || {};
+  var USE_LABEL = { main: '主API', sub: '副API', memory: '记忆', meet: '见面', vision: '识图', image: '生图', voice: '语音' };
+  function paintApi() {
+    Object.keys(USE_LABEL).forEach(function (k) {
+      var p = apiCfg[k];
+      document.querySelectorAll('[data-use-val="' + k + '"]').forEach(function (el) {
+        el.textContent = p && p.name ? p.name : (k === 'main' ? '默认' : (k === 'image' || k === 'voice' ? '未设置' : '跟随主API'));
+      });
+    });
+    var m = apiCfg.main || {};
+    $('apiStampSub').textContent = (m.name || '默认') + ' · ' + (m.model || '还没设置');
+    $('curName').textContent = m.name ? m.name + (m.model ? ' · ' + m.model : '') : '还没选套装';
+    $('curTick').style.visibility = m.key ? 'visible' : 'hidden';
+    var on = !!(m.key && m.base); $('curLock').classList.toggle('off', !on); $('curLock').innerHTML = on ? '<i></i>在线<em>Online</em>' : '<i></i>离线<em>Offline</em>';
+  }
+  paintApi();
+  var curUse = 'main';
+  var USE_DESC = {
+    main: '聊天、角色回复都用它。主API填好，其他用途没单独选的都跟着它走。',
+    sub: '朋友圈、论坛、外卖这类后台小任务用它，不占主API。',
+    memory: '传统记忆用它总结聊天，向量记忆用 embedding 模型按意思找回。',
+    meet: '见面模式的长文描写用它，写得慢一点没关系，要写得好。',
+    vision: '看你发的图片，聊天模型看不懂图时单独选一个识图套装。',
+    image: '朋友圈配图、角色自拍。聊天模型不会画画，要单独选一个生图套装。',
+    voice: '角色发语音。聊天模型不会说话，要单独选一个语音套装。'
+  };
+  var USE_TABS = { memory: ['传统记忆', '向量记忆'], voice: ['OpenAI 兼容', 'MiniMax'] };
+  var useFrom = 'api';
+  function openUsePage(k) {
+    useFrom = 'api';
+    curUse = k;
+    var p = apiCfg[k] || null;
+    $('useTitle').textContent = USE_LABEL[k];
+    $('useStampTitle').textContent = USE_LABEL[k];
+    var EN = { main: 'MAIN', sub: 'SUB', memory: 'MEMORY', meet: 'MEET', vision: 'VISION', image: 'IMAGE', voice: 'VOICE' };
+    var ks = Object.keys(USE_LABEL);
+    $('useNo').textContent = 'No.' + String(ks.indexOf(k) + 1).padStart(3, '0');
+    $('useEn').textContent = EN[k] || '';
+    $('useStampSub').textContent = p ? ((p.name || '默认') + ' · ' + (p.model || '还没填模型')) : (k === 'main' ? '还没填 Key' : '还没选套装');
+    $('useDesc').textContent = USE_DESC[k];
+    var tabs = USE_TABS[k];
+    $('useTabs').style.display = tabs ? '' : 'none';
+    if (tabs) $('useTabs').innerHTML = tabs.map(function (t, i) {
+      return '<button type="button" class="' + (i === 0 ? 'on' : '') + '">' + t + '</button>';
+    }).join('');
+    $('useFollowRow').style.display = k === 'main' ? 'none' : '';
+    $('useFollowRadio').classList.toggle('on', !p && k !== 'main');
+    if (typeof renderPresets === 'function') renderPresets();
+    goPage('use');
+  }
+  document.querySelectorAll('[data-use]').forEach(function (r) {
+    r.addEventListener('click', function () { openUsePage(r.dataset.use); });
+  });
+  $('useTabs').addEventListener('click', function (e) {
+    if (e.target.tagName !== 'BUTTON') return;
+    this.querySelectorAll('button').forEach(function (b) { b.classList.remove('on'); });
+    e.target.classList.add('on');
+  });
+  /* 套装库：maomao.apiPresets 存全部套装；maomao.api[用途] 存选中那套的完整拷贝（别的 App 直接读它） */
+  var presets = lsGet('maomao.apiPresets', null);
+  if (!Array.isArray(presets)) {
+    presets = []; var seen = {};
+    Object.keys(apiCfg).forEach(function (k) {
+      var c = apiCfg[k]; if (!c || typeof c !== 'object') return;
+      var sig = [c.name, c.base, c.key, c.model].join('|');
+      if (!seen[sig]) { seen[sig] = 'p' + Date.now().toString(36) + presets.length; presets.push(Object.assign({ id: seen[sig] }, c)); }
+      c.id = seen[sig];
+    });
+    lsSet('maomao.apiPresets', presets); lsSet('maomao.api', apiCfg);
+  }
+  var DEF = { temp: 0.9, topP: 1, freq: 0, pres: 0, max: '', ctx: '', stream: true };
+  var PROV = [
+    ['DeepSeek', 'https://api.deepseek.com'], ['OpenAI', 'https://api.openai.com/v1'],
+    ['Gemini', 'https://generativelanguage.googleapis.com/v1beta/openai'], ['硅基流动', 'https://api.siliconflow.cn/v1'],
+    ['OpenRouter', 'https://openrouter.ai/api/v1'], ['Kimi', 'https://api.moonshot.cn/v1'],
+    ['智谱', 'https://open.bigmodel.cn/api/paas/v4'], ['自定义', '']
+  ];
+  function savePresets() { lsSet('maomao.apiPresets', presets); }
+  function syncUses(pr) {
+    Object.keys(apiCfg).forEach(function (k) { if (apiCfg[k] && apiCfg[k].id === pr.id) apiCfg[k] = Object.assign({}, pr); });
+    lsSet('maomao.api', apiCfg);
+  }
+  function renderPresets() {
+    var cur = apiCfg[curUse]; var box = $('usePresets');
+    if (!presets.length) { box.innerHTML = '<div class="api-row" style="cursor:default"><span class="api-name" style="text-align:center;font-weight:400;color:#a3a09b;font-size:14.5px">还没有套装，点下面新建一个</span></div>'; return; }
+    box.innerHTML = presets.map(function (pr) {
+      var on = cur && cur.id === pr.id;
+      return '<div class="api-row pr-row" data-pid="' + pr.id + '"><span class="radio' + (on ? ' on' : '') + '"></span>' +
+        '<span class="api-name">' + esc(pr.name || '未命名') + '<span class="rsub">' + esc(pr.model || '还没填模型') + (pr.key ? ' · Key 已填' : ' · 还没填 Key') + '</span></span>' +
+        '<button class="pr-edit" type="button" data-edit="' + pr.id + '">编辑</button></div>';
+    }).join('');
+  }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  $('usePresets').addEventListener('click', function (e) {
+    var ed = e.target.closest('[data-edit]');
+    if (ed) { openEditor(ed.dataset.edit); return; }
+    var row = e.target.closest('[data-pid]'); if (!row) return;
+    var pr = presets.filter(function (x) { return x.id === row.dataset.pid; })[0]; if (!pr) return;
+    apiCfg[curUse] = Object.assign({}, pr); lsSet('maomao.api', apiCfg);
+    paintApi(); openUsePage(curUse); toast(USE_LABEL[curUse] + '用「' + (pr.name || '未命名') + '」啦');
+  });
+
+  var editId = null, editFrom = 'use';
+  function fmt(v, d) { return (+v).toFixed(d); }
+  function paintSliders() {
+    $('vTemp').textContent = fmt($('edTemp').value, 2); $('vTopP').textContent = fmt($('edTopP').value, 2);
+    ['edTemp', 'edTopP'].forEach(function (id) {
+      var r = $(id); r.style.setProperty('--fill', ((r.value - r.min) / (r.max - r.min) * 100) + '%');
+    });
+  }
+  function paintProv() {
+    var b = $('edBase').value.trim().replace(/\/$/, '');
+    $('edProv').innerHTML = PROV.map(function (x) {
+      var on = x[1] ? b === x[1] : (b && !PROV.some(function (y) { return y[1] && y[1] === b; }));
+      return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-base="' + x[1] + '">' + x[0] + '</button>';
+    }).join('');
+  }
+  function paintEditStamp() {
+    $('editStampTitle').textContent = $('edName').value.trim() || '新套装';
+    $('editStampSub').textContent = ($('edModel').value.trim() || '还没填模型') + ($('edKey').value.trim() ? ' · Key 已填' : '');
+  }
+  function openEditor(id) {
+    editId = id || null;
+    var pr = id ? presets.filter(function (x) { return x.id === id; })[0] : null;
+    var v = Object.assign({}, DEF, pr || {});
+    $('editTitle').textContent = pr ? '编辑套装' : '新建套装';
+    $('editNo').textContent = 'No.' + String(pr ? presets.indexOf(pr) + 1 : presets.length + 1).padStart(3, '0');
+    $('edName').value = v.name || ''; $('edBase').value = v.base || ''; $('edKey').value = v.key || ''; $('edModel').value = v.model || '';
+    $('edKey').type = 'password'; $('edEye').textContent = '显示';
+    $('edTemp').value = v.temp; $('edTopP').value = v.topP;
+    $('edMax').value = v.max || ''; $('edCtx').value = v.ctx || '';
+    $('edStream').classList.toggle('on', !!v.stream);
+    edIds = []; $('edFind').value = ''; paintMList(); $('edDel').style.display = pr ? '' : 'none';
+    paintSliders(); paintProv(); paintEditStamp();
+    goPage('edit');
+  }
+  ['edTemp', 'edTopP'].forEach(function (id) { $(id).addEventListener('input', paintSliders); });
+  ['edName', 'edModel', 'edKey'].forEach(function (id) { $(id).addEventListener('input', paintEditStamp); });
+  $('edBase').addEventListener('input', paintProv);
+  $('edProv').addEventListener('click', function (e) {
+    var c = e.target.closest('.chip'); if (!c) return;
+    $('edBase').value = c.dataset.base; paintProv();
+    if (!c.dataset.base) $('edBase').focus();
+    if (!$('edName').value.trim() && c.dataset.base) { $('edName').value = c.textContent; paintEditStamp(); }
+  });
+  $('edEye').addEventListener('click', function () {
+    var k = $('edKey'); var show = k.type === 'password'; k.type = show ? 'text' : 'password'; this.textContent = show ? '隐藏' : '显示';
+  });
+  $('edStreamRow').addEventListener('click', function () { $('edStream').classList.toggle('on'); });
+  function base() { return $('edBase').value.trim().replace(/\/$/, ''); }
+  $('edFetch').addEventListener('click', function () {
+    if (!base() || !$('edKey').value.trim()) { toast('先填地址和 Key'); return; }
+    toast('正在拉取模型…');
+    fetch(base() + '/models', { headers: { Authorization: 'Bearer ' + $('edKey').value.trim() } })
+      .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+      .then(function (j) {
+        var ids = ((j && (j.data || j.models)) || []).map(function (m) { return typeof m === 'string' ? m : (m.id || m.name || ''); }).filter(Boolean);
+        if (!ids.length) { toast('没拉到模型，手动填一个吧'); return; }
+        edIds = ids; $('edFind').value = ''; paintMList();
+        toast('拉到 ' + ids.length + ' 个模型，点一个就行');
+      })
+      .catch(function (e) { toast(typeof e === 'number' ? '对方回了 ' + e + '，检查一下 Key' : '连不上，检查一下地址'); });
+  });
+  var edIds = [];
+  function paintMList() {
+    var q = $('edFind').value.trim().toLowerCase(), cur = $('edModel').value.trim();
+    $('edFindRow').style.display = edIds.length > 8 ? '' : 'none';
+    $('edModels').innerHTML = edIds.filter(function (m) { return !q || m.toLowerCase().indexOf(q) >= 0; }).map(function (m) {
+      return '<button type="button" class="ed-row m-row" data-m="' + esc(m) + '"><span class="radio' + (m === cur ? ' on' : '') + '"></span><span class="ed-k">' + esc(m) + '</span></button>';
+    }).join('');
+  }
+  $('edFind').addEventListener('input', paintMList);
+  $('edModel').addEventListener('input', paintMList);
+  $('edModels').addEventListener('click', function (e) {
+    var c = e.target.closest('[data-m]'); if (!c) return;
+    $('edModel').value = c.dataset.m; paintEditStamp(); paintMList();
+  });
+
+  $('edTest').addEventListener('click', function () {
+    if (!base() || !$('edKey').value.trim()) { toast('先填地址和 Key 再测'); return; }
+    toast('正在测试连接…');
+    fetch(base() + '/models', { headers: { Authorization: 'Bearer ' + $('edKey').value.trim() } })
+      .then(function (r) { toast(r.ok ? '连接好啦' : '连上了，但对方回了 ' + r.status); })
+      .catch(function () { toast('连不上，检查一下地址'); });
+  });
+  function num(id) { var v = $(id).value.trim(); return v === '' ? '' : +v; }
+  $('edSave').addEventListener('click', function () {
+    var pr = editId ? presets.filter(function (x) { return x.id === editId; })[0] : null;
+    var isNew = !pr;
+    if (isNew) { pr = { id: 'p' + Date.now().toString(36) }; presets.push(pr); }
+    Object.assign(pr, {
+      name: $('edName').value.trim() || '未命名', base: base(), key: $('edKey').value.trim(), model: $('edModel').value.trim(),
+      temp: +$('edTemp').value, topP: +$('edTopP').value,
+      max: num('edMax'), ctx: num('edCtx'), stream: $('edStream').classList.contains('on')
+    });
+    savePresets(); syncUses(pr);
+    if (isNew && !apiCfg[curUse]) { apiCfg[curUse] = Object.assign({}, pr); lsSet('maomao.api', apiCfg); }
+    paintApi(); openUsePage(curUse); toast('保存好啦');
+  });
+  $('edDel').addEventListener('click', function () {
+    if (!editId || !confirm('删掉这个套装？用它的用途会改回跟随主API')) return;
+    presets = presets.filter(function (x) { return x.id !== editId; }); savePresets();
+    Object.keys(apiCfg).forEach(function (k) { if (apiCfg[k] && apiCfg[k].id === editId) delete apiCfg[k]; });
+    lsSet('maomao.api', apiCfg); paintApi(); openUsePage(curUse); toast('删掉啦');
+  });
+  $('editBack').addEventListener('click', function () { goPage('use'); });
+  $('useNew').addEventListener('click', function () { openEditor(null); });
+  $('useFollowRow').addEventListener('click', function () {
+    delete apiCfg[curUse];
+    lsSet('maomao.api', apiCfg);
+    paintApi(); openUsePage(curUse); toast('跟随主API啦');
+  });
+  $('useTest').addEventListener('click', function () {
+    var p = apiCfg[curUse] || apiCfg.main;
+    if (!p || !p.base || !p.key) { toast('先选一个填好 Key 的套装'); return; }
+    toast('正在测试连接…');
+    fetch(p.base.replace(/\/$/, '') + '/models', { headers: { Authorization: 'Bearer ' + p.key } })
+      .then(function (r) { toast(r.ok ? '连接好啦' : '连上了，但对方回了 ' + r.status); })
+      .catch(function () { toast('连不上，检查一下地址'); });
+  });
+  $('useBack').addEventListener('click', function () { goPage(useFrom); });
+
+
+  $('apiBack').addEventListener('click', function () {
+    if (window.parent !== window) history.back();
+    else location.href = '../';
+  });
+  window.apiBack = function () {
+    if (curPage === 'edit') { goPage('use'); return true; }
+    if (curPage === 'use') { goPage('api'); return true; }
+    return false;
+  };
+})();
+</script>
+</body>
+</html>

@@ -694,7 +694,7 @@
       /* 每页默认放 8 个图标（两行四个），dock 里的聊天/记忆/日记/设置不再重复放桌面 */
       var PAGES_DATA = [
         [['Love Letters','letter'], ['朋友圈','moments'], ['日历','calendar'], ['小说','novel'],
-         ['奇遇','door'], ['相册','photo'], ['音乐','music'], ['心情','heart']],
+         ['API','door'], ['相册','photo'], ['音乐','music'], ['心情','heart']],
         [['外观','ribbon'], ['世界','globe'], ['用量','usage'], ['工具','paw'],
          ['电话','phone'], ['换窗口','windows'], ['备份','box'], ['小组件','widgets']],
         [['夜航船','ferry']]
@@ -720,6 +720,7 @@
       var LAYOUT = {};
       try { LAYOUT = JSON.parse(localStorage.getItem('maomao.layout') || '{}') || {}; } catch (e) {}
       ['a:信', 'a:时空明信片'].forEach(function (k) { if (LAYOUT[k] && !LAYOUT['a:Love Letters']) LAYOUT['a:Love Letters'] = LAYOUT[k]; delete LAYOUT[k]; });   // 改名后保住原来的位置
+      if (LAYOUT['a:奇遇'] && !LAYOUT['a:API']) LAYOUT['a:API'] = LAYOUT['a:奇遇']; delete LAYOUT['a:奇遇'];   // 奇遇改名 API，保住原来的位置
       if (!localStorage.getItem('maomao.layoutV2')) {   // 第一页以前锁了上面两行，存过的位置整体上移解锁
         Object.keys(LAYOUT).forEach(function (k) { var v = LAYOUT[k]; if (v && v[0] === 0 && v[1] >= 2) v[1] -= 2; });
         try { localStorage.setItem('maomao.layout', JSON.stringify(LAYOUT)); localStorage.setItem('maomao.layoutV2', '1'); } catch (e) {}
@@ -771,6 +772,7 @@
       var dockNames = DOCK_DEFAULT.map(function (it) { return it[0]; });
       try {
         var savedDock = JSON.parse(localStorage.getItem('maomao.dockApps') || 'null');
+        if (Array.isArray(savedDock)) savedDock = savedDock.map(function (n) { return n === '奇遇' ? 'API' : n; });
         if (Array.isArray(savedDock)) {
           dockNames = savedDock.filter(function (n, i) { return APP_ICON[n] && savedDock.indexOf(n) === i; }).slice(0, 4);
         }
@@ -915,6 +917,7 @@
         if (name === '日历') { openCal(); return; }
         if (name === '外观') { openLook(); return; }
         if (name === '设置') { openSettings(); return; }
+        if (name === 'API') { openApi(); return; }
         show('<div class="tile">' + art(icon) + '</div><h2>' + name + '</h2>' +
           '<p>这间房还没搬进来，先占个位置</p>' +
           '<div class="row"><button class="btn main" id="sheetClose" type="button">回桌面</button></div>');
@@ -1067,6 +1070,26 @@
         }
         history.pushState({ st: 1 }, '');
         requestAnimationFrame(function () { settingsRoom.classList.add('open'); });
+      }
+      /* ---------- API：哥哥的 API 设置，放在 api/（原设置页里那一页整页挪出来） ---------- */
+      var apiRoom = null;
+      window.addEventListener('popstate', function () {
+        if (!apiRoom || !apiRoom.classList.contains('open')) return;
+        try { var aw = apiRoom.querySelector('iframe').contentWindow; if (aw.apiBack && aw.apiBack()) { history.pushState({ ap: 1 }, ''); return; } } catch (e) {}
+        apiRoom.classList.remove('open');
+      });
+      function openApi() {
+        if (!apiRoom) {
+          apiRoom = document.createElement('div');
+          apiRoom.className = 'lt-room lk-room';
+          apiRoom.innerHTML = '<iframe src="api/index.html" title="API"></iframe>';
+          document.body.appendChild(apiRoom);
+          var af = apiRoom.querySelector('iframe');
+          af.addEventListener('load', function () { try { ltSwipe(af.contentDocument); } catch (e) {} });
+          ltSwipe(apiRoom);
+        }
+        history.pushState({ ap: 1 }, '');
+        requestAnimationFrame(function () { apiRoom.classList.add('open'); });
       }
       /* 使用时长：桌面开着就慢慢累计，设置页里看 */
       setInterval(function () {
