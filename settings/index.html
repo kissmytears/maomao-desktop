@@ -174,9 +174,9 @@
            opacity: 0; pointer-events: none; transition: .25s; z-index: 20; white-space: nowrap; }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-  /* 照宝宝参考图：灰白不发黄、白色顶栏、邮票圆齿边、整体约80% */
+  /* 照宝宝参考图：灰白不发黄、白色顶栏、邮票圆齿边 */
   body { background: #f4f4f5; }
-  .wrap { zoom: .8; padding-top: 0; }
+  .wrap { padding-top: 0; }
   .top { position: sticky; top: 0; z-index: 5; background: #fff; margin: 0 -16px 18px; min-height: 0;
          padding: calc(max(env(safe-area-inset-top, 0px), 34px) + 10px) 16px 14px; box-shadow: 0 1px 0 rgba(0,0,0,.04); }
   .top .back { left: 10px; bottom: 6px; color: #2b2b2b; }
@@ -221,10 +221,10 @@
   .top h1 { font-size: 20px; font-weight: 600; line-height: 30px; }
   .top .back { top: auto; bottom: 12px; height: 30px; width: 36px; display: flex; align-items: center; justify-content: flex-start; padding-left: 6px; }
 
-  /* 顶栏照「外观」页：同底色、无线、44px 一行，箭头+返回两字和标题居中对齐（不跟着80%缩小） */
+  /* 顶栏照「外观」页：同底色、无线、44px 一行，箭头+返回两字和标题居中对齐 */
   body { background: #f4f4f6; }
-  .top { zoom: 1.25; position: sticky; top: 0; background: #f4f4f6; box-shadow: none; display: flex; align-items: center;
-         height: auto; min-height: 0; margin: 0 -13px 20px; padding: calc(env(safe-area-inset-top, 0px) + 54px) 13px 0; }
+  .top { position: sticky; top: 0; background: #f4f4f6; box-shadow: none; display: flex; align-items: center;
+         height: auto; min-height: 0; margin: 0 -26px 20px; padding: calc(env(safe-area-inset-top, 0px) + 54px) 13px 0; }
   .top::after { content: ""; display: block; height: 44px; }
   .top .back { position: absolute; left: 13px; top: auto; bottom: 0; height: 44px; width: auto; border-radius: 0; background: none;
                display: flex; align-items: center; gap: 3px; padding: 0 12px 0 2px; font-size: 16px; color: #2b2b2e; }
@@ -328,9 +328,9 @@
     box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), 0 8px 24px rgba(60,64,72,.08) !important; }
   html.glass .page:not(#pg-main) .row { background: rgba(255,255,255,.5); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
   html.glass .tile { background: rgba(255,255,255,.7); }
-  /* 卡片窄一点：两边留多些 */
-  .wrap { padding-left: 32px; padding-right: 32px; }
-  .top { margin-left: -32px !important; margin-right: -32px !important; }
+  /* 卡片两边留白：原 32px 是配 zoom .8 的，视觉约 25.6px；去 zoom 后用 26px 保住留白 */
+  .wrap { padding-left: 26px; padding-right: 26px; }
+  .top { margin-left: -26px !important; margin-right: -26px !important; }
   .cur-st { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: #222; flex: none; }
   .cur-st i { width: 7px; height: 7px; border-radius: 50%; background: #34c759; box-shadow: 0 0 0 3px rgba(52,199,89,.15); }
   .cur-st em { font-style: normal; font-weight: 400; font-size: 11px; color: #a8a8ac; }
@@ -375,12 +375,12 @@
   .kc-pre { margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: #f5f5f7; font-size: 14px; line-height: 1.75; color: #555; white-space: pre-wrap; }
   .kc-pre.off { color: #b0b0b5; }
   html.glass .kc { background: rgba(255,255,255,.62); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); }
-  /* 宽度锁死：只许上下滑。溢出源头是 .wrap zoom:.8 里 .top zoom:1.25（净1倍）
-     还用 -32px 负边距，实际撑出 32px 而 wrap 内边距只剩 25.6px，两边各多 6.4px */
+  /* 宽度锁死：只许上下滑。已去 zoom（原 .wrap .8 / .top 1.25），净 1 倍正常大小；
+     .top 负边距 -26px 与 .wrap 内边距 26px 正好对齐，不溢出 */
   html, body { width: 100%; max-width: 100vw; overflow-x: hidden; }
   *, *::before, *::after { box-sizing: border-box; }
   .wrap { width: 100%; max-width: min(640px, 100vw); }
-  .top { margin-left: -25.6px !important; margin-right: -25.6px !important; max-width: 100vw; }
+  .top { margin-left: -26px !important; margin-right: -26px !important; max-width: 100vw; }
   .toast { max-width: calc(100vw - 32px); white-space: normal; text-align: center; }
   .sheet { max-width: 100vw; }
   img, input, textarea, select { max-width: 100%; }

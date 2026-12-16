@@ -174,9 +174,9 @@
            opacity: 0; pointer-events: none; transition: .25s; z-index: 20; white-space: nowrap; }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-  /* 照宝宝参考图：灰白不发黄、白色顶栏、邮票圆齿边、整体约80% */
+  /* 照宝宝参考图：灰白不发黄、白色顶栏、邮票圆齿边 */
   body { background: #f4f4f5; }
-  .wrap { zoom: .8; padding-top: 0; }
+  .wrap { padding-top: 0; }
   .top { position: sticky; top: 0; z-index: 5; background: #fff; margin: 0 -16px 18px; min-height: 0;
          padding: calc(max(env(safe-area-inset-top, 0px), 34px) + 10px) 16px 14px; box-shadow: 0 1px 0 rgba(0,0,0,.04); }
   .top .back { left: 10px; bottom: 6px; color: #2b2b2b; }
@@ -221,10 +221,10 @@
   .top h1 { font-size: 20px; font-weight: 600; line-height: 30px; }
   .top .back { top: auto; bottom: 12px; height: 30px; width: 36px; display: flex; align-items: center; justify-content: flex-start; padding-left: 6px; }
 
-  /* 顶栏照「外观」页：同底色、无线、44px 一行，箭头+返回两字和标题居中对齐（不跟着80%缩小） */
+  /* 顶栏照「外观」页：同底色、无线、44px 一行，箭头+返回两字和标题居中对齐 */
   body { background: #f4f4f6; }
-  .top { zoom: 1.25; position: sticky; top: 0; background: #f4f4f6; box-shadow: none; display: flex; align-items: center;
-         height: auto; min-height: 0; margin: 0 -13px 20px; padding: calc(env(safe-area-inset-top, 0px) + 54px) 13px 0; }
+  .top { position: sticky; top: 0; background: #f4f4f6; box-shadow: none; display: flex; align-items: center;
+         height: auto; min-height: 0; margin: 0 -26px 20px; padding: calc(env(safe-area-inset-top, 0px) + 54px) 13px 0; }
   .top::after { content: ""; display: block; height: 44px; }
   .top .back { position: absolute; left: 13px; top: auto; bottom: 0; height: 44px; width: auto; border-radius: 0; background: none;
                display: flex; align-items: center; gap: 3px; padding: 0 12px 0 2px; font-size: 16px; color: #2b2b2e; }
@@ -328,9 +328,9 @@
     box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), 0 8px 24px rgba(60,64,72,.08) !important; }
   html.glass .page:not(#pg-main) .row { background: rgba(255,255,255,.5); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
   html.glass .tile { background: rgba(255,255,255,.7); }
-  /* 卡片窄一点：两边留多些 */
-  .wrap { padding-left: 32px; padding-right: 32px; }
-  .top { margin-left: -32px !important; margin-right: -32px !important; }
+  /* 卡片两边留白：原 32px 是配 zoom .8 的，视觉约 25.6px；去 zoom 后用 26px 保住留白 */
+  .wrap { padding-left: 26px; padding-right: 26px; }
+  .top { margin-left: -26px !important; margin-right: -26px !important; }
   .cur-st { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: #222; flex: none; }
   .cur-st i { width: 7px; height: 7px; border-radius: 50%; background: #34c759; box-shadow: 0 0 0 3px rgba(52,199,89,.15); }
   .cur-st em { font-style: normal; font-weight: 400; font-size: 11px; color: #a8a8ac; }
@@ -375,12 +375,42 @@
   .kc-pre { margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: #f5f5f7; font-size: 14px; line-height: 1.75; color: #555; white-space: pre-wrap; }
   .kc-pre.off { color: #b0b0b5; }
   html.glass .kc { background: rgba(255,255,255,.62); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); }
-  /* 宽度锁死：只许上下滑。溢出源头是 .wrap zoom:.8 里 .top zoom:1.25（净1倍）
-     还用 -32px 负边距，实际撑出 32px 而 wrap 内边距只剩 25.6px，两边各多 6.4px */
+
+  /* ===== 票夹（提供商页第三段：从横线开始）===== */
+  .album { margin-top: 34px; }
+  .album-div { display: flex; align-items: center; gap: 14px; margin: 0 2px 26px;
+    font-size: 11px; letter-spacing: .22em; color: #a8a8ac; font-family: "Helvetica Neue", Arial, sans-serif; white-space: nowrap; }
+  .album-div i { flex: 1; height: 1px; background: #d9d9dc; }
+  .album-act { display: block; width: 100%; border: 1px solid #d6d6d9; background: #fff; border-radius: 18px;
+    padding: 20px 22px; font: inherit; color: #222; text-align: left; cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0,0,0,.05), 0 1px 3px rgba(0,0,0,.03); }
+  .album-act + .album-act { margin-top: 18px; }
+  .album-act b { display: block; font-size: 16.5px; font-weight: 600; letter-spacing: .06em; }
+  .album-act small { display: block; margin-top: 5px; font-size: 10px; letter-spacing: .3em; color: #b0b0b5;
+    font-family: "Helvetica Neue", Arial, sans-serif; }
+  .album-act:active { background: #fafafa; }
+  .album-label { margin: 36px 2px 16px; font-size: 13px; font-weight: 600; letter-spacing: .18em; color: #55555a; }
+  .album-label span { margin-left: 8px; font-size: 10px; font-weight: 400; letter-spacing: .3em; color: #b0b0b5;
+    font-family: "Helvetica Neue", Arial, sans-serif; }
+  .album-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .album-ticket { border: 1px solid #dedee0; background: #fff; border-radius: 14px; padding: 20px 16px 16px;
+    font: inherit; color: #222; text-align: center; cursor: pointer; min-width: 0;
+    box-shadow: 0 4px 16px rgba(0,0,0,.05), 0 1px 3px rgba(0,0,0,.03); }
+  .album-ticket:active { background: #fafafa; }
+  .album-letter { display: block; font-size: 26px; line-height: 1; color: #8a8a8f;
+    font-family: Georgia, "Times New Roman", serif; }
+  .album-name { display: block; margin-top: 12px; font-size: 21px; line-height: 1.25; overflow-wrap: anywhere;
+    font-family: "Snell Roundhand", "Apple Chancery", "Brush Script MT", "STKaiti", "KaiTi", cursive; }
+  .album-sub { display: block; margin-top: 8px; font-size: 10.5px; letter-spacing: .08em; color: #a8a8ac;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  html.glass .album-act, html.glass .album-ticket { background: rgba(255,255,255,.62);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); }
+  /* 宽度锁死：只许上下滑。已去 zoom（原 .wrap .8 / .top 1.25），净 1 倍正常大小；
+     .top 负边距 -26px 与 .wrap 内边距 26px 正好对齐，不溢出 */
   html, body { width: 100%; max-width: 100vw; overflow-x: hidden; }
   *, *::before, *::after { box-sizing: border-box; }
   .wrap { width: 100%; max-width: min(640px, 100vw); }
-  .top { margin-left: -25.6px !important; margin-right: -25.6px !important; max-width: 100vw; }
+  .top { margin-left: -26px !important; margin-right: -26px !important; max-width: 100vw; }
   .toast { max-width: calc(100vw - 32px); white-space: normal; text-align: center; }
   .sheet { max-width: 100vw; }
   img, input, textarea, select { max-width: 100%; }
@@ -456,12 +486,15 @@
     <div class="api-card">
       <div class="api-card-t">选择哪一家<i class="en">Provider</i></div>
       <div id="provPresets"></div>
-      <div class="use-actions">
-        <button id="provTest" type="button">测试连接</button>
-        <button id="provNew" type="button">＋ 新建套装</button>
-      </div>
     </div>
-    <p class="api-note">这里选当前提供商，各用途用哪个套装仍在用途里单独选。</p>
+    <div class="album">
+      <div class="album-div"><span id="albumCount">已贴 0 张</span><i></i><span id="albumNo">№ 01 — 00</span></div>
+      <button class="album-act" id="albumPaste" type="button"><b>贴一张新邮票</b><small>PASTE A NEW STAMP</small></button>
+      <button class="album-act" id="albumPrint" type="button"><b>自己印一张</b><small>PRINT YOUR OWN</small></button>
+      <div class="album-label">待贴<span>TO PASTE</span></div>
+      <div class="album-grid" id="albumPending"></div>
+    </div>
+    <p class="api-note" style="margin-top:26px">这里选当前提供商，各用途用哪个套装仍在用途里单独选。</p>
   </div>
 
   <div class="page" id="pg-edit">
@@ -645,16 +678,37 @@
     var pv = presets.filter(function (x) { return x.id === providerId; })[0];
     $('provStampSub').textContent = pv ? ((pv.name || '未命名') + ' · ' + (pv.model || '还没填模型')) : '还没选套装';
     var box = $('provPresets');
-    if (!presets.length) { box.innerHTML = '<div class="api-row" style="cursor:default"><span class="api-name" style="text-align:center;font-weight:400;color:#a3a09b;font-size:14.5px">还没有套装，点下面新建一个</span></div>'; }
+    if (!presets.length) { box.innerHTML = '<div class="api-row" style="cursor:default"><span class="api-name" style="text-align:center;font-weight:400;color:#a3a09b;font-size:14.5px">还没有添加的，往下贴一张吧</span></div>'; }
     else box.innerHTML = presets.map(function (pr) {
       var on = pr.id === providerId;
       return '<div class="api-row pr-row" data-ppid="' + pr.id + '"><span class="radio' + (on ? ' on' : '') + '"></span>' +
         '<span class="api-name">' + esc(pr.name || '未命名') + '<span class="rsub">' + esc(pr.model || '还没填模型') + (pr.key ? ' · Key 已填' : ' · 还没填 Key') + '</span></span>' +
         '<button class="pr-edit" type="button" data-pedit="' + pr.id + '">编辑</button></div>';
     }).join('');
+    renderAlbum();
     goPage('provider');
   }
+  function renderAlbum() {
+    $('albumCount').textContent = '已贴 ' + presets.length + ' 张';
+    $('albumNo').textContent = '№ 01 — ' + String(presets.length).padStart(2, '0');
+    $('albumPending').innerHTML = PROV.filter(function (x) { return x[1]; }).map(function (x) {
+      var host = x[1].replace(/^https?:\/\//, '').split('/')[0];
+      return '<button class="album-ticket" type="button" data-pending="' + esc(x[0]) + '" data-base="' + esc(x[1]) + '">' +
+        '<span class="album-letter">' + esc(x[0].charAt(0)) + '</span>' +
+        '<span class="album-name">' + esc(x[0]) + '</span>' +
+        '<span class="album-sub">' + esc(host) + '</span></button>';
+    }).join('');
+  }
   $('curRow').addEventListener('click', openProviderPage);
+  $('albumPaste').addEventListener('click', function () {
+    $('albumPending').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  $('albumPrint').addEventListener('click', function () { editFrom = 'provider'; openEditor(null); });
+  $('albumPending').addEventListener('click', function (e) {
+    var t = e.target.closest('[data-pending]'); if (!t) return;
+    editFrom = 'provider';
+    openEditor(null, { name: t.dataset.pending, base: t.dataset.base });
+  });
   $('provPresets').addEventListener('click', function (e) {
     var ed = e.target.closest('[data-pedit]');
     if (ed) { editFrom = 'provider'; openEditor(ed.dataset.pedit); return; }
@@ -662,15 +716,6 @@
     var pr = presets.filter(function (x) { return x.id === row.dataset.ppid; })[0]; if (!pr) return;
     providerId = pr.id; lsSet('maomao.apiProvider', providerId);
     paintApi(); openProviderPage(); toast('提供商选「' + (pr.name || '未命名') + '」啦');
-  });
-  $('provNew').addEventListener('click', function () { editFrom = 'provider'; openEditor(null); });
-  $('provTest').addEventListener('click', function () {
-    var p = presets.filter(function (x) { return x.id === providerId; })[0];
-    if (!p || !p.base || !p.key) { toast('先选一家填好 Key 的套装'); return; }
-    toast('正在测试连接…');
-    fetch(p.base.replace(/\/$/, '') + '/models', { headers: { Authorization: 'Bearer ' + p.key } })
-      .then(function (r) { toast(r.ok ? '连接好啦' : '连上了，但对方回了 ' + r.status); })
-      .catch(function () { toast('连不上，检查一下地址'); });
   });
   $('provBack').addEventListener('click', function () { goPage('api'); });
 
@@ -693,10 +738,10 @@
     $('editStampTitle').textContent = $('edName').value.trim() || '新套装';
     $('editStampSub').textContent = ($('edModel').value.trim() || '还没填模型') + ($('edKey').value.trim() ? ' · Key 已填' : '');
   }
-  function openEditor(id) {
+  function openEditor(id, draft) {
     editId = id || null;
     var pr = id ? presets.filter(function (x) { return x.id === id; })[0] : null;
-    var v = Object.assign({}, DEF, pr || {});
+    var v = Object.assign({}, DEF, pr || draft || {});
     $('editTitle').textContent = pr ? '编辑套装' : '新建套装';
     $('editNo').textContent = 'No.' + String(pr ? presets.indexOf(pr) + 1 : presets.length + 1).padStart(3, '0');
     $('edName').value = v.name || ''; $('edBase').value = v.base || ''; $('edKey').value = v.key || ''; $('edModel').value = v.model || '';
