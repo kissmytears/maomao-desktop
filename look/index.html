@@ -61,6 +61,11 @@ h2.t{font-size:17px;font-weight:600;text-align:center;position:absolute;left:0;r
 .themes .th{height:172px;border-radius:22px;background:#eee center/cover no-repeat;border:2px solid #e0e0e0;margin-bottom:8px;position:relative;overflow:hidden}
 .themes .on .th{border-color:#55555a;border-width:2px}
 .themes .th em{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font-style:normal;font-size:11px;background:rgba(0,0,0,.66);color:#fff;padding:3px 9px;border-radius:10px;white-space:nowrap}
+/* 默认主题占位（2026-12-18 宝宝定：和原来那套并排，两套都在；纯白背景、黑白图标） */
+.themes .th.def{background:#fff}
+.themes .def-icons{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:16px 12px}
+.themes .def-icons i{aspect-ratio:1;border:1.5px solid #111318;border-radius:9px;background:#fff;color:#111318;font-style:normal;font-size:13px;display:grid;place-items:center;line-height:1}
+.themes .def-bar{margin:2px 14px 0;height:26px;border:1.5px solid #111318;border-radius:13px;background:#fff;display:flex;align-items:center;justify-content:space-around;color:#111318;font-size:12px}
 .walls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px}
 .walls .w{aspect-ratio:9/16;border-radius:16px;background:center/cover no-repeat #e6e6e9;position:relative;border:2px solid transparent;overflow:hidden}
 .walls .w.on{border-color:#55555a}
@@ -831,11 +836,26 @@ html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!import
       });
     }).catch(function () { toast('没换成，网络不太好，再点一次'); });
   }
+  /* 默认主题占位：纯白背景 + 黑白图标；原来那套（简约灰白）保留，两套都在，点哪套用哪套 */
+  function applyDefaultTheme() {
+    var p = PRESETS.filter(function (x) { return x.id === 'mono'; })[0];
+    if (p) { cfg.preset = p.id; cfg.palette = p.p ? S.clone(p.p) : null; }
+    cfg.icons = {}; cfg.colors = {}; cfg.dock.id = null; cfg.theme = 'default';
+    applyBuiltinWall('builtin-white').then(function () { save(); renderMain(); toast('默认主题换好啦'); });
+  }
   function renderThemes() {
-    $('#themes').innerHTML = THEMES.map(function (t) {
+    var defOn = cfg.theme !== 'jianyue';
+    var defCard = '<button data-default="1" class="' + (defOn ? 'on' : '') + '"><div class="th def">' +
+      '<div class="def-icons"><i>♡</i><i>✉</i><i>♪</i><i>▦</i><i>☾</i><i>✎</i><i>⚙</i><i>⌂</i></div>' +
+      '<div class="def-bar"><span>⌂</span><span>♡</span><span>⚙</span></div>' +
+      (defOn ? '<em>正在用</em>' : '') + '</div>默认主题</button>';
+    $('#themes').innerHTML = defCard + THEMES.map(function (t) {
       return '<button data-t="' + t.id + '" class="' + (cfg.theme === t.id ? 'on' : '') + '"><div class="th" style="background-image:url(\'' + t.dir + t.thumb + '\')">' + (cfg.theme === t.id ? '<em>正在用</em>' : '') + '</div>' + t.name + '</button>';
     }).join('');
-    $('#themes').querySelectorAll('button').forEach(function (b) { b.onclick = function () { applyTheme(THEMES.filter(function (t) { return t.id === b.dataset.t; })[0]); }; });
+    $('#themes').querySelectorAll('button').forEach(function (b) { b.onclick = function () {
+      if (b.dataset.default) applyDefaultTheme();
+      else applyTheme(THEMES.filter(function (t) { return t.id === b.dataset.t; })[0]);
+    }; });
   }
   function renderMain() {
     renderThemes();
