@@ -538,11 +538,11 @@
           });
           localStorage.setItem('maomao.pureWhiteV1', '1');
         }
-        if (!localStorage.getItem('maomao.refDesktopV1')) {
+        if (!localStorage.getItem('maomao.refDesktopV2')) {
           ['maomao.layout', 'maomao.dockApps', 'maomao.deskWidgets'].forEach(function (k) {
             try { localStorage.removeItem(k); } catch (e) {}
           });
-          localStorage.setItem('maomao.refDesktopV1', '1');
+          localStorage.setItem('maomao.refDesktopV2', '1');
         }
       } catch (e) {}
     </script>
@@ -687,8 +687,6 @@
       var GRID_COLS = 4, GRID_ROWS = 6;   /* 桌面 4 列 x 8 行 */
       /* 每页默认放 8 个图标（两行四个），dock 里的聊天/记忆/日记/设置不再重复放桌面 */
       var PAGES_DATA = [
-        [['钱包','wallet'], ['MCP','mcp'], ['预设','preset'], ['生活','life'],
-         ['IF线','ifline'], ['心迹','trace'], ['仓库','repo'], ['YouTube','youtube']],
         [['信','letter'], ['朋友圈','moments'], ['日历','calendar'], ['小说','novel'],
          ['API','door'], ['相册','photo'], ['音乐','music'], ['心情','heart']],
         [['记忆','moon'], ['日记','diary'], ['外观','ribbon'], ['夜航船','ferry'],
@@ -762,7 +760,7 @@
         var f = findSpot(sz[0], sz[1]); putAt(el, f[0], f[1], f[2]);
       }
       /* Dock 里的应用也能挪：长按进整理后，Dock 内换序、拖上桌面、桌面拖下来都行，存 maomao.dockApps */
-      var DOCK_DEFAULT = [['聊天', 'chat'], ['世界书', 'worldbook'], ['联系人设定', 'contact'], ['设置', 'gear']];
+      var DOCK_DEFAULT = [['聊天', 'chat'], ['记忆', 'moon'], ['日记', 'diary'], ['设置', 'gear']];
       var APP_ICON = {};
       PAGES_DATA.forEach(function (items) { items.forEach(function (it) { APP_ICON[it[0]] = it[1]; }); });
       DOCK_DEFAULT.forEach(function (it) { APP_ICON[it[0]] = it[1]; });
@@ -1153,8 +1151,8 @@
         if (kind === 'mcard') {
           return '<div class="mcard"><div class="cov"></div><div class="prog"><i></i></div>' +
             '<div class="times"><span>0:00</span><span>-5:20</span></div>' +
-            '<div class="song">水循環｜下一秒接住的 會是你上世紀的淚嗎</div>' +
-            '<div class="sub">Were I your tear, I would glide down your cheek until I reached your lips…</div></div>';
+            '<div class="song">点开听歌</div>' +
+            '<div class="sub">哥哥陪你一起听</div></div>';
         }
         if (WG_ITEMS[kind]) return stHTML(WG_ITEMS[kind]);
         if (kind === 'say') {
