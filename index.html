@@ -697,7 +697,7 @@
          ['API','door'], ['相册','photo'], ['音乐','music'], ['心情','heart']],
         [['外观','ribbon'], ['世界','globe'], ['用量','usage'], ['工具','paw'],
          ['电话','phone'], ['换窗口','windows'], ['备份','box'], ['小组件','widgets']],
-        [['夜航船','ferry']]
+        [['夜航船','ferry'], ['Setting','gear']]
       ];
       /* 桌面上的小组件：接在图标后面的空位放，放不下就加一页（内容在脚本最后画） */
       var DW_SIZE = { say: [4, 1], wx: [2, 2], pol: [2, 2], day: [2, 2], rec: [2, 2] };
@@ -917,6 +917,7 @@
         if (name === '日历') { openCal(); return; }
         if (name === '外观') { openLook(); return; }
         if (name === '设置') { openSettings(); return; }
+        if (name === 'Setting') { openSetting(); return; }
         if (name === 'API') { openApi(); return; }
         show('<div class="tile">' + art(icon) + '</div><h2>' + name + '</h2>' +
           '<p>这间房还没搬进来，先占个位置</p>' +
@@ -1070,6 +1071,25 @@
         }
         history.pushState({ st: 1 }, '');
         requestAnimationFrame(function () { settingsRoom.classList.add('open'); });
+      }
+      /* ---------- Setting：白色 Mio 风格新设置，放在 setting/ ---------- */
+      var settingRoom = null;
+      window.addEventListener('popstate', function () {
+        if (!settingRoom || !settingRoom.classList.contains('open')) return;
+        settingRoom.classList.remove('open');
+      });
+      function openSetting() {
+        if (!settingRoom) {
+          settingRoom = document.createElement('div');
+          settingRoom.className = 'lt-room lk-room';
+          settingRoom.innerHTML = '<iframe src="setting/index.html" title="Setting"></iframe>';
+          document.body.appendChild(settingRoom);
+          var gf = settingRoom.querySelector('iframe');
+          gf.addEventListener('load', function () { try { ltSwipe(gf.contentDocument); } catch (e) {} });
+          ltSwipe(settingRoom);
+        }
+        history.pushState({ sg: 1 }, '');
+        requestAnimationFrame(function () { settingRoom.classList.add('open'); });
       }
       /* ---------- API：哥哥的 API 设置，放在 api/（原设置页里那一页整页挪出来） ---------- */
       var apiRoom = null;
