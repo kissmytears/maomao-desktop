@@ -65,8 +65,9 @@
         -webkit-user-select: none;
       }
 
-      /* 猫猫桌面的壁纸原样：粉雾底上小圆点 + 小爱心散布；壁纸地址由脚本按图标同一种引用喂进来，单文件导出才认得 */
-      .backdrop::before, .stage::before { content: none; display: none; }
+      /* 默认主题纯白：无壁纸、无拼贴、无光晕，盖过任何旧主题残留 */
+      html, body, .backdrop, .stage { background: #ffffff !important; background-image: none !important; }
+      .backdrop::before, .stage::before, .backdrop::after, .stage::after { content: none !important; display: none !important; background: none !important; background-image: none !important; }
 
       /* ---------- 翻页 ---------- */
       .viewport {
@@ -516,6 +517,19 @@
     </style>
   </head>
   <body>
+    <script>
+      /* 默认主题纯白迁移（只跑一次）：清掉旧主题存下的壁纸/拼贴小组件，
+         不然代码改纯白了，手机里存的旧配置还会把拼贴画回来。
+         只清外观类存储，布局、Dock、API 等不动；之后她再自己加小组件不受影响。 */
+      try {
+        if (!localStorage.getItem('maomao.pureWhiteV1')) {
+          ['maomao.look', 'maomao.deskWidgets', 'maomao.wgItems', 'maomao.polaroid'].forEach(function (k) {
+            try { localStorage.removeItem(k); } catch (e) {}
+          });
+          localStorage.setItem('maomao.pureWhiteV1', '1');
+        }
+      } catch (e) {}
+    </script>
     <div class="backdrop" id="backdrop" aria-hidden="true"></div>
     <main class="stage" id="stage">
       <div class="viewport" id="viewport">
