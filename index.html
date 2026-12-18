@@ -517,6 +517,8 @@
     </style>
   </head>
   <body>
+    <!-- Lucide 完整成品图标库 v1.94.0 (ISC)，整库引入 vendor/lucide.min.js，不是预览/自画 -->
+    <script src="vendor/lucide.min.js"></script>
     <script>
       /* 默认主题纯白迁移（只跑一次）：清掉旧主题存下的壁纸/拼贴小组件，
          不然代码改纯白了，手机里存的旧配置还会把拼贴画回来。
@@ -644,33 +646,12 @@
         document.addEventListener('touchend', tryFullscreen, { capture: true, passive: true });
       })();
 
-      /* 猫猫桌面的壁纸与贴纸小图原文件，URL 引用，不另画 */
-      var ART = {
-        chat: '<path d="M8 10h32v22H20l-8 7v-7H8z"/>',
-        moon: '<path d="M32 8a16 16 0 1 0 8 24A18 18 0 0 1 32 8z"/>',
-        diary: '<rect x="12" y="7" width="24" height="34" rx="3"/><path d="M18 16h12M18 23h12M18 30h8"/>',
-        letter: '<rect x="7" y="12" width="34" height="24" rx="3"/><path d="M8 14l16 12 16-12"/>',
-        moments: '<circle cx="24" cy="24" r="15"/><circle cx="24" cy="24" r="5"/>',
-        calendar: '<rect x="8" y="10" width="32" height="30" rx="3"/><path d="M8 19h32M16 6v8M32 6v8"/>',
-        novel: '<path d="M12 8h24v32H12z"/><path d="M12 8c4 3 8 3 12 0 4 3 8 3 12 0v32c-4-3-8-3-12 0-4-3-8-3-12 0z"/>',
-        door: '<rect x="13" y="6" width="22" height="36" rx="2"/><circle cx="30" cy="24" r="1.6" fill="#111"/>',
-        photo: '<rect x="8" y="10" width="32" height="28" rx="3"/><circle cx="17" cy="19" r="3"/><path d="M10 36l10-10 7 7 5-5 6 6"/>',
-        ferry: '<path d="M8 32h32l-4 8H14z"/><path d="M16 32V20h16v12M24 20v-8"/>',
-        music: '<path d="M18 36V12l20-4v22"/><circle cx="13" cy="36" r="5"/><circle cx="33" cy="30" r="5"/>',
-        heart: '<path d="M24 40C10 30 8 20 14 14c4-4 10-2 10 3 0-5 6-7 10-3 6 6 4 16-10 26z"/>',
-        ribbon: '<circle cx="17" cy="17" r="7"/><circle cx="31" cy="17" r="7"/><path d="M20 22l-4 18 8-6 8 6-4-18"/>',
-        globe: '<circle cx="24" cy="24" r="16"/><path d="M8 24h32M24 8c6 6 6 26 0 32-6-6-6-26 0-32z"/>',
-        gear: '<circle cx="24" cy="24" r="6"/><path d="M24 7v6M24 35v6M7 24h6M35 24h6M12 12l4 4M32 32l4 4M36 12l-4 4M16 32l-4 4"/>',
-        usage: '<path d="M10 38V24M20 38V14M30 38V20M40 38V10"/>',
-        paw: '<circle cx="24" cy="30" r="7"/><circle cx="12" cy="20" r="3.5"/><circle cx="19" cy="14" r="3.5"/><circle cx="29" cy="14" r="3.5"/><circle cx="36" cy="20" r="3.5"/>',
-        phone: '<path d="M14 8h7l3 10-5 4a24 24 0 0 0 7 7l4-5 10 3v7c0 2-2 4-4 4C20 38 10 28 10 12c0-2 2-4 4-4z"/>',
-        windows: '<rect x="9" y="12" width="20" height="24" rx="3"/><path d="M18 12h16a5 5 0 0 1 5 5v19"/>',
-        widgets: '<rect x="9" y="9" width="13" height="13" rx="3"/><rect x="26" y="9" width="13" height="13" rx="3"/><rect x="9" y="26" width="13" height="13" rx="3"/><rect x="26" y="26" width="13" height="13" rx="3"/>',
-        box: '<path d="M9 16l15-7 15 7v16L24 39 9 32z"/><path d="M9 16l15 7 15-7M24 23v16"/>'
-      };
+      /* 图标用网上成品库 Lucide（完整库 vendor/lucide.min.js），哥哥不再自画 */
+      var LUCIDE = { chat:'message-circle', moon:'moon', diary:'notebook-pen', letter:'mail', moments:'aperture', calendar:'calendar-days', novel:'book-open', door:'key-round', photo:'image', ferry:'ship', music:'music', heart:'heart', ribbon:'palette', gear:'settings' };
       function art(name) {
-        return '<svg class="art" viewBox="0 0 48 48" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:58%;height:58%">' + (ART[name] || ART.widgets) + '</svg>';
+        return '<i data-lucide="' + (LUCIDE[name] || 'layout-grid') + '" aria-hidden="true" style="width:58%;height:58%;color:#111111"></i>';
       }
+      function paintIcons() { if (window.lucide && lucide.createIcons) lucide.createIcons(); }
       var appSeq = 0;
       function app(name, icon, col, row) {
         var b = document.createElement('button');
@@ -690,11 +671,9 @@
       var GRID_COLS = 4, GRID_ROWS = 6;   /* 桌面 4 列 x 8 行 */
       /* 每页默认放 8 个图标（两行四个），dock 里的聊天/记忆/日记/设置不再重复放桌面 */
       var PAGES_DATA = [
-        [['Love Letters','letter'], ['朋友圈','moments'], ['日历','calendar'], ['小说','novel'],
+        [['信','letter'], ['朋友圈','moments'], ['日历','calendar'], ['小说','novel'],
          ['API','door'], ['相册','photo'], ['音乐','music'], ['心情','heart']],
-        [['外观','ribbon'], ['世界','globe'], ['用量','usage'], ['工具','paw'],
-         ['电话','phone'], ['换窗口','windows'], ['备份','box'], ['小组件','widgets']],
-        [['夜航船','ferry'], ['Setting','gear']]
+        [['外观','ribbon'], ['夜航船','ferry'], ['Setting','gear']]
       ];
       /* 桌面上的小组件：接在图标后面的空位放，放不下就加一页（内容在脚本最后画） */
       var DW_SIZE = { say: [4, 1], wx: [2, 2], pol: [2, 2], day: [2, 2], rec: [2, 2] };
@@ -774,6 +753,7 @@
           dockNames = savedDock.filter(function (n, i) { return APP_ICON[n] && savedDock.indexOf(n) === i; }).slice(0, 4);
         }
       } catch (e) {}
+      DOCK_DEFAULT.forEach(function (it) { if (dockNames.length < 4 && dockNames.indexOf(it[0]) < 0) dockNames.push(it[0]); });
       var appEls = {};
       function appEl(name) { if (!appEls[name]) appEls[name] = app(name, APP_ICON[name]); return appEls[name]; }
       pageOcc(PAGES_DATA.length - 1);
@@ -808,6 +788,7 @@
         });
       }
       renderDock();
+      paintIcons();
 
       /* ---------- 整页滑动翻页 ---------- */
       var viewport = document.getElementById('viewport');
@@ -903,12 +884,12 @@
       scrim.addEventListener('click', closeSheet);
       function show(html) {
         sheet.innerHTML = html;
+        paintIcons();
         scrim.classList.add('open');
         sheet.classList.add('open');
       }
       function openRoom(name, icon) {
-        if (name === '小组件') { openWidgets(); return; }
-        if (name === 'Love Letters') { openLetters(); return; }
+        if (name === '信' || name === 'Love Letters') { openLetters(); return; }
         if (name === '音乐') { openMusic(); return; }
         if (name === '夜航船') { openFerry(); return; }
         if (name === '日历') { openCal(); return; }
