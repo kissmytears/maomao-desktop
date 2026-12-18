@@ -184,6 +184,18 @@ textarea{min-height:280px;padding:22px;line-height:1.7}
 html.glass .nav{background:rgba(244,244,246,.55)!important;-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%)}
 </style>
 <script>try{if((JSON.parse(localStorage.getItem("maomao.sys"))||{}).material==="glass")document.documentElement.classList.add("glass")}catch(e){}</script>
+<style>
+/* ===== 全站统一尺寸（2026-12-18 宝宝定）：顶栏44px一行、安全区+8、左细chevron 11x19离左16、标题17加粗居中、卡片左右16间距16全宽 ===== */
+
+.pg{padding:calc(env(safe-area-inset-top,0px) + 8px) 16px calc(env(safe-area-inset-bottom,0px) + 88px)!important}
+.nav{height:44px!important;margin-bottom:16px!important}
+.nav .back{position:absolute!important;left:0!important;top:0!important;height:44px!important;padding:0 14px 0 0!important;font-size:0!important;gap:0!important;background:none!important}
+.nav .back svg{width:11px!important;height:19px!important}
+h2.t{font-size:17px!important;font-weight:600!important;line-height:44px!important;text-align:center!important}
+.card,.big,.sliders,.presetrow,.packgrid button{width:100%!important;box-sizing:border-box!important}
+.card{margin-bottom:16px!important}
+.grid2{gap:16px!important}
+</style>
 </head>
 <body>
 <div class="pg main" id="main">

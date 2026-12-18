@@ -1603,6 +1603,14 @@ html[data-skin="mono"], html[data-skin="custom"][data-ink="light"] { --mm-groupe
 .hs-range::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 0.5px solid rgba(0,0,0,.08); box-shadow: 0 3px 10px rgba(0,0,0,.18); }
 </style>
 
+<style>
+/* ===== 全站统一尺寸（2026-12-18 宝宝定）：顶栏44px一行、安全区+8、左细chevron 11x19离左16、标题17加粗居中、卡片左右16间距16全宽 ===== */
+
+.topbar{padding:calc(env(safe-area-inset-top,0px) + 8px) 16px 0!important;height:calc(env(safe-area-inset-top,0px) + 52px)!important;box-sizing:border-box!important;align-items:center!important}
+.topbar-btn{width:44px!important;height:44px!important;flex:none!important}
+.topbar-btn svg{width:11px!important;height:19px!important}
+#music-settings-btn svg{width:20px!important;height:20px!important}
+</style>
 </head>
 <body>
 <div id="app"></div>

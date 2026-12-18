@@ -802,6 +802,24 @@
   .sheet { max-width: 100vw; }
   img, input, textarea, select { max-width: 100%; }
 </style>
+<style>
+/* ===== 全站统一尺寸（2026-12-18 宝宝定）：顶栏44px一行、安全区+8、左细chevron 11x19离左16、标题17加粗居中、卡片左右16间距16全宽 ===== */
+
+body{background:#f4f4f6!important}
+.wrap{max-width:640px!important;margin:0 auto!important;padding:calc(env(safe-area-inset-top,0px) + 8px) 16px calc(env(safe-area-inset-bottom,0px) + 36px)!important;box-sizing:border-box!important}
+.top{position:relative!important;height:44px!important;min-height:44px!important;margin:0 0 16px!important;padding:0!important;background:#f4f4f6!important;box-shadow:none!important;display:flex!important;align-items:center!important;justify-content:center!important}
+.top::after{display:none!important}
+.top .back,.back{position:absolute!important;left:0!important;top:0!important;bottom:auto!important;width:auto!important;height:44px!important;padding:0 14px 0 0!important;margin:0!important;background:none!important;border:0!important;border-radius:0!important;font-size:0!important;gap:0!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;z-index:2!important}
+.back svg,.top .back svg{width:11px!important;height:19px!important}
+.top h1,h1{position:absolute!important;left:0!important;right:0!important;top:0!important;bottom:auto!important;margin:0!important;font-size:17px!important;font-weight:600!important;line-height:44px!important;text-align:center!important;pointer-events:none!important}
+.profile,.group,.acct,.search,.api-card,.stamp,.cur-card{width:100%!important;max-width:100%!important;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important;margin-bottom:16px!important}
+.profile,.group,.acct,.api-card{padding:16px 18px!important;border-radius:20px!important}
+.search{padding:13px 18px!important;border-radius:99px!important}
+.stamp{padding:14px!important}
+.group-label{margin:16px 4px 8px!important}
+.row,.api-row,.ed-row{min-height:44px!important;box-sizing:border-box!important}
+.btn,.ed-btn{height:50px!important;box-sizing:border-box!important}
+</style>
 </head>
 <body>
 <div class="wrap">
