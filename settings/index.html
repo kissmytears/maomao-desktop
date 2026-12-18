@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>设置</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -411,6 +411,13 @@ body{background:#f4f4f6!important}
 .top{position:fixed!important;top:0!important;left:50%!important;transform:translateX(-50%);width:min(640px,100%)!important;z-index:60!important;height:var(--fixed-topbar-h)!important;min-height:var(--fixed-topbar-h)!important;margin:0!important;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 0!important;box-sizing:border-box!important;background:rgba(244,244,246,.82)!important;-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid rgba(60,60,67,.08)}
 .top .back{left:16px!important;top:calc(env(safe-area-inset-top,0px) + 12px)!important}
 .top h1{top:calc(env(safe-area-inset-top,0px) + 12px)!important}
+</style>
+<style>
+/* ===== 顶栏盖满不露卡片+箭头不切+防放大（2026-12-18 宝宝截图） ===== */
+html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
+.top{background:#f4f4f6!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.top .back{left:16px!important;margin-left:0!important;transform:none!important;overflow:visible!important}
+.top .back svg{overflow:visible!important}
 </style>
 </head>
 <body>

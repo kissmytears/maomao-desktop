@@ -6,7 +6,7 @@
 <script src="demo-shim.js"></script>
 <script>/* 皮肤先于样式贴上，免得闪一下粉 */(function(){try{var s=localStorage.getItem('music_skin');if(s&&s!=='rose')document.documentElement.setAttribute('data-skin',s);}catch(e){}})();</script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>music</title>
 <style>
 /* ── CSS Variables / Theme ── */
@@ -1617,6 +1617,13 @@ html[data-skin="mono"], html[data-skin="custom"][data-ink="light"] { --mm-groupe
 
 :root{--top-inset:calc(env(safe-area-inset-top,0px) + 68px)}
 #app>.topbar{position:fixed!important;top:0!important;left:50%!important;right:auto!important;transform:translateX(-50%);width:min(460px,100%)!important;z-index:60!important;height:calc(env(safe-area-inset-top,0px) + 56px + var(--frame-inset,0px))!important;padding:calc(env(safe-area-inset-top,0px) + 12px + var(--frame-inset,0px)) 16px 0!important;box-sizing:border-box!important;background:rgba(247,247,248,.72)!important;-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid rgba(60,60,67,.08)}
+</style>
+<style>
+/* ===== 顶栏盖满不露卡片+箭头不切+防放大（2026-12-18 宝宝截图） ===== */
+html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
+#app>.topbar{background:#f7f7f8!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#app>.topbar .back{left:16px!important;margin-left:0!important;transform:none!important;overflow:visible!important}
+#app>.topbar .back svg{overflow:visible!important}
 </style>
 </head>
 <body>

@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>外观</title>
 <!-- 猫猫桌面的「外观」：照 Float 外观的样子自己写（大卡混排、大圆角、颜色淡淡的）。
      主题色只能调每一块的透明度，没有调色盘、没有一键配色。 -->
@@ -205,6 +205,14 @@ h2.t{font-size:17px!important;font-weight:600!important;line-height:44px!importa
 .nav .back{left:16px!important;top:calc(env(safe-area-inset-top,0px) + 12px)!important}
 h2.t{top:calc(env(safe-area-inset-top,0px) + 12px)!important}
 @media(prefers-color-scheme:dark){.nav{background:rgba(22,22,24,.82)!important;border-bottom-color:rgba(255,255,255,.08)}}
+</style>
+<style>
+/* ===== 顶栏盖满不露卡片+箭头不切+防放大（2026-12-18 宝宝截图） ===== */
+html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
+.nav{background:#f4f4f6!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.nav .back{left:16px!important;margin-left:0!important;transform:none!important;overflow:visible!important}
+.nav .back svg{overflow:visible!important}
+@media(prefers-color-scheme:dark){.nav{background:#161618!important}}
 </style>
 </head>
 <body>
