@@ -1611,6 +1611,13 @@ html[data-skin="mono"], html[data-skin="custom"][data-ink="light"] { --mm-groupe
 .topbar-btn svg{width:11px!important;height:19px!important}
 #music-settings-btn svg{width:20px!important;height:20px!important}
 </style>
+<style>
+/* ===== 固定顶栏（2026-12-18 宝宝定，照 Mio：整屏固定、顶栏不动、内容在下面滚；安全区下留12px不贴状态栏） ===== */
+:root{--fixed-topbar-h:calc(env(safe-area-inset-top,0px) + 56px)}
+
+:root{--top-inset:calc(env(safe-area-inset-top,0px) + 68px)}
+#app>.topbar{position:fixed!important;top:0!important;left:50%!important;right:auto!important;transform:translateX(-50%);width:min(460px,100%)!important;z-index:60!important;height:calc(env(safe-area-inset-top,0px) + 56px + var(--frame-inset,0px))!important;padding:calc(env(safe-area-inset-top,0px) + 12px + var(--frame-inset,0px)) 16px 0!important;box-sizing:border-box!important;background:rgba(247,247,248,.72)!important;-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid rgba(60,60,67,.08)}
+</style>
 </head>
 <body>
 <div id="app"></div>
