@@ -707,7 +707,7 @@
       }
       var deskW = [];
       try { deskW = JSON.parse(localStorage.getItem('maomao.deskWidgets') || 'null'); } catch (e) { deskW = null; }
-      if (!Array.isArray(deskW)) deskW = ['mcard'];
+      if (!Array.isArray(deskW)) deskW = [];
       deskW = deskW.filter(function (k) { return dwSize(k); });
       /* 外观页「桌面组件」添加的：存在 maomao.look 的 cfg.widgets（size 是 行x列，如 2x4） */
       function readLookCfg() { try { return JSON.parse(localStorage.getItem('maomao.look') || '{}') || {}; } catch (e) { return {}; } }
@@ -1711,7 +1711,7 @@
         var iconFilter = cust.iconMaterial === 'glass' ? 'blur(18px) saturate(1.5)' : 'none';
         var wgFilter = cust.widgetMaterial === 'glass' ? 'blur(18px) saturate(1.35)' : 'none';
         custStyle.textContent = [
-          '.app .tile:not(.look-ic){background-color:' + custMatRgba(cust.iconBg, cust.iconMaterial) + '!important;' +
+          '.app .tile:not(.look-ic){background-color:#ffffff!important;' +
             'background-image:none!important;' +
             'color:' + custRgba(cust.iconMain) + '!important;border:' + outline + '!important;box-shadow:' + shadow + '!important;' +
             'backdrop-filter:' + iconFilter + '!important;-webkit-backdrop-filter:' + iconFilter + '!important}',
